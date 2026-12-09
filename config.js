@@ -3,7 +3,7 @@
    空のままでもアプリは動きます（記録は端末だけに保存）。 */
 window.EIKEN4_CONFIG = {
   firebase: {
-    projectId: "",   // 例: "eiken4-quest-12345"
-    apiKey: ""       // 例: "AIzaSy...."
+    projectId: "eiken4-quest-092251",   // 例: "eiken4-quest-12345"
+    apiKey: "AIzaSyAvb3RymgzKssTZB_iPJortlnRBlPPr_q8"       // 例: "AIzaSy...."
   }
 };
