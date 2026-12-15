@@ -87,12 +87,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 </style>
 <main id="v-home" class="view">
   <section class="hud"><div class="wrap hudin">
-    <div class="emb" id="emb"></div>
+    <div class="emb" id="emb" data-act="ranks" role="button" tabindex="0" aria-label="ランクロードを見る"></div>
     <div>
       <div class="rkname dg" id="rkName">ルーキー</div>
-      <div class="lv">レベル <b id="lvNum">1</b>　<span id="totXP">0</span> XP</div>
+      <div class="lv">レベル <b id="lvNum">1</b>　<span id="totXP">0</span> XP　<span class="hc" data-act="gacha" role="button" tabindex="0" aria-label="なかまガチャへ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffbd1a" stroke="#b97a00" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7a4b00" font-family="Lexend,sans-serif">C</text></svg><b id="hCoin">0</b></span></div>
       <div class="bar"><i id="xpBar"></i></div>
       <div class="xpt"><span id="xpTxt">0 / 100</span><span>次のレベルまで <b id="xpNext">100</b> XP</span></div>
+      <div class="nx" id="nxRank"></div>
     </div>
     <div class="stk" id="stk"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2c3 9 14 14 14 27a14 14 0 0 1-28 0c0-7 4-11 7-14 0 5 2 8 5 9-2-8 0-15 2-22Z" fill="#ff5a1f"/><path d="M20 22c2 5 7 7 7 13a7 7 0 0 1-14 0c0-4 3-6 4-8 0 3 1 4 3 5-1-4-1-7 0-10Z" fill="#ffd75e"/></svg><b id="stkNum">0</b><span>日連続</span><small id="stkBest">最高 0日</small></div>
   </div></section>
@@ -113,6 +114,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
       <div class="mdone" id="mdone">2つクリアでボーナス +100 XP</div>
     </section>
     <section class="card savebar" id="saveBar"></section>
+<style>
+.emb{position:relative;cursor:pointer}.bud{position:absolute;right:-16px;bottom:-6px;width:58px;filter:drop-shadow(0 3px 0 #0005)}
+.hc{display:inline-flex;align-items:center;gap:4px;background:#0000002e;border-radius:99px;padding:2px 10px 2px 4px;cursor:pointer;vertical-align:middle}.hc svg{width:20px;height:20px}.hc b{font-size:16px!important;color:#fff!important}
+.nx{font-size:13px;font-weight:800;margin-top:4px;color:#ffe9a8}
+@media(max-width:600px){.bud{width:44px;right:-10px}}
+.mon{display:block;width:100%;height:auto}
+.gbar{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;margin-top:14px;cursor:pointer;background:linear-gradient(120deg,#2a1b8f,#c2389b);color:#fff;box-shadow:0 5px 0 #1a0f5c}
+.gbar b{display:block;font-family:"Dela Gothic One";font-weight:400;font-size:19px}.gbar small{display:block;font-weight:700;font-size:13px;opacity:.95}
+.gbar .gb-art{width:64px;height:64px;background:#ffffff26;border-radius:16px;padding:4px}
+.gbar.can{animation:gglow 1.6s infinite}
+@keyframes gglow{50%{box-shadow:0 5px 0 #1a0f5c,0 0 0 6px #ffbd1a88}}
+.newtag{font-style:normal;font-family:"Dela Gothic One";font-size:11px;background:#e5304a;color:#fff;border-radius:99px;padding:2px 8px;vertical-align:middle}
+@media(max-width:520px){.gbar{grid-template-columns:52px minmax(0,1fr)}.gbar .gb-art{width:52px;height:52px}.gbar .btn{grid-column:1/-1}}
+.cng{display:inline-flex;align-items:center;gap:4px;background:#2a1b8f;color:#fff;font-family:"Dela Gothic One";padding:6px 16px;border-radius:99px;font-size:18px;margin-left:8px;vertical-align:top}.cng svg{width:22px;height:22px}
+</style>
+    <section class="card gbar" id="gbar" data-act="gacha" role="button" tabindex="0"></section>
 
 <style>
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
@@ -308,7 +325,7 @@ mark{background:color-mix(in srgb,var(--gold) 60%,transparent);color:inherit;bor
 <main id="v-wres" class="view" hidden><div class="wrap">
   <section class="card res"><div class="score dg"><b id="wrS">0</b> / <span id="wrT">10</span></div><p id="wrMsg"></p><span class="xpg">+<span id="wrXP">0</span> XP</span></section>
   <section class="card sec2"><h2>ふりかえり</h2><ul class="rv" id="wrList"></ul></section>
-  <div class="row"><button class="btn" data-act="wagain">もう10問</button><button class="btn sec" data-act="wwrong" id="wwrongBtn">まちがえた単語をもう一度</button><button class="btn sec" data-act="home">ホームへ</button></div>
+  <div class="row"><button class="btn" data-act="wagain">もう10問</button><button class="btn sec" data-act="wwrong" id="wwrongBtn">まちがえた単語をもう一度</button><button class="btn sec" data-act="gacha">ガチャへ</button><button class="btn sec" data-act="home">ホームへ</button></div>
 </div></main>
 
 <style>
@@ -424,13 +441,13 @@ body.speaking .wave{display:flex}
 <main id="v-fres" class="view" hidden><div class="wrap">
   <section class="card res"><div class="score dg"><b id="frS">0</b> / <span id="frT">10</span></div><p id="frMsg"></p><span class="xpg">+<span id="frXP">0</span> XP</span></section>
   <section class="card sec2"><h2>ふりかえり</h2><ul class="rv" id="frList"></ul></section>
-  <div class="row"><button class="btn" data-act="fagain">もう10問</button><button class="btn sec" data-act="fwrong" id="fwrongBtn">まちがえた問題をもう一度</button><button class="btn sec" data-act="home">ホームへ</button></div>
+  <div class="row"><button class="btn" data-act="fagain">もう10問</button><button class="btn sec" data-act="fwrong" id="fwrongBtn">まちがえた問題をもう一度</button><button class="btn sec" data-act="gacha">ガチャへ</button><button class="btn sec" data-act="home">ホームへ</button></div>
 </div></main>
 
 <main id="v-lres" class="view" hidden><div class="wrap">
   <section class="card res"><div class="score dg"><b id="lrS">0</b> / <span id="lrT">10</span></div><p id="lrMsg"></p><span class="xpg">+<span id="lrXP">0</span> XP</span><div id="lrParts" style="margin-top:14px"></div></section>
   <section class="card sec2"><h2>ふりかえり</h2><ul class="rv" id="lrList"></ul></section>
-  <div class="row"><button class="btn" data-act="lagain">もう一度</button><button class="btn sec" data-act="lwrong" id="lwrongBtn">まちがえた問題をもう一度</button><button class="btn sec" data-act="home">ホームへ</button></div>
+  <div class="row"><button class="btn" data-act="lagain">もう一度</button><button class="btn sec" data-act="lwrong" id="lwrongBtn">まちがえた問題をもう一度</button><button class="btn sec" data-act="gacha">ガチャへ</button><button class="btn sec" data-act="home">ホームへ</button></div>
 </div></main>
 
 <style>
@@ -464,6 +481,84 @@ body.speaking .wave{display:flex}
   </section>
 </div></main>
 
+<style>
+.gtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gst{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border-radius:99px;padding:6px 14px;font-weight:800}.gst svg{width:22px;height:22px}.gst b{font-family:"Dela Gothic One";font-weight:400;font-size:20px}
+.gmach{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
+.gmach>svg{width:100%;height:auto}
+.gbtns{display:grid;gap:10px}
+.gbtn{display:grid;gap:0;text-align:center;border-radius:16px;padding:12px 14px;color:#fff;font-weight:800;font-size:19px;background:var(--acc);box-shadow:0 5px 0 var(--accd)}
+.gbtn small{font-size:12px;font-weight:700;opacity:.95}.gbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accd)}
+.gbtn.free{background:linear-gradient(90deg,#ffbd1a,#ff7a1f);box-shadow:0 5px 0 #b65a00;animation:gglow 1.6s infinite}
+.gbtn.tk{background:linear-gradient(90deg,#c2389b,#6a35d9);box-shadow:0 5px 0 #4a1f9c}
+.gbtn.ten{background:#1748e0;box-shadow:0 5px 0 #0b2a8a}
+.gbtn.no{filter:grayscale(.8);opacity:.6}
+@media(max-width:600px){.gmach{grid-template-columns:minmax(0,1fr)}.gmach>svg{max-width:180px;margin:0 auto}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:8px 0 16px}
+.mc{position:relative;display:grid;justify-items:center;gap:2px;border-radius:16px;padding:8px 6px 6px;border:3px solid var(--rc);background:color-mix(in srgb,var(--rc) 12%,var(--card));min-height:0;font-weight:800}
+.mc b{font-size:11px;color:#fff;background:var(--rc);border-radius:99px;padding:0 8px}.mc small{font-size:11px;line-height:1.25;text-align:center;color:var(--ink)}
+.mc .cnt2{position:absolute;right:4px;top:4px;font-size:11px;background:var(--ink);color:var(--bg);border-radius:99px;padding:0 6px}
+.mc .newtag{position:absolute;left:4px;top:4px}
+.mc.no{border-style:dashed;background:var(--card2)}.mc.bd{box-shadow:0 0 0 3px var(--gold)}
+.r0{--rc:#8692ab}.r1{--rc:#2d6bff}.r2{--rc:#c2389b}.r3{--rc:#f59f00}.r4{--rc:#e5304a}
+.gh{font-size:15px;margin:10px 0 0;display:flex;gap:8px;align-items:center}.gh i{font-style:normal;font-size:12px;color:#fff;background:var(--rc);border-radius:99px;padding:1px 10px}
+.gx{position:fixed;inset:0;z-index:70;background:radial-gradient(circle at 50% 40%,#24339a,#050a1f);display:grid;place-items:center;color:#fff;text-align:center;padding:16px;overflow:hidden;cursor:pointer}
+.gx.t2{background:radial-gradient(circle at 50% 40%,#8a2a7a,#12051f)}.gx.t3{background:radial-gradient(circle at 50% 40%,#b87a00,#1f1205)}.gx.t4{background:radial-gradient(circle at 50% 40%,#c2185b,#2a1b8f 60%,#050a1f)}
+.gxin{position:relative;display:grid;justify-items:center;gap:12px;width:100%;max-width:640px}
+.gcap{width:min(52vw,230px);animation:gshake .5s infinite}
+@keyframes gshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) translateY(-8px)}75%{transform:rotate(9deg)}}
+.gmsg{margin:0;font-weight:800;font-size:16px;opacity:.95}.gmsg.dg{font-size:24px}
+.gcard{position:relative;width:min(86vw,340px);background:#fff;color:#0b1230;border-radius:26px;padding:18px 16px 14px;border:6px solid var(--rc);animation:gpop .5s cubic-bezier(.2,1.5,.4,1);display:grid;justify-items:center;gap:4px}
+@keyframes gpop{0%{transform:scale(.2) rotate(-14deg);opacity:0}}
+.gcard .gart{width:min(56vw,210px)}.gcard h3{font-size:24px}
+.rchip{font-family:"Dela Gothic One";font-size:15px;color:#fff;background:var(--rc);border-radius:99px;padding:2px 16px}
+.newtag.big{position:absolute;left:-10px;top:-12px;font-size:18px;padding:4px 14px;transform:rotate(-10deg)}
+.gen{margin:0;font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center}.gdup{margin:0;font-size:13px;font-weight:800;color:#56608a}
+.rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#ffffff26 0 10deg,transparent 10deg 20deg);animation:gspin 14s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+.gsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}.gsum .mc{background:#fff}.gsum .mc small{color:#0b1230}
+@media(max-width:520px){.gsum .mc small{display:none}}
+.rk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);opacity:.6}
+.rk:first-child{border-top:0}.rk b{display:block;font-size:16px}.rk small{color:var(--mut);font-weight:700}.rk .rks{font-weight:800;font-size:13px;white-space:nowrap}
+.rk.done{opacity:1}.rk.done .rks{color:var(--ok)}.rk.cur{opacity:1;background:color-mix(in srgb,var(--gold) 25%,var(--card));border-radius:14px;border-top:0}.rk.cur .rks{background:var(--gold);color:#3a2700;border-radius:99px;padding:2px 12px}
+#fx{z-index:80}
+.tchip{display:inline-block;color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:1px 10px}
+.minfo{display:grid;gap:6px;text-align:left;background:var(--card2);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px;font-weight:700}
+.minfo b{font-weight:800}.minfo small{color:var(--mut);font-weight:700}
+.frb{height:10px;border-radius:99px;background:var(--card);overflow:hidden}.frb i{display:block;height:100%;background:#ff6b8b;border-radius:99px}
+.gbar .say{font-size:13px;font-weight:800;opacity:1;margin-top:2px}
+</style>
+<main id="v-gacha" class="view" hidden><div class="wrap">
+  <h1 class="vt">なかまガチャ</h1>
+  <section class="card pad">
+    <div class="gtop"><span class="gst"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffbd1a" stroke="#b97a00" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7a4b00" font-family="Lexend,sans-serif">C</text></svg>コイン <b id="gCoin">0</b></span><span class="gst">SR確定チケット <b id="gTk">0</b>枚</span></div>
+    <div class="gmach">
+      <svg viewBox="0 0 200 240" aria-hidden="true"><rect x="30" y="120" width="140" height="110" rx="18" fill="#e5304a" stroke="#0b1230" stroke-width="5"/><circle cx="100" cy="82" r="70" fill="#dff1ff" stroke="#0b1230" stroke-width="5"/><circle cx="72" cy="96" r="20" fill="#ffbd1a" stroke="#0b1230" stroke-width="3"/><circle cx="118" cy="104" r="20" fill="#2d6bff" stroke="#0b1230" stroke-width="3"/><circle cx="96" cy="62" r="20" fill="#c2389b" stroke="#0b1230" stroke-width="3"/><circle cx="136" cy="68" r="16" fill="#0e9a55" stroke="#0b1230" stroke-width="3"/><circle cx="58" cy="58" r="15" fill="#ff7a1f" stroke="#0b1230" stroke-width="3"/><path d="M52 40q22-26 56-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="100" cy="170" r="24" fill="#fff" stroke="#0b1230" stroke-width="5"/><rect x="94" y="150" width="12" height="40" rx="5" fill="#0b1230"/><rect x="62" y="204" width="76" height="16" rx="8" fill="#0b1230"/></svg>
+      <div class="gbtns" id="gBtns"></div>
+    </div>
+    <p class="pool" id="gPity" style="margin-bottom:0"></p>
+  </section>
+  <section class="card sec2"><h2>なかまずかん <small id="gOwn" style="font-family:'M PLUS Rounded 1c';font-size:13px;color:var(--mut)"></small></h2>
+    <p class="note" style="margin:0">なかまの名前は英単語。タップすると発音が聞けるよ。なかまには「タイプ・性格・特性」があって、「パートナー」にすると特性の力でコインがふえる。いっしょに正解するほど、なかよしLvも上がるよ。</p>
+    <div id="gCol"></div></section>
+  <details class="card"><summary>コインのあつめ方・出る確率</summary>
+    <table class="stack"><thead><tr><th>やること</th><th class="r">もらえるもの</th></tr></thead><tbody>
+      <tr><td data-l="やること">単語・穴うめに正解</td><td data-l="もらえる" class="r">1コイン</td></tr>
+      <tr><td data-l="やること">リスニングに正解</td><td data-l="もらえる" class="r">2コイン</td></tr>
+      <tr><td data-l="やること">1セット（10問）さいごまでやる</td><td data-l="もらえる" class="r">5コイン</td></tr>
+      <tr><td data-l="やること">1セット全問正解</td><td data-l="もらえる" class="r">＋10コイン</td></tr>
+      <tr><td data-l="やること">今日のミッションをクリア</td><td data-l="もらえる" class="r">30コイン</td></tr>
+      <tr><td data-l="やること">レベルアップ</td><td data-l="もらえる" class="r">20コイン</td></tr>
+      <tr><td data-l="やること">ランクアップ</td><td data-l="もらえる" class="r">SR確定チケット1枚</td></tr>
+      <tr><td data-l="やること">毎日</td><td data-l="もらえる" class="r">無料ガチャ1回</td></tr>
+    </tbody></table>
+    <table class="stack" style="margin-top:14px"><thead><tr><th>タイプ</th><th>特性</th><th>パートナーにしたときの力</th></tr></thead><tbody id="gTypes"></tbody></table>
+    <p class="note" style="margin-top:10px">出る確率：N 60%／R 28%／SR 9%／SSR 2.5%／UR 0.5%。SR以上が出ないまま30回ひくと、30回目は必ずSR以上。10回ガチャはR以上が1体は必ず出ます。もう持っているなかまが出たときは、コインが少しもどってきます（N 3・R 6・SR 15・SSR 40・UR 100）。コインは勉強でしか手に入りません（お金はかかりません）。</p>
+  </details>
+</div></main>
+<div class="gx" id="gx" data-act="gxTap" hidden></div>
+<div class="modal" id="mdet" hidden><div class="card" role="dialog" aria-modal="true" id="mdetIn" style="max-width:380px"></div></div>
+
 <main id="v-stats" class="view" hidden><div class="wrap">
   <h1 class="vt">きろく</h1>
   <section class="tiles" id="sTiles"></section>
@@ -473,6 +568,7 @@ body.speaking .wave{display:flex}
     <section class="card sec2"><h2>リスニング</h2><p style="margin:0 0 8px;color:var(--mut);font-size:13px;font-weight:700">パートごとの正答率と、挑戦した問題の数</p><div id="sListen"></div></section>
   </div>
   <section class="card sec2"><h2>この2週間</h2><div id="sDays"></div></section>
+  <section class="card sec2" id="rankRoad"><h2>ランクロード</h2><p class="note" style="margin:0 0 8px">レベルが上がるとランクが変わるよ。ランクアップするとSR確定チケットがもらえる！</p><div id="sRanks"></div></section>
   <section class="card sec2" style="margin-bottom:40px"><h2>バッジ一覧</h2><div class="badges" id="sBadges"></div></section>
 </div></main>
 
@@ -591,14 +687,25 @@ const SPK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
 
 /* ---------- 記録（この端末＋クラウド） ---------- */
+/* ランク（レベルの区切り）。1日ミッション＋αを毎日やると、1か月でレベル25前後まで進む計算 */
+const RANKS = [[1,'ルーキー','#7aa2ff','#3d63d9'],[3,'ブロンズ','#e0955a','#9c5523'],[6,'シルバー','#dfe6f2','#8692ab'],[10,'ゴールド','#ffd75e','#d18e00'],
+  [13,'プラチナ','#8ff0e2','#22a596'],[16,'ダイヤモンド','#a6e6ff','#2c8fd6'],[19,'マスター','#ffb08a','#e0431a'],[22,'グランドマスター','#ff8fb3','#c2185b'],
+  [25,'チャンピオン','#c9a6ff','#6a35d9'],[28,'ヒーロー','#9dff8a','#1f9d3a'],[31,'レジェンド','#ffe680','#ff5a1f'],[35,'ドラゴン','#ff7a6b','#a3140a'],
+  [40,'フェニックス','#ffc46b','#e0431a'],[45,'ギャラクシー','#7f8cff','#2a1b8f'],[50,'コスモ','#6ff0ff','#5a35d9'],[60,'ミラクル','#ffd1f3','#d93fa8'],
+  [70,'アルティメット','#e8e8ff','#40407a'],[80,'インフィニティ','#7dffd9','#0a6b8f'],[90,'エターナル','#fff3b0','#b8860b'],[100,'英検キング','#ffffff','#ffbd1a']];
 const KEY = 'eiken4quest.v1';
-const blank = () => ({v:1, rid:'', bk:0, xp:0, days:{}, w:{}, L:{}, F:{}, badges:{}, best:0, ses:{w:0,l:0,f:0,perfect:0,mock:0,mockBest:0}, set:{voice:'auto',rate:1,auto:false,twice:true,show1:true,sfx:true,wmode:'card',fhint:true,enV:'',jaV:''}, upd:0});
+const blankG = () => ({ce:0, cs:0, te:0, ts:0, own:{}, nat:{}, fr:{}, pity:0, fd:'', n:0, buddy:'', hi:0});
+const blank = () => ({v:1, rid:'', bk:0, g:blankG(), xp:0, days:{}, w:{}, L:{}, F:{}, badges:{}, best:0, ses:{w:0,l:0,f:0,perfect:0,mock:0,mockBest:0}, set:{voice:'auto',rate:1,auto:false,twice:true,show1:true,sfx:true,wmode:'card',fhint:true,enV:'',jaV:''}, upd:0});
 function norm(o){
   const b = blank(); if (!o || typeof o !== 'object') return b;
   const s = Object.assign(b, o);
   s.ses = Object.assign(blank().ses, o.ses || {}); s.set = Object.assign(blank().set, o.set || {});
   for (const k of ['days','w','L','F','badges']) if (!s[k] || typeof s[k] !== 'object') s[k] = {};
   s.xp = +s.xp || 0; s.best = +s.best || 0; s.upd = +s.upd || 0;
+  /* ガチャ追加より前の記録：これまでのXPに合わせてコインとチケットをプレゼント（ほかの記録は何も変えない） */
+  const had = o.g && typeof o.g === 'object';
+  s.g = Object.assign(blankG(), had ? o.g : {}); for (const k of ['own','nat','fr']) s.g[k] = Object.assign({}, s.g[k] && typeof s.g[k] === 'object' ? s.g[k] : {});
+  if (!had) { let k = 0; const L = lvl(s.xp).l; RANKS.forEach((x,i) => { if (L >= x[0]) k = i; }); s.g.ce = Math.min(600, Math.floor(s.xp / 10)); s.g.te = k; }
   return s;
 }
 let S = (() => { try { const r = localStorage.getItem(KEY); if (r) return norm(JSON.parse(r)); } catch(e) {} return blank(); })();
@@ -619,6 +726,11 @@ function mergeS(a, b){
   for (const m of ['w','L','F']) for (const id in (x[m] || {})) { const p = o[m][id], q = x[m][id]; if (!p || (q[0] + q[1]) > (p[0] + p[1])) o[m][id] = q; }
   for (const d in (x.days || {})) { const p = o.days[d], q = x.days[d]; if (!p) o.days[d] = q; else for (const f in q) p[f] = Math.max(p[f] || 0, q[f] || 0); }
   for (const k in (x.badges || {})) if (!o.badges[k]) o.badges[k] = x.badges[k];
+  const ga = a.g || {}, gb = b.g || {};
+  for (const k of ['ce','cs','te','ts','n','hi']) o.g[k] = Math.max(+ga[k] || 0, +gb[k] || 0);
+  for (const src of [ga.own || {}, gb.own || {}]) for (const id in src) o.g.own[id] = Math.max(o.g.own[id] || 0, src[id] || 0);
+  for (const src of [ga.fr || {}, gb.fr || {}]) for (const id in src) o.g.fr[id] = Math.max(o.g.fr[id] || 0, src[id] || 0);
+  for (const src of [ga.nat || {}, gb.nat || {}]) for (const id in src) if (o.g.nat[id] == null) o.g.nat[id] = src[id];
   o.upd = Math.max(a.upd || 0, b.upd || 0);
   return o;
 }
@@ -743,12 +855,12 @@ let DL = null;
 if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { DL = d; }).catch(() => {});
 
 /* ---------- レベル・連続日数・バッジ ---------- */
-const RANKS = [[1,'ルーキー','#7aa2ff','#3d63d9'],[3,'ブロンズ','#e0955a','#9c5523'],[6,'シルバー','#dfe6f2','#8692ab'],[10,'ゴールド','#ffd75e','#d18e00'],[15,'プラチナ','#8ff0e2','#22a596'],[21,'ダイヤモンド','#a6e6ff','#2c8fd6'],[30,'マスター','#ffb08a','#e0431a'],[40,'レジェンド','#ffe680','#ff5a1f']];
 function lvl(xp){ let l = 1, base = 0, need = 100; while (xp >= base + need) { base += need; l++; need = 100 + 50*(l-1); } return {l, cur:xp-base, need}; }
 const rankOf = l => { let r = RANKS[0], k = 0; RANKS.forEach((x,i) => { if (l >= x[0]) { r = x; k = i; } }); return {r, k}; };
 function emblem(l, size){
   const {r, k} = rankOf(l);
-  let stars = ''; for (let i = 0; i < Math.min(k,5); i++) { const x = 60 + (i - (Math.min(k,5)-1)/2)*16; stars += `<path transform="translate(${x} 116) scale(.55)" d="M0-12 3.5-4 12-3.7 5.5 2 7.6 10.5 0 6 -7.6 10.5 -5.5 2 -12-3.7 -3.5-4Z" fill="#ffbd1a" stroke="#7a4b00" stroke-width="2"/>`; }
+  const ns = k === 0 ? 0 : ((k - 1) % 5) + 1, sc = ['#ffbd1a','#6ff0ff','#ff8fd0','#ffffff'][Math.min(3, Math.floor(Math.max(0, k - 1) / 5))];
+  let stars = ''; for (let i = 0; i < ns; i++) { const x = 60 + (i - (ns-1)/2)*16; stars += `<path transform="translate(${x} 116) scale(.55)" d="M0-12 3.5-4 12-3.7 5.5 2 7.6 10.5 0 6 -7.6 10.5 -5.5 2 -12-3.7 -3.5-4Z" fill="${sc}" stroke="#7a4b00" stroke-width="2"/>`; }
   return `<svg viewBox="0 0 120 136" width="${size||118}" aria-label="ランク ${esc(r[1])}"><defs><linearGradient id="eg${l}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${r[2]}"/><stop offset="1" stop-color="${r[3]}"/></linearGradient></defs>
   <path d="M60 4 112 22v40c0 32-22 54-52 66C30 116 8 94 8 62V22Z" fill="#0b1230"/><path d="M60 10 106 26v36c0 28-19 48-46 59C33 110 14 90 14 62V26Z" fill="url(#eg${l})"/>
   <path d="M60 22 94 34v27c0 21-14 36-34 45-20-9-34-24-34-45V34Z" fill="#0b123055"/><path d="M60 10 106 26v8L60 18 14 34v-8Z" fill="#fff6"/>
@@ -780,22 +892,32 @@ const BADGES = [
   ['mock24','合格ライン突破','模擬テストで24問以上正解',c=>S.ses.mockBest>=24],
   ['f100','穴うめ名人','穴うめを100問',c=>c.t.f>=100],
   ['mis5','ミッション5回','今日のミッションを5日クリア',c=>c.t.mis>=5],
-  ['lv10','ゴールドランク','レベル10に到達',c=>lvl(S.xp).l>=10]
+  ['lv10','ゴールドランク','レベル10に到達',c=>lvl(S.xp).l>=10],
+  ['g1','はじめてのなかま','ガチャでなかまを1体ゲット',c=>c.own>=1],
+  ['g20','なかま20体','なかまを20体あつめる',c=>c.own>=20],
+  ['gsr','スーパーレア！','SR以上のなかまをゲット',c=>c.sr>=1],
+  ['gall','ずかんコンプリート','なかまをぜんぶあつめる',c=>c.own>=MONS.length],
+  ['lv25','チャンピオンランク','レベル25に到達',c=>lvl(S.xp).l>=25],
+  ['lv50','コスモランク','レベル50に到達',c=>lvl(S.xp).l>=50]
 ];
 function medal(i, label){ const hue = ['#ff5a1f','#1748e0','#0e9a55','#ffbd1a','#c2389b','#16a3c4'][i % 6];
   return `<svg viewBox="0 0 60 66" aria-hidden="true"><path d="M18 2h10l6 16H24ZM42 2H32l-6 16h10Z" fill="${hue}"/><circle cx="30" cy="40" r="23" fill="#0b1230"/><circle cx="30" cy="40" r="20" fill="${hue}"/><circle cx="30" cy="40" r="14" fill="#fff3"/><text x="30" y="46" text-anchor="middle" font-size="15" fill="#fff" font-family="Dela Gothic One,sans-serif">${esc(label)}</text></svg>`; }
-const BMARK = {f100:'穴',first:'1',s3:'3',s7:'7',s14:'14',s30:'30',w100:'100',w500:'500',w1500:'1.5k',m100:'M',m400:'M+',l50:'50',l200:'200',lall:'ALL',perfect:'10',mock:'模',mock24:'合',mis5:'5',lv10:'10'};
+const BMARK = {g1:'仲',g20:'20',gsr:'SR',gall:'全',lv25:'25',lv50:'50',f100:'穴',first:'1',s3:'3',s7:'7',s14:'14',s30:'30',w100:'100',w500:'500',w1500:'1.5k',m100:'M',m400:'M+',l50:'50',l200:'200',lall:'ALL',perfect:'10',mock:'模',mock24:'合',mis5:'5',lv10:'10'};
 function checkBadges(){
-  const c = {t:totals(), best:S.best, ma:mastered(), lseen:Object.keys(S.L).length, ses:S.ses.w + S.ses.l};
+  const c = {t:totals(), best:S.best, ma:mastered(), lseen:Object.keys(S.L).length, ses:S.ses.w + S.ses.l, own:Object.keys(S.g.own).length, sr:MONS.filter(m => m[1] >= 2 && S.g.own[m[0]]).length};
   BADGES.forEach(([id,name,,fn], i) => { if (!S.badges[id] && fn(c)) { S.badges[id] = today(); toast(`バッジゲット！「${name}」`, medal(i, BMARK[id])); } });
 }
 
 /* ---------- XPと記録 ---------- */
-let sesXP = 0;
+let sesXP = 0, sesCoin = 0;
 function gain(n){
   const before = lvl(S.xp).l; S.xp += n; sesXP += n;
   const after = lvl(S.xp).l;
-  if (after > before) { sfx('up'); const {r} = rankOf(after); toast(`レベルアップ！ Lv.${after}（${r[1]}）`, emblem(after, 34)); burst(); }
+  if (after > before) {
+    sfx('up'); const {r, k} = rankOf(after), k0 = rankOf(before).k; addCoin((20 + (ab('l') ? 10 : 0)) * (after - before));
+    toast(`レベルアップ！ Lv.${after}（${r[1]}） +20コイン`, emblem(after, 34)); burst();
+    if (k > k0) { S.g.te += k - k0; toast(`ランクアップ！「${r[1]}」 SR確定チケットをゲット！`, emblem(after, 34)); }
+  }
 }
 function day(){ const k = today(); return S.days[k] || (S.days[k] = {w:0,wc:0,l:0,lc:0,f:0,fc:0,m:0}); }
 function rec(kind, id, ok){
@@ -804,8 +926,9 @@ function rec(kind, id, ok){
   if (kind === 'w') { d.w++; if (ok) d.wc++; gain(ok ? 10 : 2); }
   else if (kind === 'f') { d.f = (d.f||0) + 1; if (ok) d.fc = (d.fc||0) + 1; gain(ok ? 15 : 2); }
   else { d.l++; if (ok) d.lc++; gain(ok ? 20 : 3); }
+  if (ok) { addCoin((kind === 'l' ? 2 : 1) + (kind === 'l' && ab('w') ? 1 : 0)); const b = buddyId(); if (b) S.g.fr[b] = (S.g.fr[b] || 0) + 1; }
   S.best = Math.max(S.best, streak());
-  if (!d.m && d.w + (d.f||0) >= 10 && d.l >= 10) { d.m = 1; gain(100); sfx('up'); toast('今日のミッション、コンプリート！ +100 XP'); burst(); }
+  if (!d.m && d.w + (d.f||0) >= 10 && d.l >= 10) { d.m = 1; gain(100); addCoin(30 + (ab('n') ? 10 : 0)); sfx('up'); toast('今日のミッション、コンプリート！ +100 XP・+30コイン'); burst(); }
   checkBadges(); save();
 }
 
@@ -931,7 +1054,7 @@ function sfx(kind){
 function combo(ses, ok, el){
   ses.combo = ok ? (ses.combo || 0) + 1 : 0; ses.maxc = Math.max(ses.maxc || 0, ses.combo);
   const c = $(el);
-  if (ses.combo >= 3) { gain(5); c.hidden = false; c.textContent = `${ses.combo}コンボ！`; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
+  if (ses.combo >= 3) { gain(5); if (ab('f')) addCoin(1); c.hidden = false; c.textContent = `${ses.combo}コンボ！`; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
   else c.hidden = true;
 }
 
@@ -950,6 +1073,7 @@ function render(){
   if (VIEW === 'settings') renderSettings();
   if (VIEW === 'zukan') renderZukan();
   if (VIEW === 'fsetup') renderFSetup();
+  if (VIEW === 'gacha') renderGacha();
 }
 
 /* ---------- ホーム ---------- */
@@ -975,7 +1099,12 @@ function tilesHTML(full){
 }
 function renderHome(){
   const L = lvl(S.xp), {r} = rankOf(L.l), st = streak(), d = S.days[today()] || {w:0,l:0,m:0};
-  $('#emb').innerHTML = emblem(L.l); $('#rkName').textContent = r[1]; $('#lvNum').textContent = L.l; $('#totXP').textContent = S.xp.toLocaleString();
+  const bud = MONBY[S.g.buddy], nxt = RANKS[rankOf(L.l).k + 1];
+  $('#emb').innerHTML = emblem(L.l) + (bud && S.g.own[bud[0]] ? `<span class="bud">${monSVG(bud)}</span>` : '');
+  $('#hCoin').textContent = coins(); $('#nxRank').textContent = nxt ? `次のランク「${nxt[1]}」まで あと${nxt[0] - L.l}レベル` : '最高ランクに到達！';
+  { const cn = coins(), fr = S.g.fd !== today(), tk = tickets(), can = fr || tk > 0 || cn >= COST, gb = $('#gbar');
+    gb.className = 'card gbar' + (can ? ' can' : '');
+    gb.innerHTML = `<span class="gb-art">${bud && S.g.own[bud[0]] ? monSVG(bud) : capsule(2)}</span><span><b>なかまガチャ ${S.g.hi ? '' : '<i class="newtag">NEW</i>'}</b><small>${fr ? '今日の無料ガチャがひけるよ！' : tk > 0 ? `SR確定チケットが${tk}枚あるよ！` : cn >= COST ? `${cn}コインあるよ。ガチャがひける！` : `あと${COST - cn}コインで1回ひける（正解するとコインがもらえる）`}　なかま ${Object.keys(S.g.own).length}/${MONS.length}</small>${bud && S.g.own[bud[0]] ? `<small class="say">${esc(bud[2])}「${natOf(bud[0])[1 + new Date().getDate() % 2]}」</small>` : ''}</span><button class="btn" data-act="gacha">ガチャへ</button>`; } $('#rkName').textContent = r[1]; $('#lvNum').textContent = L.l; $('#totXP').textContent = S.xp.toLocaleString();
   $('#xpBar').style.width = pct(L.cur, L.need) + '%'; $('#xpTxt').textContent = `${L.cur} / ${L.need}`; $('#xpNext').textContent = L.need - L.cur;
   $('#stkNum').textContent = st; $('#stkBest').textContent = `最高 ${S.best}日`; $('#stk').classList.toggle('off', st === 0);
   const t = new Date(); $('#todayLbl').textContent = `${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）`;
@@ -1015,7 +1144,7 @@ function renderWSetup(){
 let WS = null;
 function startWords(list){
   if (!list) { const p = wpool(WSEL.cat, WSEL.src); if (!p.length) { toast('この条件の単語はありません'); return; } list = shuffle(p).slice(0, 10); }
-  sesXP = 0; WS = {dir:WSEL.dir, mode:WSEL.mode, list, i:0, res:[], open:false, combo:0, maxc:0, t:0};
+  sesXP = 0; sesCoin = 0; WS = {dir:WSEL.dir, mode:WSEL.mode, list, i:0, res:[], open:false, combo:0, maxc:0, t:0};
   $('#wCombo').hidden = true;
   show('wplay'); drawCard();
 }
@@ -1065,12 +1194,12 @@ function judge(ok){
   WS.i++; if (WS.i < WS.list.length) { drawCard(); return; }
   finishWords();
 }
-function finishWords(){ nudgeSave();
+function finishWords(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   const n = WS.res.filter(r => r[1]).length, T = WS.res.length;
-  S.ses.w++; gain(20); if (n === T && T >= 10) { S.ses.perfect++; gain(50); burst(); }
+  S.ses.w++; gain(20); if (n === T && T >= 10) { S.ses.perfect++; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
   checkBadges(); save();
   show('wres');
-  $('#wrS').textContent = n; $('#wrT').textContent = T; $('#wrXP').textContent = sesXP;
+  $('#wrS').textContent = n; $('#wrT').textContent = T; $('#wrXP').textContent = sesXP; resExtra('#wrXP');
   $('#wrMsg').textContent = (n === T ? 'パーフェクト！ すごい！ ボーナス +50 XP' : n >= T*0.8 ? 'すばらしい！ この調子でいこう' : n >= T*0.5 ? 'いい調子！ まちがえた単語をもう一度やろう' : 'ナイスチャレンジ！ くり返せば必ず覚えられる') + (WS.maxc >= 3 ? `（最高 ${WS.maxc}コンボ）` : '');
   $('#wrList').innerHTML = WS.res.map(([i,ok]) => { const w = WORDS[i]; return `<li data-act="sayW" data-i="${i}" style="cursor:pointer"><span class="mk ${ok ? 'o' : 'x'}">${ok ? '〇' : '×'}</span><div class="t"><span class="en">${esc(w[0])}</span><small>${esc(w[1])}・${POS[w[2]]}</small></div><span class="zb"><button class="mini ex" data-act="sayEx" data-i="${i}" aria-label="例文を聞く">例</button><button class="mini" data-act="sayW" data-i="${i}" aria-label="${esc(w[0])}の発音">${SPK}</button></span></li>`; }).join('');
   $('#wwrongBtn').hidden = n === T;
@@ -1099,7 +1228,7 @@ function startListen(items, mock){
     if (LSEL.mode === 'mock') { mock = true; items = [1,2,3].flatMap(p => shuffle(LQ.filter(q => q.p === p)).slice(0,10)); }
     else { const p = lpool(LSEL.mode, LSEL.src); if (!p.length) { toast('この条件の問題はありません'); return; } items = shuffle(p).slice(0,10); }
   }
-  sesXP = 0;
+  sesXP = 0; sesCoin = 0;
   LS = {mock:!!mock, items:items.map(q => ({q, ord:shuffle(q.c.map((c,i) => i))})), i:0, res:[], done:false, heard:false, combo:0, maxc:0};
   $('#lCombo').hidden = true;
   show('lplay'); drawQ();
@@ -1146,14 +1275,14 @@ function pick(k){
   $('#nextBtn').focus({preventScroll:true}); fb.scrollIntoView({block:'nearest', behavior:'smooth'});
 }
 function nextQ(){ if (!LS.done) return; LS.i++; if (LS.i < LS.items.length) { drawQ(); scrollTo(0,0); } else finishListen(); }
-function finishListen(){ nudgeSave();
+function finishListen(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   const n = LS.res.filter(r => r[1]).length, T = LS.res.length;
   S.ses.l++; gain(LS.mock ? 60 : 20);
-  if (n === T && T >= 10) { S.ses.perfect++; gain(50); burst(); }
+  if (n === T && T >= 10) { S.ses.perfect++; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
   if (LS.mock) { S.ses.mock++; S.ses.mockBest = Math.max(S.ses.mockBest, n); }
   checkBadges(); save();
   show('lres');
-  $('#lrS').textContent = n; $('#lrT').textContent = T; $('#lrXP').textContent = sesXP;
+  $('#lrS').textContent = n; $('#lrT').textContent = T; $('#lrXP').textContent = sesXP; resExtra('#lrXP');
   const cm = LS.maxc >= 3 ? `（最高 ${LS.maxc}コンボ）` : '';
   $('#lrMsg').textContent = LS.mock ? (n >= 19 ? '合格ラインの目安（約6割）をクリア！' : '合格ラインの目安は約6割（30問中18〜19問）。あと少し！') : n === T ? 'パーフェクト！ 耳がきたえられてる！' : n >= T*0.6 ? 'いいね！ 本番の合格ラインをこえてるよ' : `ナイスチャレンジ！ まちがえた問題を聞き直そう`;
   $('#lrMsg').textContent += cm;
@@ -1207,7 +1336,7 @@ function renderFSetup(){
 let FS = null;
 function startFill(list){
   if (!list) { const p = fpool(FSEL.cat, FSEL.src); if (!p.length) { toast('この条件の問題はありません'); return; } list = shuffle(p).slice(0,10); }
-  sesXP = 0; FS = {list, i:0, res:[], done:false, combo:0, maxc:0};
+  sesXP = 0; sesCoin = 0; FS = {list, i:0, res:[], done:false, combo:0, maxc:0};
   $('#fCombo').hidden = true; show('fplay'); drawF();
 }
 function drawF(){
@@ -1235,11 +1364,11 @@ function fpick(k){
   sfxOn() ? setTimeout(sp, 500) : sp();
 }
 function fnext(){ if (!FS || !FS.done) return; FS.i++; if (FS.i < FS.list.length) { drawF(); scrollTo(0,0); } else finishFill(); }
-function finishFill(){ nudgeSave();
+function finishFill(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   const n = FS.res.filter(r => r[1]).length, T = FS.res.length;
-  S.ses.f = (S.ses.f||0) + 1; gain(20); if (n === T && T >= 10) { S.ses.perfect++; gain(50); burst(); }
+  S.ses.f = (S.ses.f||0) + 1; gain(20); if (n === T && T >= 10) { S.ses.perfect++; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
   checkBadges(); save(); show('fres');
-  $('#frS').textContent = n; $('#frT').textContent = T; $('#frXP').textContent = sesXP;
+  $('#frS').textContent = n; $('#frT').textContent = T; $('#frXP').textContent = sesXP; resExtra('#frXP');
   $('#frMsg').textContent = (n === T ? 'パーフェクト！ 筆記もばっちり！' : n >= T*0.6 ? 'いいね！ 合格ラインの目安（約6割）をこえてるよ' : 'ナイスチャレンジ！ 例文を聞き直して覚えよう') + (FS.maxc >= 3 ? `（最高 ${FS.maxc}コンボ）` : '');
   $('#frList').innerHTML = FS.res.map(([i,ok]) => `<li data-act="sayEx" data-i="${i}" style="cursor:pointer"><span class="mk ${ok ? 'o' : 'x'}">${ok ? '〇' : '×'}</span><div class="t"><span class="en" style="font-size:16px">${exFmt(WORDS[i][3])}</span><small>${esc(WORDS[i][4])}</small></div><button class="mini ex" data-act="sayEx" data-i="${i}" aria-label="例文を聞く">例</button></li>`).join('');
   $('#fwrongBtn').hidden = n === T;
@@ -1283,7 +1412,7 @@ function renderStats(){
   for (let i = 0; i < 14; i++) { const k = dk(d), x = S.days[k]; rows.push([`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`, dn(x), x ? (x.wc||0) + (x.lc||0) + (x.fc||0) : 0]); d.setDate(d.getDate()-1); }
   const mx = Math.max(10, ...rows.map(r => r[1]));
   $('#sDays').innerHTML = rows.map(([l,n,c]) => hrow(l, n, mx, n ? `${n}問 ${pct(c,n)}%` : '—', 'var(--acc)')).join('');
-  $('#sBadges').innerHTML = badgeHTML();
+  $('#sBadges').innerHTML = badgeHTML(); $('#sRanks').innerHTML = ranksHTML();
 }
 
 /* ---------- 設定 ---------- */
@@ -1332,6 +1461,193 @@ function nextToast(){ const x = TQ.shift(); const el = $('#toast'); if (!x) { tB
 function burst(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const fx = $('#fx'); const cs = ['#ff5a1f','#ffbd1a','#1748e0','#0e9a55','#fff']; let h = ''; for (let i = 0; i < 40; i++) h += `<i style="left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.5}s;animation-duration:${1.4+Math.random()}s"></i>`; fx.innerHTML = h; setTimeout(() => fx.innerHTML = '', 3000); }
 let mYes = null;
 function ask(title, body, yes, fn, no){ $('#mT').textContent = title; $('#mB').textContent = body; $('#mYes').textContent = yes; $('#mNo').textContent = no || 'キャンセル'; mYes = fn; $('#modal').hidden = false; $('#mNo').focus(); }
+
+/* ---------- なかまガチャ ---------- */
+const COIN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffbd1a" stroke="#b97a00" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7a4b00" font-family="Lexend,sans-serif">C</text></svg>';
+const COST = 30, COST10 = 270, RATE = [60, 28, 9, 2.5, .5], RN = ['N','R','SR','SSR','UR'], RJ = ['ノーマル','レア','スーパーレア','ダブルスーパーレア','ウルトラレア'], RC = ['#8692ab','#2d6bff','#c2389b','#f59f00','#e5304a'], DUP = [3, 6, 15, 40, 100];
+/* [id, レア度, 名前, 英単語, 意味, 色, 体, 耳, つの, はね, しっぽ, 顔, もよう] ※idは記録に使うので変えない */
+const MONS = [
+  ['dog',0,'ワンドッグ','dog','犬','#d9a066','r','d',0,0,1,'on','n'],['cat',0,'ニャンキャット','cat','ねこ','#f4b860','r','c',0,0,2,'bw','t'],['rabbit',0,'ピョンラビット','rabbit','うさぎ','#f6f1ea','e','b',0,0,1,'ow','n'],
+  ['mouse',0,'チューマウス','mouse','ねずみ','#b9bcc9','r','m',0,0,2,'on','n'],['pig',0,'ブーピッグ','pig','ぶた','#ffb3c1','w','c',0,0,2,'op','n'],['sheep',0,'モコシープ','sheep','羊','#f3efe6','c','d',0,0,0,'hs','n'],
+  ['cow',0,'モーカウ','cow','牛','#fafafa','t','d',2,0,1,'op','s'],['duck',0,'ガーダック','duck','あひる','#ffe066','e','n',0,0,4,'ok','n'],['frog',0,'ケロフロッグ','frog','かえる','#7ed957','w','m',0,0,0,'bs','n'],
+  ['bird',0,'ピーバード','bird','鳥','#6ec6ff','e','f',0,'a',4,'ok','n'],['fish',0,'スイフィッシュ','fish','魚','#ff9f6e','w','f',0,0,4,'bo','t'],['monkey',0,'ウキモンキー','monkey','さる','#b5835a','r','m',0,0,2,'os','n'],
+  ['horse',0,'パカホース','horse','馬','#c68642','t','c',0,0,2,'on','n'],['bear',0,'クマベア','bear','くま','#8d6748','r','m',0,0,1,'on','n'],['snake',0,'ニョロスネーク','snake','へび','#59c98c','g','n',0,0,2,'af','s'],
+  ['butterfly',0,'ヒラバタフライ','butterfly','ちょう','#c9a6ff','e','a',0,'a',0,'bs','n'],['flower',0,'ハナフラワー','flower','花','#ff8fb3','s','l',0,0,0,'hs','n'],['leaf',0,'ハッパリーフ','leaf','葉','#8fd96b','d','n',0,0,0,'os','n'],
+  ['stone',0,'コロストーン','stone','石','#a3a8b8','w','n',0,0,0,'zs','s'],['egg',0,'タマエッグ','egg','卵','#fff6dc','e','n',0,0,0,'os','s'],
+  ['elephant',1,'パオエレファント','elephant','ぞう','#9fb4d9','r','d',0,0,1,'on','n'],['giraffe',1,'ノビジラフ','giraffe','きりん','#ffd166','t','m',2,0,2,'os','s'],['dolphin',1,'ジャンプドルフィン','dolphin','いるか','#5ab4f0','w','f',0,0,4,'hs','n'],
+  ['whale',1,'ドンホエール','whale','くじら','#3f6fd9','w','n',0,0,4,'bs','n'],['cloud',1,'フワクラウド','cloud','雲','#eef4ff','c','n',0,0,0,'hs','n'],['rain',1,'ポツレイン','rain','雨','#6fa8ff','d','n',0,0,0,'bs','n'],
+  ['snow',1,'ユキスノー','snow','雪','#e6f7ff','r','n',0,0,0,'os','*'],['wind',1,'ビュンウィンド','wind','風','#9ff0d0','g','n',0,'a',0,'as','n'],['tree',1,'モリツリー','tree','木','#4fae5a','t','l',0,0,0,'hs','n'],
+  ['mountain',1,'ドンマウンテン','mountain','山','#8a9a6b','d','n',0,0,0,'as','t'],['river',1,'サラリバー','river','川','#59d0e0','g','f',0,0,0,'hs','t'],['clock',1,'チクタククロック','clock','時計','#ffb84d','r','a',0,0,0,'os','n'],
+  ['key',1,'カチャキー','key','かぎ','#f2c94c','t','n',1,0,0,'as','*'],['music',1,'オンプミュージック','music','音楽','#b388ff','r','a',0,0,2,'ho','*'],
+  ['fire',2,'メラファイア','fire','火','#ff5a36','d','n',0,'f',3,'af','n'],['ice',2,'カチアイス','ice','氷','#9be7ff','s','n',0,0,0,'as','n'],['star',2,'キラスター','star','星','#ffd93b','s','n',0,0,0,'bs','n'],
+  ['moon',2,'ルナムーン','moon','月','#d9d2ff','r','b',0,'a',0,'zs','*'],['sun',2,'サンサン','sun','太陽','#ffa726','s','n',0,0,0,'ho','n'],['rainbow',2,'ニジレインボー','rainbow','にじ','#ff7eb6','c','n',1,'a',0,'bs','*'],
+  ['sea',2,'ザブシー','sea','海','#2f80ed','g','f',0,0,4,'bf','t'],['forest',2,'モリノフォレスト','forest','森','#2e9d57','t','l',2,0,0,'as','s'],['castle',2,'キャッスルナイト','castle','城','#9aa5c4','t','n','k',0,0,'as','*'],
+  ['dragon',3,'ゴウエンドラゴン','dragon','竜','#e53935','r','n',2,'b',3,'af','t'],['phoenix',3,'ヒノトリフェニックス','phoenix','不死鳥','#ff9800','e','f',0,'f',3,'ak','*'],['space',3,'スペースロード','space','宇宙','#5e35b1','g','a',1,'a',0,'bs','*'],
+  ['earth',3,'アースタイタン','earth','地球','#26a69a','r','n',2,0,1,'af','s'],
+  ['king',4,'イングリッシュキング','English king','英語の王','#ffd700','r','c','k','a',2,'bf','*'],
+  /* 第2弾（15体） */
+  ['penguin',0,'ペンペンギン','penguin','ペンギン','#5c6b8a','e','n',0,0,0,'ok','n'],['turtle',0,'ノコタートル','turtle','かめ','#6fbf73','w','n',0,0,1,'zs','s'],['bee',0,'ブンビー','bee','はち','#ffd23f','e','a',0,'a',0,'bs','t'],
+  ['apple',0,'アプアップル','apple','りんご','#ef5350','r','l',0,0,0,'hs','n'],['panda',0,'コロパンダ','panda','パンダ','#f7f7f7','r','m',0,0,1,'on','s'],
+  ['lion',1,'ガオライオン','lion','ライオン','#f0a830','r','m',0,0,2,'af','n'],['tiger',1,'トラタイガー','tiger','とら','#ff9838','r','c',0,0,2,'af','t'],['fox',1,'コンフォックス','fox','きつね','#ff8a3d','e','c',0,0,2,'aw','n'],
+  ['owl',1,'ホーオウル','owl','ふくろう','#a1784f','e','c',0,'a',0,'bk','s'],['robot',1,'ピポロボット','robot','ロボット','#b0bec5','t','a',0,0,0,'os','*'],
+  ['thunder',2,'ゴロサンダー','thunder','かみなり','#ffe24d','c','n',2,0,0,'af','t'],['ninja',2,'シノビニンジャ','ninja','忍者','#454b6b','t','n',0,0,2,'as','n'],['unicorn',2,'ユメユニコーン','unicorn','ユニコーン','#ffe3f1','r','c',1,'a',2,'bs','*'],
+  ['hero',3,'ブレイブヒーロー','hero','英雄','#1e88e5','t','n',1,'a',0,'af','*'],
+  ['dream',4,'ドリームスター','dream','夢','#b388ff','s','n','k','a',0,'bs','n']
+];
+/* タイプと特性（パートナーにしているときだけ効く。効果はコインだけで、XPやレベルには関係しない） */
+const TYPES = {a:['どうぶつ','#a8703f','なかよし','1セットやりきるとコイン＋3'], s:['そら','#3d9be0','ラッキー','もう持っているなかまが出たとき、もどるコインが2倍'], w:['みず','#2f6fed','みみすまし','リスニングに正解するとコイン＋1'],
+  n:['しぜん','#2e9d57','こつこつ','今日のミッションクリアでコイン＋10'], f:['ほのお','#e5304a','もえるコンボ','コンボ中（3問れんぞく〜）の正解でコイン＋1'], m:['ふしぎ','#8e5ad9','かがやき','全問正解のボーナスコイン＋10'], l:['でんせつ','#f59f00','おうじゃ','レベルアップのコイン＋10']};
+const TYPE_OF = {}; Object.entries({a:'dog cat rabbit mouse pig sheep cow monkey horse bear snake frog elephant giraffe turtle panda lion tiger fox', s:'bird butterfly duck cloud wind moon star rainbow space bee owl',
+  w:'fish dolphin whale rain snow river sea ice penguin', n:'flower leaf stone egg tree mountain forest earth apple', f:'fire sun dragon phoenix thunder', m:'clock key music castle robot ninja unicorn hero', l:'king dream'}).forEach(([t, ids]) => ids.split(' ').forEach(id => TYPE_OF[id] = t));
+/* 性格：なかまになったときにランダムで決まる。[名前, ひとこと1, ひとこと2] */
+const NAT = [['がんばりや','今日もいっしょにがんばろう！','1問ずつ、こつこつだよ！'],['のんびり','ゆっくりでいいよ〜','きゅうけいも大事だよ〜'],['ゆうかん','むずかしい問題もこわくない！','チャレンジあるのみ！'],['おちゃめ','えへへ、ガチャひいちゃう？','まちがえてもドンマイ！'],
+  ['まじめ','ふくしゅうは大切です','ミッション、わすれずに'],['やんちゃ','はやくやろうぜ！','コンボきめようぜ！'],['てれや','…きみとなら、がんばれる','…いつもありがとう'],['れいせい','おちついて聞けば、わかる','ヒントは英文の中にある'],
+  ['ようき','イェーイ！レッツ・スタディ！','今日もぜっこうちょう！'],['くいしんぼう','コインたくさんほしいな〜','おやつの前に10問！']];
+function natOf(id){ if (S.g.nat[id] == null || !NAT[S.g.nat[id]]) S.g.nat[id] = Math.floor(Math.random() * NAT.length); return NAT[S.g.nat[id]]; }
+const buddyId = () => (S.g.buddy && S.g.own[S.g.buddy] && MONBY[S.g.buddy]) ? S.g.buddy : '';
+const ab = t => { const b = buddyId(); return b && TYPE_OF[b] === t; };
+const frLv = n => Math.min(10, 1 + Math.floor(Math.sqrt((n || 0) / 10)));
+const frNext = n => { const l = frLv(n); return l >= 10 ? 0 : l * l * 10 - (n || 0); };
+const tchip = id => { const t = TYPES[TYPE_OF[id]]; return `<span class="tchip" style="background:${t[1]}">${t[0]}タイプ</span>`; };
+const MONBY = {}; MONS.forEach(m => MONBY[m[0]] = m);
+const coins = () => S.g.ce - S.g.cs, tickets = () => S.g.te - S.g.ts;
+function addCoin(n){ S.g.ce += n; sesCoin += n; }
+function resExtra(sel){ const x = $(sel).closest('.xpg'); let c = x.parentElement.querySelector('.cng'); if (!c) { c = document.createElement('span'); c.className = 'cng'; x.after(c); } c.innerHTML = COIN + '+' + sesCoin + ' コイン'; }
+/* なかまの絵：形・耳・つの・はね・しっぽ・顔を組み合わせてかく */
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f).toString(16).padStart(2, '0')).join(''); };
+const mir = t => t + `<g transform="matrix(-1 0 0 1 100 0)">${t}</g>`;
+const STARP = (() => { let d = ''; for (let i = 0; i < 10; i++) { const a = (-90 + i * 36) * Math.PI / 180, r = i % 2 ? 21 : 37; d += (i ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(1) + ' ' + (60 + r * Math.sin(a)).toFixed(1); } return d + 'Z'; })();
+const CLD = '<circle cx="32" cy="64" r="17"/><circle cx="50" cy="52" r="21"/><circle cx="68" cy="64" r="17"/><circle cx="50" cy="68" r="20"/>';
+const BODY = { /* [てっぺんのy, 顔のy, 耳のひらき, おなか, かく関数] */
+  r:[33,58,16,1,(C,K) => `<ellipse cx="50" cy="60" rx="30" ry="27" fill="${C}" stroke="${K}" stroke-width="2.5"/>`],
+  e:[27,56,12,1,(C,K) => `<ellipse cx="50" cy="58" rx="25" ry="31" fill="${C}" stroke="${K}" stroke-width="2.5"/>`],
+  w:[41,62,22,1,(C,K) => `<ellipse cx="50" cy="64" rx="36" ry="23" fill="${C}" stroke="${K}" stroke-width="2.5"/>`],
+  t:[30,54,14,1,(C,K) => `<rect x="28" y="30" width="44" height="58" rx="18" fill="${C}" stroke="${K}" stroke-width="2.5"/>`],
+  g:[38,56,14,1,(C,K) => `<path d="M24 62C24 30 76 30 76 62V86l-8.7-6-8.7 6-8.6-6-8.7 6-8.6-6-8.7 6Z" fill="${C}" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>`],
+  d:[22,64,0,0,(C,K) => `<path d="M50 22C62 40 78 50 78 66a28 24 0 0 1-56 0C22 50 38 40 50 22Z" fill="${C}" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>`],
+  s:[23,60,0,0,(C,K) => `<path d="${STARP}" fill="${C}" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>`],
+  c:[31,60,20,0,(C,K) => `<g fill="${K}" stroke="${K}" stroke-width="5">${CLD}</g><g fill="${C}">${CLD}</g>`]
+};
+function monSVG(m, sil){
+  const [id, r, , , , col, body, ears, horn, wing, tail, face, pat] = m;
+  const C = col, D = shade(col, -.28), B = shade(col, .55), K = '#0b1230', [T, fy, dx, belly, bf] = BODY[body], st = `stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`;
+  let s = '';
+  if (wing === 'b') s += mir(`<path d="M27 56L5 38l5 15-8 5 10 5-5 10 21-6Z" fill="${D}" ${st}/>`);
+  if (wing === 'a') s += mir(`<ellipse cx="15" cy="52" rx="15" ry="8" fill="#ffffff" ${st} transform="rotate(-28 15 52)"/><ellipse cx="17" cy="62" rx="12" ry="6.5" fill="#ffffff" ${st} transform="rotate(-8 17 62)"/>`);
+  if (wing === 'f') s += mir(`<path d="M28 60C10 54 6 40 4 32c8 6 10 8 14 8-2-6-2-10 0-14 6 12 14 16 14 28Z" fill="#ffbd1a" stroke="#e0431a" stroke-width="2.5" stroke-linejoin="round"/>`);
+  if (tail === 1) s += `<circle cx="80" cy="80" r="7" fill="${B}" ${st}/>`;
+  if (tail === 2) s += `<path d="M74 78q18 0 14-18q-2-8-9-3" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M74 78q18 0 14-18q-2-8-9-3" stroke="${C}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  if (tail === 3) s += `<path d="M76 80q15 2 15-13q0-10-6-17q0 8-5 9q-4 8-4 21Z" fill="#ff7a1f" stroke="#e0431a" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (tail === 4) s += `<path d="M78 66L96 52v28Z" fill="${D}" ${st}/>`;
+  if (ears === 'c') s += mir(`<path d="M${40-dx} ${T+14}L${45-dx} ${T-9}L${60-dx} ${T+7}Z" fill="${C}" ${st}/>`);
+  if (ears === 'b') s += mir(`<ellipse cx="41" cy="${T-8}" rx="6.5" ry="17" fill="${C}" ${st} transform="rotate(-8 41 ${T-8})"/><ellipse cx="41" cy="${T-8}" rx="3" ry="11" fill="#ffb3c1" transform="rotate(-8 41 ${T-8})"/>`);
+  if (ears === 'm') s += mir(`<circle cx="${46-dx}" cy="${T+5}" r="9.5" fill="${C}" ${st}/><circle cx="${46-dx}" cy="${T+5}" r="4.5" fill="${B}"/>`);
+  if (ears === 'd') s += mir(`<ellipse cx="${38-dx}" cy="${T+22}" rx="7.5" ry="15" fill="${D}" ${st} transform="rotate(14 ${38-dx} ${T+22})"/>`);
+  if (ears === 'f') s += `<path d="M43 ${T+6}L52 ${T-13}L61 ${T+7}Z" fill="${D}" ${st}/>`;
+  if (ears === 'l') s += `<path d="M50 ${T+4}V${T-8}" stroke="${K}" stroke-width="2.5"/><path d="M50 ${T-8}q-14-10-16 2q10 8 16-2ZM50 ${T-8}q14-12 17 0q-10 9-17 0Z" fill="#59c95a" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`;
+  if (ears === 'a') s += mir(`<path d="M42 ${T+4}Q36 ${T-8} 34 ${T-12}" stroke="${K}" stroke-width="2.5" fill="none"/><circle cx="34" cy="${T-13}" r="4" fill="${B}" stroke="${K}" stroke-width="2"/>`);
+  s += bf(C, K);
+  if (belly) s += `<ellipse cx="50" cy="${fy+14}" rx="15" ry="10" fill="${B}" opacity=".9"/>`;
+  const py = Math.max(T + 5, fy - 24);
+  if (pat === 's') s += `<circle cx="34" cy="${fy-11}" r="4" fill="${D}"/><circle cx="67" cy="${fy-9}" r="3" fill="${D}"/><circle cx="66" cy="${fy+15}" r="3.5" fill="${D}"/>`;
+  if (pat === 't') s += `<path d="M44 ${py+1}v6M50 ${py}v7M56 ${py+1}v6" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`;
+  if (pat === '*') s += `<path transform="translate(50 ${fy+15}) scale(.42)" d="M0-12 3.5-4 12-3.7 5.5 2 7.6 10.5 0 6 -7.6 10.5 -5.5 2 -12-3.7 -3.5-4Z" fill="#ffbd1a" stroke="#b97a00" stroke-width="2"/>`;
+  if (horn === 1) s += `<path d="M45 ${T+6}L50 ${T-15}L55 ${T+6}Z" fill="#ffd75e" ${st}/>`;
+  if (horn === 2) s += mir(`<path d="M36 ${T+9}L32 ${T-8}L45 ${T+4}Z" fill="#fff3d6" ${st}/>`);
+  if (horn === 'k') s += `<path d="M33 ${T+6}V${T-10}l8.5 8 8.5-13 8.5 13 8.5-8V${T+6}Z" fill="#ffd700" ${st}/><circle cx="50" cy="${T-1}" r="2.6" fill="#e5304a"/>`;
+  const ed = body === 'w' ? 14 : 11, ex = 50 - ed, e = face[0], mo = face[1], y = fy + 8;
+  if (e === 'o') s += mir(`<circle cx="${ex}" cy="${fy}" r="4.2" fill="${K}"/><circle cx="${ex-1.2}" cy="${fy-1.4}" r="1.4" fill="#ffffff"/>`);
+  if (e === 'b') s += mir(`<circle cx="${ex}" cy="${fy}" r="6" fill="${K}"/><circle cx="${ex-1.8}" cy="${fy-2}" r="2.1" fill="#ffffff"/><circle cx="${ex+2}" cy="${fy+2}" r="1" fill="#ffffff"/>`);
+  if (e === 'h') s += mir(`<path d="M${ex-4.5} ${fy+1}q4.5-6 9 0" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
+  if (e === 'a') s += mir(`<circle cx="${ex}" cy="${fy+1}" r="4" fill="${K}"/><circle cx="${ex-1}" cy="${fy}" r="1.3" fill="#ffffff"/><path d="M${ex-6} ${fy-7}l11 4" stroke="${K}" stroke-width="2.8" stroke-linecap="round"/>`);
+  if (e === 'z') s += mir(`<path d="M${ex-4.5} ${fy}q4.5 4 9 0" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
+  s += mir(`<circle cx="${ex-8}" cy="${fy+7}" r="4" fill="#ff8fa3" opacity=".55"/>`);
+  const sm = `<path d="M45 ${y}q5 5 10 0" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if (mo === 's') s += sm;
+  if (mo === 'n') s += `<ellipse cx="50" cy="${y-1}" rx="3" ry="2.2" fill="${K}"/><path d="M50 ${y+1}v2M44.5 ${y+3}q2.8 3 5.5 0q2.8 3 5.5 0" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if (mo === 'w') s += `<path d="M44 ${y}q3 4 6 0q3 4 6 0" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if (mo === 'p') s += `<ellipse cx="50" cy="${y+1}" rx="7" ry="5" fill="#ff8fa3" stroke="${K}" stroke-width="2"/><circle cx="47.5" cy="${y+1}" r="1.3" fill="${K}"/><circle cx="52.5" cy="${y+1}" r="1.3" fill="${K}"/>`;
+  if (mo === 'k') s += `<path d="M44.5 ${y-2}h11l-5.5 7.5Z" fill="#ff9f1c" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`;
+  if (mo === 'f') s += sm + `<path d="M46 ${y+1.6}l1.7 3.8 1.7-3Z" fill="#ffffff" stroke="${K}" stroke-width="1"/><path d="M50.6 ${y+2.4}l1.7 3 1.7-3.8Z" fill="#ffffff" stroke="${K}" stroke-width="1"/>`;
+  if (mo === 'o') s += `<ellipse cx="50" cy="${y+2}" rx="4" ry="4.5" fill="#7a1f2b" stroke="${K}" stroke-width="2"/>`;
+  if (sil) return `<svg viewBox="0 0 100 100" class="mon" aria-hidden="true">${s.replace(/fill="(#[0-9a-fA-F]{3,8})"/g, 'fill="#2a3570"').replace(/stroke="#[0-9a-fA-F]{3,8}"/g, 'stroke="#222c60"').replace(/opacity="[^"]*"/g, '')}<text x="50" y="68" text-anchor="middle" font-size="30" fill="#6b78c4" font-family="Dela Gothic One,sans-serif">?</text></svg>`;
+  let aura = '';
+  if (r >= 2) aura = (r === 4 ? '<defs><linearGradient id="urg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".35" stop-color="#ffd75e"/><stop offset=".65" stop-color="#6ff0ff"/><stop offset="1" stop-color="#c9a6ff"/></linearGradient></defs>' : '')
+    + `<circle cx="50" cy="56" r="48" fill="${['','','#ff8fd0','#ffd75e','url(#urg)'][r]}" opacity="${r === 4 ? .55 : .3}"/>`
+    + (r >= 3 ? [[10,18,.5],[88,24,.4],[90,84,.5],[12,88,.35]].map(([x,yy,sc]) => `<path transform="translate(${x} ${yy}) scale(${sc})" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z" fill="#ffffff" stroke="#f59f00" stroke-width="1.5"/>`).join('') : '');
+  return `<svg viewBox="0 0 100 100" class="mon" role="img" aria-label="${esc(m[2])}">${aura}${s}</svg>`;
+}
+function capsule(r){
+  /* ガチャのカプセル：上が透明のふた、下が色つき、中に星 */
+  const col = r === 4 ? 'url(#cpg)' : ['#9aa5c4','#2d6bff','#c2389b','#ffbd1a'][r], seam = r === 4 ? '#c2185b' : shade(['#9aa5c4','#2d6bff','#c2389b','#ffbd1a'][r], -.35);
+  return `<svg viewBox="0 0 100 100" class="mon" aria-hidden="true">${r === 4 ? '<defs><linearGradient id="cpg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".35" stop-color="#ffd75e"/><stop offset=".65" stop-color="#6ff0ff"/><stop offset="1" stop-color="#c9a6ff"/></linearGradient></defs>' : ''}<g transform="rotate(-18 50 50)"><path d="M10 54a40 40 0 0 0 80 0Z" fill="${col}" stroke="#0b1230" stroke-width="4" stroke-linejoin="round"/><path d="M10 54a40 40 0 0 1 80 0Z" fill="#dff4ff" fill-opacity=".55" stroke="#0b1230" stroke-width="4" stroke-linejoin="round"/><path d="M10 54h80" stroke="${seam}" stroke-width="5"/><path transform="translate(50 36) scale(1.15)" d="M0-12 3.5-4 12-3.7 5.5 2 7.6 10.5 0 6 -7.6 10.5 -5.5 2 -12-3.7 -3.5-4Z" fill="#ffd75e" stroke="#b97a00" stroke-width="1.6"/><path d="M22 40q6-16 22-21" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="34" cy="72" r="4" fill="#ffffff" opacity=".5"/></g></svg>`;
+}
+function rollR(min){ if (S.g.pity >= 29) min = Math.max(min, 2); let tot = 0; for (let i = min; i < 5; i++) tot += RATE[i]; let x = Math.random() * tot; for (let i = min; i < 5; i++) { x -= RATE[i]; if (x < 0) return i; } return min; }
+function pullOne(min){
+  const r = rollR(min || 0), pool = MONS.filter(m => m[1] === r), m = pool[Math.floor(Math.random() * pool.length)], had = S.g.own[m[0]] || 0;
+  S.g.own[m[0]] = had + 1; S.g.n++; S.g.pity = r >= 2 ? 0 : S.g.pity + 1;
+  const back = had ? DUP[r] * (ab('s') ? 2 : 1) : 0; S.g.ce += back; natOf(m[0]);
+  return {m, isNew: !had, back};
+}
+function doPull(kind){
+  if (GX) return;
+  const res = [];
+  if (kind === 'free') { if (S.g.fd === today()) { toast('今日の無料ガチャはもうひいたよ。また明日！'); return; } S.g.fd = today(); res.push(pullOne()); }
+  else if (kind === 'tk') { if (tickets() < 1) { toast('チケットがないよ。ランクアップでもらえる！'); return; } S.g.ts++; res.push(pullOne(2)); }
+  else if (kind === 1) { if (coins() < COST) { toast(`コインがたりないよ。あと${COST - coins()}コイン！`); return; } S.g.cs += COST; res.push(pullOne()); }
+  else { if (coins() < COST10) { toast(`コインがたりないよ。あと${COST10 - coins()}コイン！`); return; } S.g.cs += COST10; for (let i = 0; i < 10; i++) res.push(pullOne(i === 9 && !res.some(x => x.m[1] >= 1) ? 1 : 0)); }
+  if (!S.g.buddy) S.g.buddy = res[0].m[0];
+  checkBadges(); save(); gxStart(res);
+}
+let GX = null;
+function gxStart(res){
+  stop(); GX = {res, i:-1, phase:'cap', top:Math.max(...res.map(x => x.m[1])), t:0};
+  const el = $('#gx'); el.hidden = false; el.className = 'gx t' + GX.top;
+  el.innerHTML = `<div class="gxin"><div class="gcap">${capsule(GX.top)}</div><p class="gmsg dg">タップでオープン！</p></div>`;
+  GX.t = setTimeout(() => { if (GX && GX.i === -1) gxNext(); }, 2600);
+}
+function gxNext(){
+  if (!GX || GX.phase === 'sum') return;
+  clearTimeout(GX.t); GX.i++;
+  if (GX.i >= GX.res.length) { GX.res.length > 1 ? gxSummary() : gxEnd(); return; }
+  const x = GX.res[GX.i], m = x.m, r = m[1], el = $('#gx'), many = GX.res.length > 1, i = GX.i;
+  GX.phase = 'card'; el.className = 'gx t' + r;
+  el.innerHTML = `${r >= 3 ? '<div class="rays"></div>' : ''}<div class="gxin"><div class="gcard" style="--rc:${RC[r]}">${x.isNew ? '<span class="newtag big">NEW!</span>' : ''}<span class="rchip">${RN[r]}・${RJ[r]}</span><div class="gart">${monSVG(m)}</div><h3 class="dg">${esc(m[2])}</h3><p class="gen"><span class="en">${esc(m[3])}</span>＝${esc(m[4])}<button class="mini" data-act="sayMon" data-id="${m[0]}" aria-label="発音を聞く">${SPK}</button></p><p class="gdup" style="color:#0b1230">${tchip(m[0])}　性格：${natOf(m[0])[0]}</p>${x.isNew ? '' : `<p class="gdup">もうなかまだよ → ${x.back}コインがもどってきた！</p>`}</div><p class="gmsg">${many ? `${i+1} / ${GX.res.length}　タップで次へ` : 'タップでとじる'}</p>${many ? '<button class="btn sec" data-act="gxSkip">まとめて見る</button>' : ''}</div>`;
+  const big = sfx(r >= 2 ? 'up' : 'ok'); if (r >= 2) burst();
+  if (!many) setTimeout(() => { if (GX && GX.i === i && GX.phase === 'card') say([{t:m[3], lang:'en', who:'n'}], 'word'); }, big ? 800 : 200);
+}
+function gxSummary(){
+  GX.phase = 'sum'; const el = $('#gx'); el.className = 'gx';
+  el.innerHTML = `<div class="gxin"><h2 class="dg" style="font-size:26px">ガチャ結果</h2><div class="gsum">${GX.res.map(x => `<div class="mc r${x.m[1]}">${x.isNew ? '<span class="newtag">NEW</span>' : ''}${monSVG(x.m)}<b>${RN[x.m[1]]}</b><small>${esc(x.m[2])}</small></div>`).join('')}</div><p class="gmsg">NEW ${GX.res.filter(x => x.isNew).length}体　もどってきたコイン ${GX.res.reduce((a,x) => a + x.back, 0)}</p><div class="row" style="margin:4px 0 0;width:100%"><button class="btn" data-act="gxClose">とじる</button></div></div>`;
+}
+function gxEnd(){ if (GX) clearTimeout(GX.t); GX = null; stop(); const el = $('#gx'); el.hidden = true; el.innerHTML = ''; render(); }
+function renderGacha(){
+  if (!S.g.hi) { S.g.hi = 1; save(); }
+  const c = coins(), tk = tickets(), fr = S.g.fd !== today(), own = Object.keys(S.g.own).length;
+  $('#gCoin').textContent = c; $('#gTk').textContent = tk;
+  $('#gBtns').innerHTML = (fr ? '<button class="gbtn free" data-act="gFree">無料ガチャをひく<small>1日1回・コインはへらないよ</small></button>' : '')
+    + (tk > 0 ? `<button class="gbtn tk" data-act="gTicket">SR確定チケットでひく<small>のこり${tk}枚・SR以上が必ず出る</small></button>` : '')
+    + `<button class="gbtn${c < COST ? ' no' : ''}" data-act="gPull1">1回ひく<small>${COST}コイン${c < COST ? `（あと${COST - c}コイン）` : ''}</small></button>`
+    + `<button class="gbtn ten${c < COST10 ? ' no' : ''}" data-act="gPull10">10回ひく<small>${COST10}コイン・R以上1体確定${c < COST10 ? `（あと${COST10 - c}コイン）` : ''}</small></button>`
+    + (fr ? '' : '<p class="note" style="margin:0;text-align:center">今日の無料ガチャはひいたよ。また明日！</p>');
+  $('#gPity').textContent = `あと${30 - S.g.pity}回ひくまでに、SR以上のなかまが必ず1体出るよ`;
+  $('#gOwn').textContent = `${own} / ${MONS.length}`;
+  $('#gTypes').innerHTML = Object.values(TYPES).map(t => `<tr><td data-l="タイプ"><span class="tchip" style="background:${t[1]}">${t[0]}</span></td><td data-l="特性">${t[2]}</td><td data-l="力">${t[3]}</td></tr>`).join('');
+  $('#gCol').innerHTML = [4,3,2,1,0].map(r => { const list = MONS.filter(m => m[1] === r);
+    return `<h3 class="gh r${r}"><i>${RN[r]}</i>${RJ[r]}　${list.filter(m => S.g.own[m[0]]).length}/${list.length}</h3><div class="mgrid">${list.map(m => { const n = S.g.own[m[0]] || 0;
+      return `<button class="mc r${r}${n ? '' : ' no'}${n && S.g.buddy === m[0] ? ' bd' : ''}" data-act="monOpen" data-id="${m[0]}">${n > 1 ? `<span class="cnt2">×${n}</span>` : ''}${monSVG(m, !n)}<small>${n ? esc(m[2]) : '？？？'}</small></button>`; }).join('')}</div>`; }).join('');
+}
+function monOpen(id){
+  const m = MONBY[id], n = S.g.own[id] || 0, r = m[1], box = $('#mdetIn');
+  box.innerHTML = n ? `<span class="rchip r${r}" style="background:${RC[r]}">${RN[r]}・${RJ[r]}</span><div style="width:200px;margin:8px auto">${monSVG(m)}</div><h2>${esc(m[2])}</h2><p class="gen" style="justify-content:center"><span class="en">${esc(m[3])}</span>＝${esc(m[4])}<button class="mini" data-act="sayMon" data-id="${id}" aria-label="発音を聞く">${SPK}</button></p><div class="minfo"><div>${tchip(id)}　性格：<b>${natOf(id)[0]}</b></div><div>特性「<b>${TYPES[TYPE_OF[id]][2]}</b>」<small>　${TYPES[TYPE_OF[id]][3]}（パートナーのとき）</small></div><div>なかよしLv <b>${frLv(S.g.fr[id])}</b><small>　${frNext(S.g.fr[id]) ? `あと${frNext(S.g.fr[id])}問正解で次のLv` : 'さいこうのなかよし！'}・もっている数 ${n}</small><div class="frb"><i style="width:${frLv(S.g.fr[id]) * 10}%"></i></div></div></div><div class="row" style="margin:12px 0 0"><button class="btn sec" data-act="monClose">とじる</button>${S.g.buddy === id ? '<button class="btn" disabled>いまのパートナー</button>' : `<button class="btn" data-act="buddySet" data-id="${id}">パートナーにする</button>`}</div>`
+    : `<span class="rchip" style="background:${RC[r]}">${RN[r]}・${RJ[r]}</span><div style="width:180px;margin:8px auto">${monSVG(m, true)}</div><h2>？？？</h2><p class="note">まだ出会っていないなかま。ガチャで出会えるかも！</p><div class="row" style="margin:12px 0 0"><button class="btn sec" data-act="monClose">とじる</button></div>`;
+  $('#mdet').hidden = false;
+  if (n) say([{t:m[3], lang:'en', who:'n'}], 'word');
+}
+function ranksHTML(){
+  const L = lvl(S.xp).l, {k} = rankOf(L);
+  return RANKS.map((r,i) => `<div class="rk${i === k ? ' cur' : i < k ? ' done' : ''}"><span>${emblem(r[0], 36)}</span><span><b>${r[1]}</b><small>レベル${r[0]}${RANKS[i+1] ? (RANKS[i+1][0] - 1 > r[0] ? '〜' + (RANKS[i+1][0] - 1) : '') : '〜'}</small></span><span class="rks">${i < k ? 'クリア' : i === k ? 'いまここ' : `あと${r[0] - L}レベル`}</span></div>`).join('');
+}
 
 /* ---------- セーブ画面 ---------- */
 const hasProgress = () => (S.ses.w || 0) + (S.ses.l || 0) + (S.ses.f || 0) > 0 || Object.keys(S.days).length > 0;
@@ -1428,6 +1744,12 @@ const ACT = {
     if (c.length < 16) { toast('家族コードは16文字です'); return; }
     if (c === BK.code) { toast('いまと同じ家族コードです'); return; }
     ask('この家族コードの記録にする？', 'いまの記録と、その家族コードの記録を合体させます。', '切りかえる', async () => { $('#smodal').hidden = true; await bkStart(c); toast('家族コードを切りかえました'); show('home'); }); },
+  gacha: () => show('gacha'), ranks: () => { show('stats'); const el = $('#rankRoad'); if (el) el.scrollIntoView(); },
+  gFree: () => doPull('free'), gTicket: () => doPull('tk'), gPull1: () => doPull(1), gPull10: () => doPull(10),
+  gxTap: () => gxNext(), gxSkip: () => { if (GX) { clearTimeout(GX.t); stop(); gxSummary(); } }, gxClose: () => gxEnd(),
+  monOpen: b => monOpen(b.dataset.id), monClose: () => { stop(); $('#mdet').hidden = true; },
+  buddySet: b => { S.g.buddy = b.dataset.id; save(); $('#mdet').hidden = true; toast(`「${MONBY[b.dataset.id][2]}」をパートナーにしたよ`); render(); },
+  sayMon: b => say([{t:MONBY[b.dataset.id][3], lang:'en', who:'n'}], 'word'),
   saveOpen: () => { $('#smodal').hidden = false; $('#pasteBox').hidden = true; makeCode(); renderSaveBar(); renderBkBox(); },
   smClose: () => { $('#smodal').hidden = true; },
   saveFile: async () => {
@@ -1465,6 +1787,8 @@ $('#optAuto').addEventListener('change', e => { S.set.auto = e.target.checked; s
 $('#rate').addEventListener('input', e => { S.set.rate = +e.target.value; $('#rateV').textContent = S.set.rate < .9 ? 'ゆっくり' : S.set.rate > 1.05 ? 'はやい' : 'ふつう'; });
 $('#rate').addEventListener('change', save);
 document.addEventListener('keydown', e => {
+  if (GX) { if (e.key === 'Escape') gxEnd(); else if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) { e.preventDefault(); gxNext(); } return; }
+  if (!$('#mdet').hidden) { if (e.key === 'Escape') ACT.monClose(); return; }
   if (!$('#modal').hidden) { if (e.key === 'Escape') ACT.mNo(); return; }
   if (!$('#smodal').hidden) { if (e.key === 'Escape') ACT.smClose(); return; }
   if (!$('#vpick').hidden) { if (e.key === 'Escape') ACT.vpClose(); return; }
@@ -1491,6 +1815,7 @@ document.addEventListener('keydown', e => {
   }
 });
 renderHome();
+if (!S.g.hi && (coins() > 0 || tickets() > 0)) setTimeout(() => toast('新登場「なかまガチャ」！ これまでのがんばりにコインとチケットをプレゼント'), 1200);
 }
 </script>
 <script>

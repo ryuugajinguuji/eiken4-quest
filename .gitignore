@@ -1,1 +1,4 @@
 *.zip
+.context-diet/
+temp/
+.playwright-mcp/
