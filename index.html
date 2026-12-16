@@ -89,6 +89,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
   <section class="hud"><div class="wrap hudin">
     <div class="emb" id="emb" data-act="ranks" role="button" tabindex="0" aria-label="ランクロードを見る"></div>
     <div>
+      <div class="exam" id="examCd" hidden></div>
       <div class="rkname dg" id="rkName">ルーキー</div>
       <div class="lv">レベル <b id="lvNum">1</b>　<span id="totXP">0</span> XP　<span class="hc" data-act="gacha" role="button" tabindex="0" aria-label="なかまガチャへ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffbd1a" stroke="#b97a00" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7a4b00" font-family="Lexend,sans-serif">C</text></svg><b id="hCoin">0</b></span></div>
       <div class="bar"><i id="xpBar"></i></div>
@@ -113,12 +114,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
       <ul class="mis" id="mis"></ul>
       <div class="mdone" id="mdone">2つクリアでボーナス +100 XP</div>
     </section>
+<style>
+.exam{display:inline-block;background:#ffbd1a;color:#3a2700;font-weight:800;font-size:14px;border-radius:99px;padding:3px 14px;margin-bottom:6px}
+.exam b{font-family:"Dela Gothic One";font-weight:400;font-size:20px}
+.chc{padding:16px 20px;margin-top:14px}.chc h2{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.chc h2 small{font-family:"M PLUS Rounded 1c";font-size:13px;color:var(--mut);font-weight:700}
+.bbar{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;margin-top:14px;cursor:pointer;background:linear-gradient(120deg,#1a1033,#5b1a3a);color:#fff;box-shadow:0 5px 0 #0d0820}
+.bbar b{display:block;font-family:"Dela Gothic One";font-weight:400;font-size:19px}.bbar small{display:block;font-weight:700;font-size:13px}
+.bbar .gb-art{width:64px;height:64px;background:#ffffff1f;border-radius:16px;padding:4px}
+.bbar.done{filter:saturate(.4);opacity:.8}
+@media(max-width:520px){.bbar{grid-template-columns:52px minmax(0,1fr)}.bbar .gb-art{width:52px;height:52px}.bbar .btn{grid-column:1/-1}}
+.bossbar{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;margin-bottom:12px;background:linear-gradient(120deg,#1a1033,#5b1a3a);color:#fff}
+.bossbar b{font-size:18px}.bossbar small{display:block;font-weight:800;font-size:13px}
+.bhp{height:14px;border-radius:99px;background:#ffffff2e;overflow:hidden;margin:4px 0}.bhp i{display:block;height:100%;background:linear-gradient(90deg,#ff5c73,#ffbd1a);border-radius:99px;transition:width .4s}
+.bsp.hit{animation:bhit .45s}
+@keyframes bhit{20%{transform:translateX(-8px) rotate(-8deg);filter:brightness(2.5)}60%{transform:translateX(8px) rotate(6deg)}}
+.frl{display:block;margin-top:10px;font-weight:800;font-size:14px}
+.evrow{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:10px}.evrow div{width:76px;text-align:center;opacity:.75}.evrow div.on{opacity:1}.evrow small{display:block;font-size:11px;font-weight:800;color:var(--mut)}.evrow i{font-style:normal;font-weight:800;color:var(--mut)}
+.evo0{width:min(56vw,210px);animation:evoglow .45s infinite alternate}
+@keyframes evoglow{to{filter:brightness(3) saturate(0);transform:scale(1.06)}}
+.r5{--rc:#5b1a3a}
+</style>
+    <section class="card chc"><h2>今日のチャレンジ <small>3つクリアで ごほうびガチャ</small></h2><ul class="mis" id="chList"></ul></section>
     <section class="card savebar" id="saveBar"></section>
 <style>
 .emb{position:relative;cursor:pointer}.bud{position:absolute;right:-16px;bottom:-6px;width:58px;filter:drop-shadow(0 3px 0 #0005)}
 .hc{display:inline-flex;align-items:center;gap:4px;background:#0000002e;border-radius:99px;padding:2px 10px 2px 4px;cursor:pointer;vertical-align:middle}.hc svg{width:20px;height:20px}.hc b{font-size:16px!important;color:#fff!important}
 .nx{font-size:13px;font-weight:800;margin-top:4px;color:#ffe9a8}
-@media(max-width:600px){.bud{width:44px;right:-10px}}
+@media(max-width:600px){.bud{width:40px;right:auto;left:-10px;bottom:-12px}}
 .mon{display:block;width:100%;height:auto}
 .gbar{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;margin-top:14px;cursor:pointer;background:linear-gradient(120deg,#2a1b8f,#c2389b);color:#fff;box-shadow:0 5px 0 #1a0f5c}
 .gbar b{display:block;font-family:"Dela Gothic One";font-weight:400;font-size:19px}.gbar small{display:block;font-weight:700;font-size:13px;opacity:.95}
@@ -130,6 +153,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .cng{display:inline-flex;align-items:center;gap:4px;background:#2a1b8f;color:#fff;font-family:"Dela Gothic One";padding:6px 16px;border-radius:99px;font-size:18px;margin-left:8px;vertical-align:top}.cng svg{width:22px;height:22px}
 </style>
     <section class="card gbar" id="gbar" data-act="gacha" role="button" tabindex="0"></section>
+    <section class="card bbar" id="bbar" data-act="boss" role="button" tabindex="0"></section>
 
 <style>
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
@@ -396,6 +420,7 @@ body.speaking .wave{display:flex}
 </style>
 <main id="v-lplay" class="view" hidden><div class="wrap">
   <div class="prog"><span class="n" id="lpN">1 / 10</span><div class="pbar"><i id="lpBar"></i></div><span class="combo" id="lCombo" hidden></span><button class="quit" data-act="quit">やめる</button></div>
+  <section class="card bossbar" id="bossBar" hidden></section>
   <section class="card lq">
     <div class="ph"><span class="ptag" id="lpPart">第1部</span><p class="inst" id="lpInst"></p></div>
     <div class="scene" data-act="play" role="button" tabindex="0" aria-label="タップで放送を聞く"><div class="emo" id="lpEmo"></div><div><b id="lpScene"></b><span id="lpSub"></span></div></div>
@@ -539,7 +564,7 @@ body.speaking .wave{display:flex}
     <p class="pool" id="gPity" style="margin-bottom:0"></p>
   </section>
   <section class="card sec2"><h2>なかまずかん <small id="gOwn" style="font-family:'M PLUS Rounded 1c';font-size:13px;color:var(--mut)"></small></h2>
-    <p class="note" style="margin:0">なかまの名前は英単語。タップすると発音が聞けるよ。なかまには「タイプ・性格・特性」があって、「パートナー」にすると特性の力でコインがふえる。いっしょに正解するほど、なかよしLvも上がるよ。</p>
+    <p class="note" style="margin:0">なかまの名前は英単語。タップすると発音が聞けるよ。なかまには「タイプ・性格・特性」があって、「パートナー」にすると特性の力でコインがふえる。いっしょに正解するほど なかよしLvが上がって、Lv3とLv7で進化するよ。</p>
     <div id="gCol"></div></section>
   <details class="card"><summary>コインのあつめ方・出る確率</summary>
     <table class="stack"><thead><tr><th>やること</th><th class="r">もらえるもの</th></tr></thead><tbody>
@@ -551,6 +576,10 @@ body.speaking .wave{display:flex}
       <tr><td data-l="やること">レベルアップ</td><td data-l="もらえる" class="r">20コイン</td></tr>
       <tr><td data-l="やること">ランクアップ</td><td data-l="もらえる" class="r">SR確定チケット1枚</td></tr>
       <tr><td data-l="やること">毎日</td><td data-l="もらえる" class="r">無料ガチャ1回</td></tr>
+      <tr><td data-l="やること">今日のチャレンジ（1つごと）</td><td data-l="もらえる" class="r">10コイン</td></tr>
+      <tr><td data-l="やること">今日のチャレンジを3つクリア</td><td data-l="もらえる" class="r">ごほうびガチャ1回</td></tr>
+      <tr><td data-l="やること">ボスバトルに勝つ（負けても10）</td><td data-l="もらえる" class="r">40コイン</td></tr>
+      <tr><td data-l="やること">同じボスに3回勝つ</td><td data-l="もらえる" class="r">ボスがなかまに</td></tr>
     </tbody></table>
     <table class="stack" style="margin-top:14px"><thead><tr><th>タイプ</th><th>特性</th><th>パートナーにしたときの力</th></tr></thead><tbody id="gTypes"></tbody></table>
     <p class="note" style="margin-top:10px">出る確率：N 60%／R 28%／SR 9%／SSR 2.5%／UR 0.5%。SR以上が出ないまま30回ひくと、30回目は必ずSR以上。10回ガチャはR以上が1体は必ず出ます。もう持っているなかまが出たときは、コインが少しもどってきます（N 3・R 6・SR 15・SSR 40・UR 100）。コインは勉強でしか手に入りません（お金はかかりません）。</p>
@@ -594,6 +623,9 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--l
     <div class="sp" style="justify-content:flex-start;margin-top:6px"><button class="spk sm" data-act="testVoice">声をためす</button></div>
     <h3>単語カード</h3>
     <label class="tg"><input type="checkbox" id="optAuto"><span>カードが出たら自動で読む<small>英語→日本語のとき、英単語をすぐに読み上げます</small></span></label>
+    <h3>英検の日</h3>
+    <input type="date" id="examDate" aria-label="英検の日" style="font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card2);color:var(--ink);max-width:240px">
+    <p class="note">ホームの上に「英検まであと◯日」が出ます。</p>
     <h3>効果音</h3>
     <label class="tg"><input type="checkbox" id="optSfx"><span>正解・まちがい・レベルアップの音を鳴らす<small>iPad・iPhoneでは最初はオフ（声と重なると聞こえにくくなることがあるため）</small></span></label>
     <h3>記録のセーブ</h3>
@@ -694,8 +726,8 @@ const RANKS = [[1,'ルーキー','#7aa2ff','#3d63d9'],[3,'ブロンズ','#e0955a
   [40,'フェニックス','#ffc46b','#e0431a'],[45,'ギャラクシー','#7f8cff','#2a1b8f'],[50,'コスモ','#6ff0ff','#5a35d9'],[60,'ミラクル','#ffd1f3','#d93fa8'],
   [70,'アルティメット','#e8e8ff','#40407a'],[80,'インフィニティ','#7dffd9','#0a6b8f'],[90,'エターナル','#fff3b0','#b8860b'],[100,'英検キング','#ffffff','#ffbd1a']];
 const KEY = 'eiken4quest.v1';
-const blankG = () => ({ce:0, cs:0, te:0, ts:0, own:{}, nat:{}, fr:{}, pity:0, fd:'', n:0, buddy:'', hi:0});
-const blank = () => ({v:1, rid:'', bk:0, g:blankG(), xp:0, days:{}, w:{}, L:{}, F:{}, badges:{}, best:0, ses:{w:0,l:0,f:0,perfect:0,mock:0,mockBest:0}, set:{voice:'auto',rate:1,auto:false,twice:true,show1:true,sfx:true,wmode:'card',fhint:true,enV:'',jaV:''}, upd:0});
+const blankG = () => ({ce:0, cs:0, te:0, ts:0, fe:0, fs:0, bw:0, bd:'', own:{}, nat:{}, fr:{}, ev:{}, pity:0, fd:'', n:0, buddy:'', hi:0});
+const blank = () => ({v:1, rid:'', bk:0, g:blankG(), xp:0, days:{}, w:{}, L:{}, F:{}, badges:{}, best:0, ses:{w:0,l:0,f:0,perfect:0,mock:0,mockBest:0}, set:{voice:'auto',rate:1,auto:false,twice:true,show1:true,sfx:true,wmode:'card',fhint:true,enV:'',jaV:'',exam:'2027-01-24'}, upd:0});
 function norm(o){
   const b = blank(); if (!o || typeof o !== 'object') return b;
   const s = Object.assign(b, o);
@@ -704,7 +736,7 @@ function norm(o){
   s.xp = +s.xp || 0; s.best = +s.best || 0; s.upd = +s.upd || 0;
   /* ガチャ追加より前の記録：これまでのXPに合わせてコインとチケットをプレゼント（ほかの記録は何も変えない） */
   const had = o.g && typeof o.g === 'object';
-  s.g = Object.assign(blankG(), had ? o.g : {}); for (const k of ['own','nat','fr']) s.g[k] = Object.assign({}, s.g[k] && typeof s.g[k] === 'object' ? s.g[k] : {});
+  s.g = Object.assign(blankG(), had ? o.g : {}); for (const k of ['own','nat','fr','ev']) s.g[k] = Object.assign({}, s.g[k] && typeof s.g[k] === 'object' ? s.g[k] : {});
   if (!had) { let k = 0; const L = lvl(s.xp).l; RANKS.forEach((x,i) => { if (L >= x[0]) k = i; }); s.g.ce = Math.min(600, Math.floor(s.xp / 10)); s.g.te = k; }
   return s;
 }
@@ -727,9 +759,9 @@ function mergeS(a, b){
   for (const d in (x.days || {})) { const p = o.days[d], q = x.days[d]; if (!p) o.days[d] = q; else for (const f in q) p[f] = Math.max(p[f] || 0, q[f] || 0); }
   for (const k in (x.badges || {})) if (!o.badges[k]) o.badges[k] = x.badges[k];
   const ga = a.g || {}, gb = b.g || {};
-  for (const k of ['ce','cs','te','ts','n','hi']) o.g[k] = Math.max(+ga[k] || 0, +gb[k] || 0);
+  for (const k of ['ce','cs','te','ts','fe','fs','bw','n','hi']) o.g[k] = Math.max(+ga[k] || 0, +gb[k] || 0);
   for (const src of [ga.own || {}, gb.own || {}]) for (const id in src) o.g.own[id] = Math.max(o.g.own[id] || 0, src[id] || 0);
-  for (const src of [ga.fr || {}, gb.fr || {}]) for (const id in src) o.g.fr[id] = Math.max(o.g.fr[id] || 0, src[id] || 0);
+  for (const key of ['fr','ev']) for (const src of [ga[key] || {}, gb[key] || {}]) for (const id in src) o.g[key][id] = Math.max(o.g[key][id] || 0, src[id] || 0);
   for (const src of [ga.nat || {}, gb.nat || {}]) for (const id in src) if (o.g.nat[id] == null) o.g.nat[id] = src[id];
   o.upd = Math.max(a.upd || 0, b.upd || 0);
   return o;
@@ -904,12 +936,13 @@ function medal(i, label){ const hue = ['#ff5a1f','#1748e0','#0e9a55','#ffbd1a','
   return `<svg viewBox="0 0 60 66" aria-hidden="true"><path d="M18 2h10l6 16H24ZM42 2H32l-6 16h10Z" fill="${hue}"/><circle cx="30" cy="40" r="23" fill="#0b1230"/><circle cx="30" cy="40" r="20" fill="${hue}"/><circle cx="30" cy="40" r="14" fill="#fff3"/><text x="30" y="46" text-anchor="middle" font-size="15" fill="#fff" font-family="Dela Gothic One,sans-serif">${esc(label)}</text></svg>`; }
 const BMARK = {g1:'仲',g20:'20',gsr:'SR',gall:'全',lv25:'25',lv50:'50',f100:'穴',first:'1',s3:'3',s7:'7',s14:'14',s30:'30',w100:'100',w500:'500',w1500:'1.5k',m100:'M',m400:'M+',l50:'50',l200:'200',lall:'ALL',perfect:'10',mock:'模',mock24:'合',mis5:'5',lv10:'10'};
 function checkBadges(){
+  checkCh();
   const c = {t:totals(), best:S.best, ma:mastered(), lseen:Object.keys(S.L).length, ses:S.ses.w + S.ses.l, own:Object.keys(S.g.own).length, sr:MONS.filter(m => m[1] >= 2 && S.g.own[m[0]]).length};
   BADGES.forEach(([id,name,,fn], i) => { if (!S.badges[id] && fn(c)) { S.badges[id] = today(); toast(`バッジゲット！「${name}」`, medal(i, BMARK[id])); } });
 }
 
 /* ---------- XPと記録 ---------- */
-let sesXP = 0, sesCoin = 0;
+let sesXP = 0, sesCoin = 0, sesFr = 0;
 function gain(n){
   const before = lvl(S.xp).l; S.xp += n; sesXP += n;
   const after = lvl(S.xp).l;
@@ -926,7 +959,7 @@ function rec(kind, id, ok){
   if (kind === 'w') { d.w++; if (ok) d.wc++; gain(ok ? 10 : 2); }
   else if (kind === 'f') { d.f = (d.f||0) + 1; if (ok) d.fc = (d.fc||0) + 1; gain(ok ? 15 : 2); }
   else { d.l++; if (ok) d.lc++; gain(ok ? 20 : 3); }
-  if (ok) { addCoin((kind === 'l' ? 2 : 1) + (kind === 'l' && ab('w') ? 1 : 0)); const b = buddyId(); if (b) S.g.fr[b] = (S.g.fr[b] || 0) + 1; }
+  if (ok) { addCoin((kind === 'l' ? 2 : 1) + (kind === 'l' && ab('w') ? 1 : 0)); const b = buddyId(); if (b) { const v = kind === 'l' ? 2 : 1, l0 = frLv(S.g.fr[b]); S.g.fr[b] = (S.g.fr[b] || 0) + v; sesFr += v; if (frLv(S.g.fr[b]) > l0) toast(`${mname(b)}の なかよしLvが ${frLv(S.g.fr[b])}に アップ！`); } }
   S.best = Math.max(S.best, streak());
   if (!d.m && d.w + (d.f||0) >= 10 && d.l >= 10) { d.m = 1; gain(100); addCoin(30 + (ab('n') ? 10 : 0)); sfx('up'); toast('今日のミッション、コンプリート！ +100 XP・+30コイン'); burst(); }
   checkBadges(); save();
@@ -1054,6 +1087,7 @@ function sfx(kind){
 function combo(ses, ok, el){
   ses.combo = ok ? (ses.combo || 0) + 1 : 0; ses.maxc = Math.max(ses.maxc || 0, ses.combo);
   const c = $(el);
+  const dd = day(); dd.cb = Math.max(dd.cb || 0, ses.combo); checkCh();
   if (ses.combo >= 3) { gain(5); if (ab('f')) addCoin(1); c.hidden = false; c.textContent = `${ses.combo}コンボ！`; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
   else c.hidden = true;
 }
@@ -1062,6 +1096,7 @@ function combo(ses, ok, el){
 let VIEW = 'home';
 function show(v){
   stop(); VIEW = v; if (WS) clearTimeout(WS.t);
+  if (['home','wres','lres','fres','gacha'].includes(v)) setTimeout(evoCheck, 700);
   document.querySelectorAll('.view').forEach(el => el.hidden = el.id !== 'v-' + v);
   scrollTo(0,0); render();
 }
@@ -1102,9 +1137,16 @@ function renderHome(){
   const bud = MONBY[S.g.buddy], nxt = RANKS[rankOf(L.l).k + 1];
   $('#emb').innerHTML = emblem(L.l) + (bud && S.g.own[bud[0]] ? `<span class="bud">${monSVG(bud)}</span>` : '');
   $('#hCoin').textContent = coins(); $('#nxRank').textContent = nxt ? `次のランク「${nxt[1]}」まで あと${nxt[0] - L.l}レベル` : '最高ランクに到達！';
-  { const cn = coins(), fr = S.g.fd !== today(), tk = tickets(), can = fr || tk > 0 || cn >= COST, gb = $('#gbar');
+  { const cn = coins(), fr = S.g.fd !== today(), tk = tickets(), bo = S.g.fe - S.g.fs, can = fr || tk > 0 || bo > 0 || cn >= COST, gb = $('#gbar');
     gb.className = 'card gbar' + (can ? ' can' : '');
-    gb.innerHTML = `<span class="gb-art">${bud && S.g.own[bud[0]] ? monSVG(bud) : capsule(2)}</span><span><b>なかまガチャ ${S.g.hi ? '' : '<i class="newtag">NEW</i>'}</b><small>${fr ? '今日の無料ガチャがひけるよ！' : tk > 0 ? `SR確定チケットが${tk}枚あるよ！` : cn >= COST ? `${cn}コインあるよ。ガチャがひける！` : `あと${COST - cn}コインで1回ひける（正解するとコインがもらえる）`}　なかま ${Object.keys(S.g.own).length}/${MONS.length}</small>${bud && S.g.own[bud[0]] ? `<small class="say">${esc(bud[2])}「${natOf(bud[0])[1 + new Date().getDate() % 2]}」</small>` : ''}</span><button class="btn" data-act="gacha">ガチャへ</button>`; } $('#rkName').textContent = r[1]; $('#lvNum').textContent = L.l; $('#totXP').textContent = S.xp.toLocaleString();
+    gb.innerHTML = `<span class="gb-art">${bud && S.g.own[bud[0]] ? monSVG(bud) : capsule(2)}</span><span><b>なかまガチャ ${S.g.hi ? '' : '<i class="newtag">NEW</i>'}</b><small>${fr ? '今日の無料ガチャがひけるよ！' : bo > 0 ? `ごほうびガチャが${bo}回ひけるよ！` : tk > 0 ? `SR確定チケットが${tk}枚あるよ！` : cn >= COST ? `${cn}コインあるよ。ガチャがひける！` : `あと${COST - cn}コインで1回ひける（正解するとコインがもらえる）`}　なかま ${Object.keys(S.g.own).length}/${MONS.length}</small>${bud && S.g.own[bud[0]] ? `<small class="say">${esc(mname(bud[0]))}「${natOf(bud[0])[1 + new Date().getDate() % 2]}」　なかよしLv${frLv(S.g.fr[bud[0]])}${frNext(S.g.fr[bud[0]]) ? '（あと' + frNext(S.g.fr[bud[0]]) + 'で次のLv）' : ''}</small>` : ''}</span><button class="btn" data-act="gacha">ガチャへ</button>`; } $('#rkName').textContent = r[1]; $('#lvNum').textContent = L.l; $('#totXP').textContent = S.xp.toLocaleString();
+  { const bn = bossNow(), done = S.g.bd === today(), bb = $('#bbar'); bb.className = 'card bbar' + (done ? ' done' : '');
+    bb.innerHTML = `<span class="gb-art">${monSVG(bn.m, false, 0)}</span><span><b>今日のボスバトル</b><small>${done ? '今日はもう たたかったよ。また明日！' : `${esc(bn.m[2])}が あらわれた！ リスニング10問で たおそう`}　あと${bn.left}回かつと なかまになる</small></span>${done ? '' : '<button class="btn" data-act="boss">バトル！</button>'}`;
+    const dd = S.days[today()] || {};
+    $('#chList').innerHTML = chToday().map((id, i) => { const c = CHS[id], n = Math.min(c[2], c[1](dd)), ok = !!dd['c' + i] || n >= c[2];
+      return `<li><span class="chk${ok ? ' on' : ''}">${ok ? CHECK : ''}</span><div><b>${c[0]}</b><div class="mbar"><i style="width:${n / c[2] * 100}%"></i></div></div><span class="n">${n} / ${c[2]}</span></li>`; }).join('');
+    const ex = examInfo(), ec = $('#examCd'); ec.hidden = !ex || ex.n < -7;
+    if (ex) ec.innerHTML = ex.n > 0 ? `英検まで あと <b>${ex.n}</b> 日（${ex.mo}月${ex.d}日）` : ex.n === 0 ? '今日は英検！ おちついて がんばれ！' : '英検おつかれさま！'; }
   $('#xpBar').style.width = pct(L.cur, L.need) + '%'; $('#xpTxt').textContent = `${L.cur} / ${L.need}`; $('#xpNext').textContent = L.need - L.cur;
   $('#stkNum').textContent = st; $('#stkBest').textContent = `最高 ${S.best}日`; $('#stk').classList.toggle('off', st === 0);
   const t = new Date(); $('#todayLbl').textContent = `${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）`;
@@ -1144,7 +1186,7 @@ function renderWSetup(){
 let WS = null;
 function startWords(list){
   if (!list) { const p = wpool(WSEL.cat, WSEL.src); if (!p.length) { toast('この条件の単語はありません'); return; } list = shuffle(p).slice(0, 10); }
-  sesXP = 0; sesCoin = 0; WS = {dir:WSEL.dir, mode:WSEL.mode, list, i:0, res:[], open:false, combo:0, maxc:0, t:0};
+  sesXP = 0; sesCoin = 0; sesFr = 0; WS = {dir:WSEL.dir, mode:WSEL.mode, list, i:0, res:[], open:false, combo:0, maxc:0, t:0};
   $('#wCombo').hidden = true;
   show('wplay'); drawCard();
 }
@@ -1196,7 +1238,7 @@ function judge(ok){
 }
 function finishWords(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   const n = WS.res.filter(r => r[1]).length, T = WS.res.length;
-  S.ses.w++; gain(20); if (n === T && T >= 10) { S.ses.perfect++; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
+  S.ses.w++; gain(20); if (n === T && T >= 10) { S.ses.perfect++; day().pf = (day().pf || 0) + 1; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
   checkBadges(); save();
   show('wres');
   $('#wrS').textContent = n; $('#wrT').textContent = T; $('#wrXP').textContent = sesXP; resExtra('#wrXP');
@@ -1228,9 +1270,9 @@ function startListen(items, mock){
     if (LSEL.mode === 'mock') { mock = true; items = [1,2,3].flatMap(p => shuffle(LQ.filter(q => q.p === p)).slice(0,10)); }
     else { const p = lpool(LSEL.mode, LSEL.src); if (!p.length) { toast('この条件の問題はありません'); return; } items = shuffle(p).slice(0,10); }
   }
-  sesXP = 0; sesCoin = 0;
+  sesXP = 0; sesCoin = 0; sesFr = 0;
   LS = {mock:!!mock, items:items.map(q => ({q, ord:shuffle(q.c.map((c,i) => i))})), i:0, res:[], done:false, heard:false, combo:0, maxc:0};
-  $('#lCombo').hidden = true;
+  $('#lCombo').hidden = true; $('#bossBar').hidden = true;
   show('lplay'); drawQ();
 }
 function scriptOf(it){
@@ -1264,6 +1306,7 @@ function pick(k){
   const it = LS.items[LS.i], q = it.q, right = it.ord.indexOf(0), ok = k === right;
   LS.done = true; stop();
   LS.res.push([it, ok, k]); rec('l', q.id, ok); sfx(ok ? 'ok' : 'ng'); combo(LS, ok, '#lCombo');
+  if (LS.boss) { const dmg = ok ? (LS.combo >= 3 ? 2 : 1) : 0; LS.boss.hp = Math.max(0, LS.boss.hp - dmg); bossHUD(dmg, ok); }
   document.querySelectorAll('#lpCh .ch').forEach((b,j) => { b.disabled = true; if (j === right) b.classList.add('ok'); else if (j === k) b.classList.add('ng'); if (q.p === 1) b.querySelector('.en').textContent = q.c[it.ord[j]]; });
   const lnb = j => `<button class="lnp" data-act="sayLine" data-j="${j}" aria-label="この文を聞く">${SPK}</button>`;
   const lines = q.l.map(([who,t],j) => `<li>${lnb(j)}<span class="who">${q.p === 3 ? '' : (j % 2 ? 'B' : 'A')}</span><span class="en">${esc(t)}</span></li>`).join('') + (q.q ? `<li>${lnb(-1)}<span class="who">Q</span><span class="en">${esc(q.q)}</span></li>` : '');
@@ -1278,14 +1321,21 @@ function nextQ(){ if (!LS.done) return; LS.i++; if (LS.i < LS.items.length) { dr
 function finishListen(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   const n = LS.res.filter(r => r[1]).length, T = LS.res.length;
   S.ses.l++; gain(LS.mock ? 60 : 20);
-  if (n === T && T >= 10) { S.ses.perfect++; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
+  let bossMsg = '';
+  if (LS.boss) { const B = MONBY[LS.boss.id], win = LS.boss.hp <= 0; S.g.bd = today(); day().bs = 1;
+    if (win) { S.g.bw++; addCoin(40); const left = (3 - S.g.bw % 3) % 3;
+      if (left) bossMsg = `${B[2]}を たおした！ +40コイン（あと${left}回かつと なかまになる）`;
+      else if (!S.g.own[B[0]]) { S.g.own[B[0]] = 1; natOf(B[0]); bossMsg = `${B[2]}を たおした！ ${B[2]}が なかまになった！ +40コイン`; burst(); }
+      else { S.g.te++; bossMsg = `${B[2]}を たおした！ SR確定チケットをゲット！ +40コイン`; } }
+    else { addCoin(10); bossMsg = `${B[2]}の HPが ${LS.boss.hp} のこった…。また明日 ちょうせんしよう！ +10コイン`; } }
+  if (n === T && T >= 10) { S.ses.perfect++; day().pf = (day().pf || 0) + 1; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
   if (LS.mock) { S.ses.mock++; S.ses.mockBest = Math.max(S.ses.mockBest, n); }
   checkBadges(); save();
   show('lres');
   $('#lrS').textContent = n; $('#lrT').textContent = T; $('#lrXP').textContent = sesXP; resExtra('#lrXP');
   const cm = LS.maxc >= 3 ? `（最高 ${LS.maxc}コンボ）` : '';
   $('#lrMsg').textContent = LS.mock ? (n >= 19 ? '合格ラインの目安（約6割）をクリア！' : '合格ラインの目安は約6割（30問中18〜19問）。あと少し！') : n === T ? 'パーフェクト！ 耳がきたえられてる！' : n >= T*0.6 ? 'いいね！ 本番の合格ラインをこえてるよ' : `ナイスチャレンジ！ まちがえた問題を聞き直そう`;
-  $('#lrMsg').textContent += cm;
+  $('#lrMsg').textContent += cm; if (bossMsg) $('#lrMsg').textContent = bossMsg;
   const parts = [1,2,3].map(p => { const r = LS.res.filter(x => x[0].q.p === p); return r.length ? `<span class="pos" style="font-size:14px;margin:3px">${PART[p][0]} ${r.filter(x => x[1]).length}/${r.length}</span>` : ''; }).join('');
   $('#lrParts').innerHTML = parts;
   $('#lrList').innerHTML = LS.res.map(([it,ok]) => `<li><span class="mk ${ok ? 'o' : 'x'}">${ok ? '〇' : '×'}</span><div class="t">${esc(it.q.s.split(' ')[0])} <span class="en">${esc(it.q.c[0])}</span><small>${PART[it.q.p][0]}｜${esc(it.q.h)}</small></div><button class="mini" data-act="sayL" data-id="${it.q.id}" aria-label="放送を聞く">${SPK}</button></li>`).join('');
@@ -1336,7 +1386,7 @@ function renderFSetup(){
 let FS = null;
 function startFill(list){
   if (!list) { const p = fpool(FSEL.cat, FSEL.src); if (!p.length) { toast('この条件の問題はありません'); return; } list = shuffle(p).slice(0,10); }
-  sesXP = 0; sesCoin = 0; FS = {list, i:0, res:[], done:false, combo:0, maxc:0};
+  sesXP = 0; sesCoin = 0; sesFr = 0; FS = {list, i:0, res:[], done:false, combo:0, maxc:0};
   $('#fCombo').hidden = true; show('fplay'); drawF();
 }
 function drawF(){
@@ -1366,7 +1416,7 @@ function fpick(k){
 function fnext(){ if (!FS || !FS.done) return; FS.i++; if (FS.i < FS.list.length) { drawF(); scrollTo(0,0); } else finishFill(); }
 function finishFill(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   const n = FS.res.filter(r => r[1]).length, T = FS.res.length;
-  S.ses.f = (S.ses.f||0) + 1; gain(20); if (n === T && T >= 10) { S.ses.perfect++; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
+  S.ses.f = (S.ses.f||0) + 1; gain(20); if (n === T && T >= 10) { S.ses.perfect++; day().pf = (day().pf || 0) + 1; addCoin(10 + (ab('m') ? 10 : 0)); gain(50); burst(); }
   checkBadges(); save(); show('fres');
   $('#frS').textContent = n; $('#frT').textContent = T; $('#frXP').textContent = sesXP; resExtra('#frXP');
   $('#frMsg').textContent = (n === T ? 'パーフェクト！ 筆記もばっちり！' : n >= T*0.6 ? 'いいね！ 合格ラインの目安（約6割）をこえてるよ' : 'ナイスチャレンジ！ 例文を聞き直して覚えよう') + (FS.maxc >= 3 ? `（最高 ${FS.maxc}コンボ）` : '');
@@ -1446,7 +1496,9 @@ function renderPicker(){
   $('#vpNote').textContent = 'iPad・iPhoneでは「設定」アプリ →「アクセシビリティ」→「読み上げコンテンツ」→「声」から、きれいな声（「拡張」「高品質」と書かれたもの）を追加すると、ここに出てきます。';
 }
 function openPicker(){ stop(); $('#vpick').hidden = false; renderPicker(); if (!AU.voices.length && HAS_D) setTimeout(renderPicker, 800); }
+function examInfo(){ const v = S.set.exam; if (!/^\d{4}-\d\d-\d\d$/.test(v || '')) return null; const [y, mo, d] = v.split('-').map(Number), t = new Date(); return {n:Math.round((new Date(y, mo - 1, d) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5), mo, d}; }
 function renderSettings(){
+  $('#examDate').value = S.set.exam || '';
   if (SA) $('#setFoot').textContent = '読み上げはこの端末の声を使います。聞きとりにくいときは「英語・日本語の声をえらぶ」で変えてね。';
   renderVoice();
   $('#rate').value = S.set.rate; $('#rateV').textContent = S.set.rate < .9 ? 'ゆっくり' : S.set.rate > 1.05 ? 'はやい' : 'ふつう';
@@ -1464,7 +1516,7 @@ function ask(title, body, yes, fn, no){ $('#mT').textContent = title; $('#mB').t
 
 /* ---------- なかまガチャ ---------- */
 const COIN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffbd1a" stroke="#b97a00" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#7a4b00" font-family="Lexend,sans-serif">C</text></svg>';
-const COST = 30, COST10 = 270, RATE = [60, 28, 9, 2.5, .5], RN = ['N','R','SR','SSR','UR'], RJ = ['ノーマル','レア','スーパーレア','ダブルスーパーレア','ウルトラレア'], RC = ['#8692ab','#2d6bff','#c2389b','#f59f00','#e5304a'], DUP = [3, 6, 15, 40, 100];
+const COST = 30, COST10 = 270, RATE = [60, 28, 9, 2.5, .5], RN = ['N','R','SR','SSR','UR','BOSS'], RJ = ['ノーマル','レア','スーパーレア','ダブルスーパーレア','ウルトラレア','ボス'], RC = ['#8692ab','#2d6bff','#c2389b','#f59f00','#e5304a','#5b1a3a'], DUP = [3, 6, 15, 40, 100, 0];
 /* [id, レア度, 名前, 英単語, 意味, 色, 体, 耳, つの, はね, しっぽ, 顔, もよう] ※idは記録に使うので変えない */
 const MONS = [
   ['dog',0,'ワンドッグ','dog','犬','#d9a066','r','d',0,0,1,'on','n'],['cat',0,'ニャンキャット','cat','ねこ','#f4b860','r','c',0,0,2,'bw','t'],['rabbit',0,'ピョンラビット','rabbit','うさぎ','#f6f1ea','e','b',0,0,1,'ow','n'],
@@ -1492,13 +1544,18 @@ const MONS = [
   ['owl',1,'ホーオウル','owl','ふくろう','#a1784f','e','c',0,'a',0,'bk','s'],['robot',1,'ピポロボット','robot','ロボット','#b0bec5','t','a',0,0,0,'os','*'],
   ['thunder',2,'ゴロサンダー','thunder','かみなり','#ffe24d','c','n',2,0,0,'af','t'],['ninja',2,'シノビニンジャ','ninja','忍者','#454b6b','t','n',0,0,2,'as','n'],['unicorn',2,'ユメユニコーン','unicorn','ユニコーン','#ffe3f1','r','c',1,'a',2,'bs','*'],
   ['hero',3,'ブレイブヒーロー','hero','英雄','#1e88e5','t','n',1,'a',0,'af','*'],
-  ['dream',4,'ドリームスター','dream','夢','#b388ff','s','n','k','a',0,'bs','n']
+  ['dream',4,'ドリームスター','dream','夢','#b388ff','s','n','k','a',0,'bs','n'],
+  /* ボス（レア度5）。ガチャからは出ない。ボスバトルで同じボスに3回勝つとなかまになる */
+  ['bshadow',5,'シャドウウルフ','shadow','かげ','#5a4d85','r','c',0,0,2,'af','n'],['bstorm',5,'ストームイーグル','storm','あらし','#3d6fa8','e','f',0,'b',4,'ak','t'],['bgiant',5,'ロックジャイアント','giant','巨人','#8a7460','t','n',2,0,0,'af','s'],
+  ['bwizard',5,'ダークウィザード','wizard','まほう使い','#7a3fb5','g','n',1,0,0,'as','*'],['bnight',5,'ナイトメアキング','nightmare','こわい夢','#3b3f63','r','n','k','b',3,'af','t']
 ];
+const BOSS_IDS = ['bshadow','bstorm','bgiant','bwizard','bnight'];
+const BURST = (() => { let d = ''; for (let i = 0; i < 28; i++) { const a = i * Math.PI / 14, r = i % 2 ? 39 : 50; d += (i ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(1) + ' ' + (56 + r * Math.sin(a)).toFixed(1); } return d + 'Z'; })();
 /* タイプと特性（パートナーにしているときだけ効く。効果はコインだけで、XPやレベルには関係しない） */
 const TYPES = {a:['どうぶつ','#a8703f','なかよし','1セットやりきるとコイン＋3'], s:['そら','#3d9be0','ラッキー','もう持っているなかまが出たとき、もどるコインが2倍'], w:['みず','#2f6fed','みみすまし','リスニングに正解するとコイン＋1'],
   n:['しぜん','#2e9d57','こつこつ','今日のミッションクリアでコイン＋10'], f:['ほのお','#e5304a','もえるコンボ','コンボ中（3問れんぞく〜）の正解でコイン＋1'], m:['ふしぎ','#8e5ad9','かがやき','全問正解のボーナスコイン＋10'], l:['でんせつ','#f59f00','おうじゃ','レベルアップのコイン＋10']};
-const TYPE_OF = {}; Object.entries({a:'dog cat rabbit mouse pig sheep cow monkey horse bear snake frog elephant giraffe turtle panda lion tiger fox', s:'bird butterfly duck cloud wind moon star rainbow space bee owl',
-  w:'fish dolphin whale rain snow river sea ice penguin', n:'flower leaf stone egg tree mountain forest earth apple', f:'fire sun dragon phoenix thunder', m:'clock key music castle robot ninja unicorn hero', l:'king dream'}).forEach(([t, ids]) => ids.split(' ').forEach(id => TYPE_OF[id] = t));
+const TYPE_OF = {}; Object.entries({a:'dog cat rabbit mouse pig sheep cow monkey horse bear snake frog elephant giraffe turtle panda lion tiger fox bshadow', s:'bird butterfly duck cloud wind moon star rainbow space bee owl bstorm',
+  w:'fish dolphin whale rain snow river sea ice penguin', n:'flower leaf stone egg tree mountain forest earth apple bgiant', f:'fire sun dragon phoenix thunder', m:'clock key music castle robot ninja unicorn hero bwizard', l:'king dream bnight'}).forEach(([t, ids]) => ids.split(' ').forEach(id => TYPE_OF[id] = t));
 /* 性格：なかまになったときにランダムで決まる。[名前, ひとこと1, ひとこと2] */
 const NAT = [['がんばりや','今日もいっしょにがんばろう！','1問ずつ、こつこつだよ！'],['のんびり','ゆっくりでいいよ〜','きゅうけいも大事だよ〜'],['ゆうかん','むずかしい問題もこわくない！','チャレンジあるのみ！'],['おちゃめ','えへへ、ガチャひいちゃう？','まちがえてもドンマイ！'],
   ['まじめ','ふくしゅうは大切です','ミッション、わすれずに'],['やんちゃ','はやくやろうぜ！','コンボきめようぜ！'],['てれや','…きみとなら、がんばれる','…いつもありがとう'],['れいせい','おちついて聞けば、わかる','ヒントは英文の中にある'],
@@ -1508,11 +1565,55 @@ const buddyId = () => (S.g.buddy && S.g.own[S.g.buddy] && MONBY[S.g.buddy]) ? S.
 const ab = t => { const b = buddyId(); return b && TYPE_OF[b] === t; };
 const frLv = n => Math.min(10, 1 + Math.floor(Math.sqrt((n || 0) / 10)));
 const frNext = n => { const l = frLv(n); return l >= 10 ? 0 : l * l * 10 - (n || 0); };
+/* 進化：なかよしLv3で進化、Lv7で最終進化。見た目は S.g.ev（進化の演出を見たところまで）で決まる */
+const isCool = m => m[11][0] === 'a' || TYPE_OF[m[0]] === 'f';
+const evoName = (m, e) => (e === 2 ? (isCool(m) ? 'レジェンド' : 'エンジェル') : e === 1 ? 'スーパー' : '') + m[2];
+const mname = id => evoName(MONBY[id], S.g.ev[id] || 0);
+const evoReal = id => { if (!S.g.own[id]) return 0; const l = frLv(S.g.fr[id]); return l >= 7 ? 2 : l >= 3 ? 1 : 0; };
+function evoCheck(){
+  if (GX || !$('#modal').hidden || !$('#mdet').hidden) return;
+  const id = buddyId(); if (!id) return;
+  const cur = S.g.ev[id] || 0; if (evoReal(id) <= cur) return;
+  stop(); GX = {phase:'evo', id, to:cur + 1, step:0, t:0};
+  const m = MONBY[id], el = $('#gx'); el.hidden = false; el.className = 'gx t2';
+  el.innerHTML = `<div class="gxin"><p class="gmsg dg">${esc(evoName(m, cur))}の からだが 光りだした…！</p><div class="evo0">${monSVG(m, false, cur)}</div><p class="gmsg">タップ！</p></div>`;
+  GX.t = setTimeout(() => { if (GX && GX.phase === 'evo' && GX.step === 0) evoStep(); }, 3500);
+}
+function evoStep(){
+  clearTimeout(GX.t);
+  if (GX.step === 1) { gxEnd(); setTimeout(evoCheck, 500); return; }
+  GX.step = 1; const {id, to} = GX, m = MONBY[id], el = $('#gx'); S.g.ev[id] = to; save();
+  el.className = 'gx t3';
+  el.innerHTML = `<div class="rays"></div><div class="gxin"><p class="gmsg dg">${to === 2 ? '最終進化！' : '進化した！'}</p><div class="gcard" style="--rc:#f59f00"><span class="rchip">${to === 2 ? '最終進化' : '進化'}</span><div class="gart">${monSVG(m, false, to)}</div><h3 class="dg">${esc(evoName(m, to))}</h3><p class="gdup" style="color:#0b1230">${isCool(m) ? (to === 2 ? 'さいきょうに かっこよくなった！' : 'かっこよさが パワーアップ！') : (to === 2 ? 'さいこうに かわいくなった！' : 'かわいさが パワーアップ！')}${to === 1 ? '　なかよしLv7で もう1回 進化するよ' : ''}</p></div><p class="gmsg">タップでとじる</p></div>`;
+  sfx('up'); burst();
+}
+/* 今日のチャレンジ：日付で3つ決まる。1つ10コイン、3つでごほうびガチャ1回 */
+const CHS = {l10:['リスニングを10問', d => d.l || 0, 10], lc8:['リスニングで8問正解', d => d.lc || 0, 8], w20:['単語を20問', d => d.w || 0, 20], wc15:['単語で15問正解', d => d.wc || 0, 15], f10:['穴うめを10問', d => d.f || 0, 10], fc8:['穴うめで8問正解', d => d.fc || 0, 8],
+  cb5:['5コンボをきめる', d => d.cb || 0, 5], pf1:['1セット全問正解する', d => d.pf || 0, 1], bs1:['ボスバトルにちょうせん', d => d.bs || 0, 1]};
+function chToday(){ const t = new Date(), n = Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); return [['l10','lc8'][n % 2], ['w20','f10','wc15','fc8'][n % 4], ['bs1','cb5','pf1','cb5'][n % 4]]; }
+function checkCh(){
+  const d = S.days[today()]; if (!d) return;
+  chToday().forEach((id, i) => { if (!d['c' + i] && CHS[id][1](d) >= CHS[id][2]) { d['c' + i] = 1; addCoin(10); toast(`チャレンジ達成！「${CHS[id][0]}」 +10コイン`); } });
+  if (d.c0 && d.c1 && d.c2 && !d.ca) { d.ca = 1; S.g.fe++; toast('チャレンジ3つクリア！ ごほうびガチャが1回ひけるよ'); burst(); }
+}
+/* ボスバトル：1日1回。リスニング10問で、正解1ダメージ（3コンボからは2）。HP7を0にすれば勝ち */
+const bossNow = () => { const id = BOSS_IDS[Math.floor(S.g.bw / 3) % BOSS_IDS.length]; return {m:MONBY[id], left:3 - S.g.bw % 3}; };
+function bossItems(){ const pr = q => { const r = S.L[q.id]; return (r ? (r[2] === 0 ? 0 : 2) : 1) + Math.random(); }; return [[1,3],[2,4],[3,3]].flatMap(([p,n]) => LQ.filter(q => q.p === p).map(q => [pr(q), q]).sort((a,b) => a[0] - b[0]).slice(0, n).map(x => x[1])); }
+function startBoss(){
+  if (S.g.bd === today()) { toast('今日のボスバトルはもうやったよ。また明日！'); return; }
+  const b = bossNow(); startListen(bossItems()); LS.boss = {id:b.m[0], hp:7, max:7}; bossHUD();
+}
+function bossHUD(dmg, ok){
+  const el = $('#bossBar'), B = LS && LS.boss; if (!B) { el.hidden = true; return; }
+  const m = MONBY[B.id]; el.hidden = false;
+  el.innerHTML = `<div class="bsp${dmg ? ' hit' : ''}">${monSVG(m, false, 0)}</div><div><b class="dg">ボス　${esc(m[2])}</b><div class="bhp"><i style="width:${B.hp / B.max * 100}%"></i></div><small>${B.hp <= 0 ? 'たおした！ のこりの問題もがんばろう' : dmg == null ? `HP ${B.hp}/${B.max}　正解でこうげき！ 3コンボからは2ダメージ` : ok ? `${dmg >= 2 ? 'クリティカル！ ' : ''}${dmg}ダメージ！　HP ${B.hp}/${B.max}` : `ミス！ ボスは よゆうの顔…　HP ${B.hp}/${B.max}`}</small></div>`;
+}
 const tchip = id => { const t = TYPES[TYPE_OF[id]]; return `<span class="tchip" style="background:${t[1]}">${t[0]}タイプ</span>`; };
 const MONBY = {}; MONS.forEach(m => MONBY[m[0]] = m);
 const coins = () => S.g.ce - S.g.cs, tickets = () => S.g.te - S.g.ts;
 function addCoin(n){ S.g.ce += n; sesCoin += n; }
-function resExtra(sel){ const x = $(sel).closest('.xpg'); let c = x.parentElement.querySelector('.cng'); if (!c) { c = document.createElement('span'); c.className = 'cng'; x.after(c); } c.innerHTML = COIN + '+' + sesCoin + ' コイン'; }
+function resExtra(sel){ const x = $(sel).closest('.xpg'); let c = x.parentElement.querySelector('.cng'); if (!c) { c = document.createElement('span'); c.className = 'cng'; x.after(c); } c.innerHTML = COIN + '+' + sesCoin + ' コイン';
+  let f = x.parentElement.querySelector('.frl'); if (!f) { f = document.createElement('span'); f.className = 'frl'; c.after(f); } const b = buddyId(); f.textContent = b ? `${mname(b)}　なかよし ＋${sesFr}（Lv${frLv(S.g.fr[b])}${frNext(S.g.fr[b]) ? '・あと' + frNext(S.g.fr[b]) + 'で次のLv' : ''}）` : 'ガチャでなかまをゲットして、パートナーにしよう'; }
 /* なかまの絵：形・耳・つの・はね・しっぽ・顔を組み合わせてかく */
 const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f).toString(16).padStart(2, '0')).join(''); };
 const mir = t => t + `<g transform="matrix(-1 0 0 1 100 0)">${t}</g>`;
@@ -1528,13 +1629,15 @@ const BODY = { /* [てっぺんのy, 顔のy, 耳のひらき, おなか, かく
   s:[23,60,0,0,(C,K) => `<path d="${STARP}" fill="${C}" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>`],
   c:[31,60,20,0,(C,K) => `<g fill="${K}" stroke="${K}" stroke-width="5">${CLD}</g><g fill="${C}">${CLD}</g>`]
 };
-function monSVG(m, sil){
+function monSVG(m, sil, stg){
   const [id, r, , , , col, body, ears, horn, wing, tail, face, pat] = m;
-  const C = col, D = shade(col, -.28), B = shade(col, .55), K = '#0b1230', [T, fy, dx, belly, bf] = BODY[body], st = `stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`;
+  const ev = stg != null ? stg : (sil ? 0 : (S.g.ev[id] || 0)), cool = isCool(m), wg = ev === 2 && !wing ? (cool ? 'b' : 'a') : wing, C = ev ? `url(#mg${id}${ev})` : col, D = shade(col, -.28), B = shade(col, .55), K = '#0b1230', [T, fy, dx, belly, bf] = BODY[body], st = `stroke="${K}" stroke-width="2.5" stroke-linejoin="round"`;
   let s = '';
-  if (wing === 'b') s += mir(`<path d="M27 56L5 38l5 15-8 5 10 5-5 10 21-6Z" fill="${D}" ${st}/>`);
-  if (wing === 'a') s += mir(`<ellipse cx="15" cy="52" rx="15" ry="8" fill="#ffffff" ${st} transform="rotate(-28 15 52)"/><ellipse cx="17" cy="62" rx="12" ry="6.5" fill="#ffffff" ${st} transform="rotate(-8 17 62)"/>`);
-  if (wing === 'f') s += mir(`<path d="M28 60C10 54 6 40 4 32c8 6 10 8 14 8-2-6-2-10 0-14 6 12 14 16 14 28Z" fill="#ffbd1a" stroke="#e0431a" stroke-width="2.5" stroke-linejoin="round"/>`);
+  if (wg === 'b') s += mir(`<path d="M27 56L5 38l5 15-8 5 10 5-5 10 21-6Z" fill="${D}" ${st}/>`);
+  if (wg === 'a') s += mir(`<ellipse cx="15" cy="52" rx="15" ry="8" fill="#ffffff" ${st} transform="rotate(-28 15 52)"/><ellipse cx="17" cy="62" rx="12" ry="6.5" fill="#ffffff" ${st} transform="rotate(-8 17 62)"/>`);
+  if (wg === 'f') s += mir(`<path d="M28 60C10 54 6 40 4 32c8 6 10 8 14 8-2-6-2-10 0-14 6 12 14 16 14 28Z" fill="#ffbd1a" stroke="#e0431a" stroke-width="2.5" stroke-linejoin="round"/>`);
+  if (ev === 2 && s) s = `<g transform="translate(50 56) scale(1.25) translate(-50 -56)">${s}</g>`;
+  if (ev === 2 && cool) s += `<path d="M30 ${fy}Q8 ${fy+30} 16 96L50 87L84 96Q92 ${fy+30} 70 ${fy}Z" fill="#c2185b" ${st}/><path d="M38 ${fy+6}Q26 ${fy+30} 30 90L50 85L70 90Q74 ${fy+30} 62 ${fy+6}Z" fill="#8e1245"/>`;
   if (tail === 1) s += `<circle cx="80" cy="80" r="7" fill="${B}" ${st}/>`;
   if (tail === 2) s += `<path d="M74 78q18 0 14-18q-2-8-9-3" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M74 78q18 0 14-18q-2-8-9-3" stroke="${C}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
   if (tail === 3) s += `<path d="M76 80q15 2 15-13q0-10-6-17q0 8-5 9q-4 8-4 21Z" fill="#ff7a1f" stroke="#e0431a" stroke-width="2.5" stroke-linejoin="round"/>`;
@@ -1555,7 +1658,7 @@ function monSVG(m, sil){
   if (horn === 1) s += `<path d="M45 ${T+6}L50 ${T-15}L55 ${T+6}Z" fill="#ffd75e" ${st}/>`;
   if (horn === 2) s += mir(`<path d="M36 ${T+9}L32 ${T-8}L45 ${T+4}Z" fill="#fff3d6" ${st}/>`);
   if (horn === 'k') s += `<path d="M33 ${T+6}V${T-10}l8.5 8 8.5-13 8.5 13 8.5-8V${T+6}Z" fill="#ffd700" ${st}/><circle cx="50" cy="${T-1}" r="2.6" fill="#e5304a"/>`;
-  const ed = body === 'w' ? 14 : 11, ex = 50 - ed, e = face[0], mo = face[1], y = fy + 8;
+  const ed = body === 'w' ? 14 : 11, ex = 50 - ed, e = (ev && !cool) ? 'b' : face[0], mo = face[1], y = fy + 8;
   if (e === 'o') s += mir(`<circle cx="${ex}" cy="${fy}" r="4.2" fill="${K}"/><circle cx="${ex-1.2}" cy="${fy-1.4}" r="1.4" fill="#ffffff"/>`);
   if (e === 'b') s += mir(`<circle cx="${ex}" cy="${fy}" r="6" fill="${K}"/><circle cx="${ex-1.8}" cy="${fy-2}" r="2.1" fill="#ffffff"/><circle cx="${ex+2}" cy="${fy+2}" r="1" fill="#ffffff"/>`);
   if (e === 'h') s += mir(`<path d="M${ex-4.5} ${fy+1}q4.5-6 9 0" stroke="${K}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
@@ -1570,11 +1673,29 @@ function monSVG(m, sil){
   if (mo === 'k') s += `<path d="M44.5 ${y-2}h11l-5.5 7.5Z" fill="#ff9f1c" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`;
   if (mo === 'f') s += sm + `<path d="M46 ${y+1.6}l1.7 3.8 1.7-3Z" fill="#ffffff" stroke="${K}" stroke-width="1"/><path d="M50.6 ${y+2.4}l1.7 3 1.7-3.8Z" fill="#ffffff" stroke="${K}" stroke-width="1"/>`;
   if (mo === 'o') s += `<ellipse cx="50" cy="${y+2}" rx="4" ry="4.5" fill="#7a1f2b" stroke="${K}" stroke-width="2"/>`;
-  if (sil) return `<svg viewBox="0 0 100 100" class="mon" aria-hidden="true">${s.replace(/fill="(#[0-9a-fA-F]{3,8})"/g, 'fill="#2a3570"').replace(/stroke="#[0-9a-fA-F]{3,8}"/g, 'stroke="#222c60"').replace(/opacity="[^"]*"/g, '')}<text x="50" y="68" text-anchor="middle" font-size="30" fill="#6b78c4" font-family="Dela Gothic One,sans-serif">?</text></svg>`;
+  if (ev) {
+    const sw = body === 'w' ? 26 : 20, top = 'ds'.includes(body), HEART = 'M0 3C-6-3-3-7 0-3C3-7 6-3 0 3Z';
+    s += `<ellipse cx="40" cy="${fy-15}" rx="8" ry="4" fill="#ffffff" opacity=".4" transform="rotate(-20 40 ${fy-15})"/>`;
+    if (cool) {
+      s += `<path d="M${50-sw} ${fy+16}q${sw} 9 ${2*sw} 0v6q-${sw} 9-${2*sw} 0Z" fill="#e5304a" ${st}/><path d="M${46+sw} ${fy+19}l13 9-3 5-13-7Z" fill="#e5304a" ${st}/>`;
+      if (ev === 2) s += mir(`<circle cx="${ex}" cy="${fy+1}" r="1.9" fill="#6ff0ff"/>`) + `<path transform="translate(50 ${Math.max(T+10, fy-17)}) scale(.36)" d="M0-12 3.5-4 12-3.7 5.5 2 7.6 10.5 0 6 -7.6 10.5 -5.5 2 -12-3.7 -3.5-4Z" fill="#ffd700" stroke="#b97a00" stroke-width="2.5"/>`;
+    } else {
+      const bx = top ? 59 : 65, by = T + (top ? 19 : 9);
+      s += `<path d="M${bx} ${by}l-10-6v12ZM${bx} ${by}l10-6v12Z" fill="#ff5c8a" ${st}/><circle cx="${bx}" cy="${by}" r="3.2" fill="#ffd75e" stroke="${K}" stroke-width="2"/>`;
+      if (ev === 2) {
+        if (!horn && !'lf'.includes(ears) && !top) s += `<path d="M40 ${T+6}l2-10 4.5 5 3.5-9 3.5 9 4.5-5 2 10Z" fill="#ffd700" ${st}/><circle cx="50" cy="${T+1}" r="1.8" fill="#e5304a"/>`;
+        if (pat !== '*') s += `<path transform="translate(50 ${fy+16}) scale(1.5)" d="${HEART}" fill="#ff5c8a" stroke="${K}" stroke-width="1"/>`;
+        s += `<path transform="translate(13 30) scale(1.5)" d="${HEART}" fill="#ff8fb3"/><path transform="translate(88 38) scale(1.2)" d="${HEART}" fill="#ff8fb3"/><path transform="translate(86 14) scale(1)" d="${HEART}" fill="#ffc2d6"/>`;
+      }
+    }
+  }
+  if (sil) return `<svg viewBox="0 0 100 100" class="mon" aria-hidden="true">${s.replace(/fill="(#[0-9a-fA-F]{3,8}|url\([^"]*\))"/g, 'fill="#2a3570"').replace(/stroke="(#[0-9a-fA-F]{3,8}|url\([^"]*\))"/g, 'stroke="#222c60"').replace(/opacity="[^"]*"/g, '')}<text x="50" y="68" text-anchor="middle" font-size="30" fill="#6b78c4" font-family="Dela Gothic One,sans-serif">?</text></svg>`;
   let aura = '';
   if (r >= 2) aura = (r === 4 ? '<defs><linearGradient id="urg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a7a"/><stop offset=".35" stop-color="#ffd75e"/><stop offset=".65" stop-color="#6ff0ff"/><stop offset="1" stop-color="#c9a6ff"/></linearGradient></defs>' : '')
     + `<circle cx="50" cy="56" r="48" fill="${['','','#ff8fd0','#ffd75e','url(#urg)'][r]}" opacity="${r === 4 ? .55 : .3}"/>`
     + (r >= 3 ? [[10,18,.5],[88,24,.4],[90,84,.5],[12,88,.35]].map(([x,yy,sc]) => `<path transform="translate(${x} ${yy}) scale(${sc})" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z" fill="#ffffff" stroke="#f59f00" stroke-width="1.5"/>`).join('') : '');
+  if (ev) aura = `<defs><linearGradient id="mg${id}${ev}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(col, .5)}"/><stop offset=".55" stop-color="${col}"/><stop offset="1" stop-color="${shade(col, -.22)}"/></linearGradient></defs>`
+    + (ev === 2 ? `<path d="${BURST}" fill="${cool ? '#ffbd1a' : '#ff9ecf'}" opacity=".6"/>` + [[8,14,.5],[92,20,.42],[93,86,.5],[8,90,.4]].map(([x,yy,sc]) => `<path transform="translate(${x} ${yy}) scale(${sc})" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12Z" fill="#ffffff" stroke="#f59f00" stroke-width="1.5"/>`).join('') : r < 2 ? `<circle cx="50" cy="56" r="46" fill="${TYPES[TYPE_OF[id]][1]}" opacity=".22"/>` : '') + aura;
   return `<svg viewBox="0 0 100 100" class="mon" role="img" aria-label="${esc(m[2])}">${aura}${s}</svg>`;
 }
 function capsule(r){
@@ -1593,6 +1714,7 @@ function doPull(kind){
   if (GX) return;
   const res = [];
   if (kind === 'free') { if (S.g.fd === today()) { toast('今日の無料ガチャはもうひいたよ。また明日！'); return; } S.g.fd = today(); res.push(pullOne()); }
+  else if (kind === 'bonus') { if (S.g.fe - S.g.fs < 1) { toast('ごほうびガチャは、今日のチャレンジを3つクリアするとひけるよ'); return; } S.g.fs++; res.push(pullOne()); }
   else if (kind === 'tk') { if (tickets() < 1) { toast('チケットがないよ。ランクアップでもらえる！'); return; } S.g.ts++; res.push(pullOne(2)); }
   else if (kind === 1) { if (coins() < COST) { toast(`コインがたりないよ。あと${COST - coins()}コイン！`); return; } S.g.cs += COST; res.push(pullOne()); }
   else { if (coins() < COST10) { toast(`コインがたりないよ。あと${COST10 - coins()}コイン！`); return; } S.g.cs += COST10; for (let i = 0; i < 10; i++) res.push(pullOne(i === 9 && !res.some(x => x.m[1] >= 1) ? 1 : 0)); }
@@ -1607,6 +1729,7 @@ function gxStart(res){
   GX.t = setTimeout(() => { if (GX && GX.i === -1) gxNext(); }, 2600);
 }
 function gxNext(){
+  if (GX && GX.phase === 'evo') { evoStep(); return; }
   if (!GX || GX.phase === 'sum') return;
   clearTimeout(GX.t); GX.i++;
   if (GX.i >= GX.res.length) { GX.res.length > 1 ? gxSummary() : gxEnd(); return; }
@@ -1626,6 +1749,7 @@ function renderGacha(){
   const c = coins(), tk = tickets(), fr = S.g.fd !== today(), own = Object.keys(S.g.own).length;
   $('#gCoin').textContent = c; $('#gTk').textContent = tk;
   $('#gBtns').innerHTML = (fr ? '<button class="gbtn free" data-act="gFree">無料ガチャをひく<small>1日1回・コインはへらないよ</small></button>' : '')
+    + (S.g.fe - S.g.fs > 0 ? `<button class="gbtn free" data-act="gBonus">ごほうびガチャをひく<small>チャレンジ3つクリアのごほうび・のこり${S.g.fe - S.g.fs}回</small></button>` : '')
     + (tk > 0 ? `<button class="gbtn tk" data-act="gTicket">SR確定チケットでひく<small>のこり${tk}枚・SR以上が必ず出る</small></button>` : '')
     + `<button class="gbtn${c < COST ? ' no' : ''}" data-act="gPull1">1回ひく<small>${COST}コイン${c < COST ? `（あと${COST - c}コイン）` : ''}</small></button>`
     + `<button class="gbtn ten${c < COST10 ? ' no' : ''}" data-act="gPull10">10回ひく<small>${COST10}コイン・R以上1体確定${c < COST10 ? `（あと${COST10 - c}コイン）` : ''}</small></button>`
@@ -1633,14 +1757,14 @@ function renderGacha(){
   $('#gPity').textContent = `あと${30 - S.g.pity}回ひくまでに、SR以上のなかまが必ず1体出るよ`;
   $('#gOwn').textContent = `${own} / ${MONS.length}`;
   $('#gTypes').innerHTML = Object.values(TYPES).map(t => `<tr><td data-l="タイプ"><span class="tchip" style="background:${t[1]}">${t[0]}</span></td><td data-l="特性">${t[2]}</td><td data-l="力">${t[3]}</td></tr>`).join('');
-  $('#gCol').innerHTML = [4,3,2,1,0].map(r => { const list = MONS.filter(m => m[1] === r);
-    return `<h3 class="gh r${r}"><i>${RN[r]}</i>${RJ[r]}　${list.filter(m => S.g.own[m[0]]).length}/${list.length}</h3><div class="mgrid">${list.map(m => { const n = S.g.own[m[0]] || 0;
-      return `<button class="mc r${r}${n ? '' : ' no'}${n && S.g.buddy === m[0] ? ' bd' : ''}" data-act="monOpen" data-id="${m[0]}">${n > 1 ? `<span class="cnt2">×${n}</span>` : ''}${monSVG(m, !n)}<small>${n ? esc(m[2]) : '？？？'}</small></button>`; }).join('')}</div>`; }).join('');
+  $('#gCol').innerHTML = [5,4,3,2,1,0].map(r => { const list = MONS.filter(m => m[1] === r);
+    return `<h3 class="gh r${r}"><i>${RN[r]}</i>${RJ[r]}　${list.filter(m => S.g.own[m[0]]).length}/${list.length}${r === 5 ? '　<small style="color:var(--mut)">ボスバトルで3回かつとなかまになる</small>' : ''}</h3><div class="mgrid">${list.map(m => { const n = S.g.own[m[0]] || 0;
+      return `<button class="mc r${r}${n ? '' : ' no'}${n && S.g.buddy === m[0] ? ' bd' : ''}" data-act="monOpen" data-id="${m[0]}">${n > 1 ? `<span class="cnt2">×${n}</span>` : ''}${monSVG(m, !n)}<small>${n ? esc(mname(m[0])) : '？？？'}</small></button>`; }).join('')}</div>`; }).join('');
 }
 function monOpen(id){
   const m = MONBY[id], n = S.g.own[id] || 0, r = m[1], box = $('#mdetIn');
-  box.innerHTML = n ? `<span class="rchip r${r}" style="background:${RC[r]}">${RN[r]}・${RJ[r]}</span><div style="width:200px;margin:8px auto">${monSVG(m)}</div><h2>${esc(m[2])}</h2><p class="gen" style="justify-content:center"><span class="en">${esc(m[3])}</span>＝${esc(m[4])}<button class="mini" data-act="sayMon" data-id="${id}" aria-label="発音を聞く">${SPK}</button></p><div class="minfo"><div>${tchip(id)}　性格：<b>${natOf(id)[0]}</b></div><div>特性「<b>${TYPES[TYPE_OF[id]][2]}</b>」<small>　${TYPES[TYPE_OF[id]][3]}（パートナーのとき）</small></div><div>なかよしLv <b>${frLv(S.g.fr[id])}</b><small>　${frNext(S.g.fr[id]) ? `あと${frNext(S.g.fr[id])}問正解で次のLv` : 'さいこうのなかよし！'}・もっている数 ${n}</small><div class="frb"><i style="width:${frLv(S.g.fr[id]) * 10}%"></i></div></div></div><div class="row" style="margin:12px 0 0"><button class="btn sec" data-act="monClose">とじる</button>${S.g.buddy === id ? '<button class="btn" disabled>いまのパートナー</button>' : `<button class="btn" data-act="buddySet" data-id="${id}">パートナーにする</button>`}</div>`
-    : `<span class="rchip" style="background:${RC[r]}">${RN[r]}・${RJ[r]}</span><div style="width:180px;margin:8px auto">${monSVG(m, true)}</div><h2>？？？</h2><p class="note">まだ出会っていないなかま。ガチャで出会えるかも！</p><div class="row" style="margin:12px 0 0"><button class="btn sec" data-act="monClose">とじる</button></div>`;
+  box.innerHTML = n ? `<span class="rchip r${r}" style="background:${RC[r]}">${RN[r]}・${RJ[r]}</span><div style="width:200px;margin:8px auto">${monSVG(m)}</div><h2>${esc(mname(id))}</h2><p class="gen" style="justify-content:center"><span class="en">${esc(m[3])}</span>＝${esc(m[4])}<button class="mini" data-act="sayMon" data-id="${id}" aria-label="発音を聞く">${SPK}</button></p><div class="minfo"><div>${tchip(id)}　性格：<b>${natOf(id)[0]}</b></div><div>特性「<b>${TYPES[TYPE_OF[id]][2]}</b>」<small>　${TYPES[TYPE_OF[id]][3]}（パートナーのとき）</small></div><div>なかよしLv <b>${frLv(S.g.fr[id])}</b><small>　${frNext(S.g.fr[id]) ? `あと${frNext(S.g.fr[id])}問正解で次のLv` : 'さいこうのなかよし！'}・もっている数 ${n}</small><div class="frb"><i style="width:${frLv(S.g.fr[id]) * 10}%"></i></div><small>パートナーにして正解すると上がる（リスニングは2倍）</small></div></div><div class="evrow">${[0,1,2].map(e => `<div class="${e <= (S.g.ev[id] || 0) ? 'on' : ''}">${monSVG(m, e > (S.g.ev[id] || 0), e)}<small>${e === 0 ? 'さいしょ' : e === 1 ? 'Lv3で進化' : 'Lv7で最終進化'}</small></div>`).join('<i>→</i>')}</div><div class="row" style="margin:12px 0 0"><button class="btn sec" data-act="monClose">とじる</button>${S.g.buddy === id ? '<button class="btn" disabled>いまのパートナー</button>' : `<button class="btn" data-act="buddySet" data-id="${id}">パートナーにする</button>`}</div>`
+    : `<span class="rchip" style="background:${RC[r]}">${RN[r]}・${RJ[r]}</span><div style="width:180px;margin:8px auto">${monSVG(m, true)}</div><h2>？？？</h2><p class="note">${r === 5 ? 'ボスバトルで3回かつと、なかまになるよ！' : 'まだ出会っていないなかま。ガチャで出会えるかも！'}</p><div class="row" style="margin:12px 0 0"><button class="btn sec" data-act="monClose">とじる</button></div>`;
   $('#mdet').hidden = false;
   if (n) say([{t:m[3], lang:'en', who:'n'}], 'word');
 }
@@ -1745,10 +1869,11 @@ const ACT = {
     if (c === BK.code) { toast('いまと同じ家族コードです'); return; }
     ask('この家族コードの記録にする？', 'いまの記録と、その家族コードの記録を合体させます。', '切りかえる', async () => { $('#smodal').hidden = true; await bkStart(c); toast('家族コードを切りかえました'); show('home'); }); },
   gacha: () => show('gacha'), ranks: () => { show('stats'); const el = $('#rankRoad'); if (el) el.scrollIntoView(); },
+  boss: () => startBoss(), gBonus: () => doPull('bonus'),
   gFree: () => doPull('free'), gTicket: () => doPull('tk'), gPull1: () => doPull(1), gPull10: () => doPull(10),
   gxTap: () => gxNext(), gxSkip: () => { if (GX) { clearTimeout(GX.t); stop(); gxSummary(); } }, gxClose: () => gxEnd(),
   monOpen: b => monOpen(b.dataset.id), monClose: () => { stop(); $('#mdet').hidden = true; },
-  buddySet: b => { S.g.buddy = b.dataset.id; save(); $('#mdet').hidden = true; toast(`「${MONBY[b.dataset.id][2]}」をパートナーにしたよ`); render(); },
+  buddySet: b => { S.g.buddy = b.dataset.id; save(); $('#mdet').hidden = true; toast(`「${mname(b.dataset.id)}」をパートナーにしたよ`); render(); setTimeout(evoCheck, 600); },
   sayMon: b => say([{t:MONBY[b.dataset.id][3], lang:'en', who:'n'}], 'word'),
   saveOpen: () => { $('#smodal').hidden = false; $('#pasteBox').hidden = true; makeCode(); renderSaveBar(); renderBkBox(); },
   smClose: () => { $('#smodal').hidden = true; },
@@ -1779,6 +1904,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
   f(b); });
 $('#optFhint').addEventListener('change', e => { S.set.fhint = e.target.checked; save(); });
 $('#loadFile').addEventListener('change', async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; try { loadSave(await unpack(await f.text())); } catch(err) { toast('このファイルは読みこめませんでした'); } });
+$('#examDate').addEventListener('change', e => { S.set.exam = e.target.value; save(); });
 $('#optSfx').addEventListener('change', e => { S.set.sfx2 = e.target.checked; save(); if (S.set.sfx2) sfx('ok'); });
 $('#zq').addEventListener('input', e => { ZS.q = e.target.value; ZS.lim = 100; renderZukan(); });
 $('#optTwice').addEventListener('change', e => { S.set.twice = e.target.checked; save(); });
