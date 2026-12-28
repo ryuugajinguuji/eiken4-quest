@@ -67,6 +67,17 @@ def test_choices_have_one_answer(b):
     assert not bad, bad[:20]
 
 
+def test_look_alike_pairs_are_never_choices(b):
+    """SAME の表に入れ忘れると気づけないので、まぎらわしい組は名指しで確かめる"""
+    p = open_app(b)
+    pairs = [["Shall I ~?", "Shall we ~?"], ["You're welcome.", "No problem."], ["have fun", "enjoy ~ing"], ["get to ~", "arrive at ~"], ["go back", "come back"], ["a lot of ~", "lots of ~"]]
+    bad = p.T("""(() => { const at = t => WORDS.findIndex(w => w[0] === t && w[2] === 'p'), bad = [];
+      for (const [a, c] of %s) for (const [q, x] of [[at(a), at(c)], [at(c), at(a)]])
+        if (q < 0 || Array.from({length: 1500}, () => options(q)).some(o => o.includes(x))) bad.push(a + ' / ' + c);
+      return bad; })()""" % json.dumps(pairs))
+    assert not bad, bad
+
+
 def test_same_translation_is_never_a_choice(b):
     """単語もふくめて、日本語 → 英語で正解が2つにならない"""
     p = open_app(b)

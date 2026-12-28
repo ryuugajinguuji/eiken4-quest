@@ -1389,8 +1389,8 @@ const FILLS = WORDS.map((w,i) => i).filter(i => nz(blankOf(i)) === nz(WORDS[i][0
 const fgroup = i => { const w = WORDS[i]; return w[2] !== 'p' ? w[2] : /\.$/.test(w[0]) ? 'pc' : /\?$/.test(w[0]) ? 'pq' : 'pp'; };
 /* 意味がほぼ同じ熟語。4択でも穴うめでも、同じ問題の選択肢にしない */
 const SAME = [['get to','arrive at'],['get up','wake up'],['go home','come home','get home'],['go back','come back'],['be from','come from'],['take a walk','go for a walk'],['take a trip','go on a trip','travel to'],
-  ['have a good time','have fun'],['have a cold','catch a cold'],['want to','would like to'],['have to','need to'],['talk to','speak to'],['a lot of','lots of'],['a little','a few'],['for example','such as'],['in the world','all over the world'],
-  ['can i','may i'],['will you','could you','can you'],['shall we',"why don't you",'how about'],['would you like','how about'],['sounds good',"that's a good idea"],['of course','no problem']];
+  ['have a good time','have fun','enjoy ing'],['have a cold','catch a cold'],['want to','would like to'],['have to','need to'],['talk to','speak to'],['a lot of','lots of'],['a little','a few'],['for example','such as'],['in the world','all over the world'],
+  ['can i','may i'],['will you','could you','can you'],['shall we',"why don't you",'how about'],['would you like','how about'],['sounds good',"that's a good idea"],['of course','no problem'],['shall i','shall we'],["you're welcome",'no problem']];
 const groupsOf = gs => { const m = {}; gs.forEach((g,k) => g.forEach(x => (m[x] = m[x] || []).push(k))); return m; };
 const sameOf = groupsOf(SAME);
 /* 入れかえても文が成り立ってしまう言葉どうしは、穴うめの同じ問題の選択肢にしない */
