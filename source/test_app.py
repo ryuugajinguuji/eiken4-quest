@@ -229,6 +229,18 @@ def test_idiom_fill(b):
     assert p.errors == [], p.errors
 
 
+def test_list_rows_are_drawn_outside_the_screen(b):
+    """content-visibility:auto を付けると、Safari で下の行が白いまま残ることがある"""
+    p = open_app(b, viewport={"width": 820, "height": 300})
+    def blank(sel):  # 描かない行が決まるのは描画のあとなので、2コマ待ってから数える
+        return p.evaluate("""async sel => { for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
+          return [...document.querySelectorAll(sel + ' .zx')].map((e, i) => e.checkVisibility({contentVisibilityAuto: true}) ? 0 : i + 1).filter(Boolean); }""", sel)
+    open_stage(p); stage = blank("#isList")
+    p.click("header [data-act=zukan]"); zukan = blank("#zlist")
+    assert p.locator("#isList li").count() == 10 and p.locator("#zlist li").count() == 100
+    assert not stage and not zukan, (stage, len(zukan))
+
+
 def test_stage_rows_have_no_word_class(b):
     p = open_app(b, json.dumps(OLD)); open_stage(p)
     assert "熟語・会話" not in p.locator("#isList").text_content()
