@@ -1,6 +1,6 @@
 # 英検4級クエスト — Claude Code 用の指示書
 
-小学生が英検4級の勉強に使うウェブアプリ。このフォルダを Claude Code で開き、下の「やってほしいこと」を順に進める。
+小学生が英検4級の勉強に使うウェブアプリ。更新元はこのフォルダ（`source/`）で、公開しているのはリポジトリ直下の `index.html`。
 
 ## 最重要ルール（必ず守る）
 
@@ -17,55 +17,32 @@
 
 | パス | 内容 |
 |---|---|
-| `src/app.html` | アプリ本体のテンプレート（HTML・CSS・JS が1ファイル）。`__WORDS__` と `__LISTEN__` にデータが入る |
-| `src/words.txt` | 単語 885語（`英語|日本語|品詞`） |
+| `src/app.html` | アプリ本体のテンプレート（HTML・CSS・JS が1ファイル）。`__WORDS__`・`__LISTEN__`・`__STAGES__` にデータが入る |
+| `src/words.txt` | 単語 956語（`英語|日本語|品詞`）。`p` が熟語・会話で180 |
+| `src/stages.txt` | 熟語クエストの18ステージ（`名前|熟語10個`）。`p` を足し引きしたら、ここも直す（合わないとビルドが止まる） |
 | `src/ex_a.txt` `src/ex_b.txt` | 例文（`英語|品詞|例文（見出し語を[ ]）|訳`）。単語と1対1 |
 | `src/listening.txt` | リスニング200問（正解は選択肢の1番目に書く。アプリ側でシャッフル） |
 | `build_data.py` | データを検証して `dist/*.json` にする |
 | `build.py` | `dist/index.html`（claude.ai のアーティファクト版）を作る |
 | `build_site.py` | `site/`（自分のサイト版：PWA＋Firebase自動バックアップ）を作る。Pillow が必要。`site/config.js` があれば上書きしない |
-| `site/` | そのまま公開できる一式（`README.md` に手順） |
+| `test_app.py` | 動作確認（Playwright が必要） |
+| `dist/` `site/` | ビルドの結果（git に入れない） |
 
-ビルド：`python3 build.py && python3 build_site.py`
+ビルド（リポジトリの直下で）：`python source/build.py && python source/build_site.py`
 
-## やってほしいこと
+## 公開
 
-### 1. GitHub Pages で公開（未公開の場合）
+GitHub Pages がリポジトリの直下を配信している。Firebase の自動バックアップも設定済み（手順は直下の `README.md`）。記録は `eiken4/{家族コード16文字}` の1ドキュメント（`state`＝JSON文字列、`upd`＝数値）。REST API を fetch で直接呼んでいる（SDKなし）。
 
-1. `gh repo create eiken4-quest --public` でリポジトリを作る（名前はユーザーに確認）
-2. このフォルダ全体を push（`site/` を公開対象にする）
-3. GitHub Pages を有効化。`site/` を配信する（方法は次のどちらか）
-   - GitHub Actions（`actions/upload-pages-artifact` で `path: site`）で配信する
-   - または `site/` の中身を `docs/` にコピーして「main の /docs」を配信する
-4. 公開URLを開いて表示を確認し、ユーザーにURLを伝える
+更新するときは、下の「変更後の手順」のとおり、直下の `index.html` だけを差し替える。
 
-すでに公開済みなら、`site/index.html` を差し替えて push するだけでよい（`config.js` はそのまま）。
+## 動作確認
 
-### 2. Firebase の自動バックアップ（未設定の場合）
+`python source/test_app.py [テスト名の一部]`。値が空の `source/site/config.js` で動かすので、本番の Firestore には書かない（値が入っていると止まる）。
 
-ユーザーはFirebaseを使った経験がある。CLIでできるところは進め、ブラウザ操作が必要なところはユーザーに頼む。
-
-1. Firebaseプロジェクトを作る（または既存を使うかユーザーに確認）
-2. Firestore を `asia-northeast1`・本番モードで作成
-3. `site/firestore.rules` をデプロイ（`firebase deploy --only firestore:rules`）
-4. ウェブアプリを登録し、`projectId` と `apiKey` を `site/config.js` に書く
-5. APIキーにHTTPリファラ制限（公開URL）をかけるようユーザーに案内
-
-記録は `eiken4/{家族コード16文字}` の1ドキュメント（`state`＝JSON文字列、`upd`＝数値）。REST API を fetch で直接呼んでいる（SDKなし）。
-
-### 3. 動作確認（公開後に必ず）
-
-- ホームが表示され、単語10問を最後までできる
-- ホームの保存表示が「記録は自動でバックアップ中」になる（Firebase設定後）
-- アドレスに `?k=…`（家族コード）が付く。別のブラウザ（シークレット窓）で同じURLを開くと同じ記録が出る
-- なかまガチャが引ける。ずかんに68体（ボス5体をふくむ）が並ぶ
-- 古い記録（`g` が無いJSON、`g.ev` が無いJSON）を localStorage に入れて開いても、XP・レベル・持っているなかまが変わらない
-
-Playwright が使えるなら自動で確認する。音声（読み上げ）は自動確認できないので、ユーザーにiPadで聞いてもらう。
-
-### 4. iPad での設定をユーザーに案内
-
-`site/README.md` の「手順3」「手順4」（Safariで開く →「ホーム画面に追加」→ バックアップ用リンクを保存 → いまの記録をセーブコードで引っ越し）。
+- 熟語クエストのクリアまでの流れ（スマホ・iPad 縦・横）、ほかの練習画面、古い記録（`g` が無い・`g.ev` が無い）で XP・レベル・単語・なかまが変わらないこと、4択と穴うめの正解が1つだけなことを確かめる
+- 公開したあとに、公開URLで「記録は自動でバックアップ中」と出ること、`?k=…` で同じ記録が開くこと、単語10問とガチャが動くことを確かめる
+- 音声（読み上げ）は自動で確かめられないので、iPad で聞いてもらう
 
 ## アプリの仕組み（改修するときの手がかり）
 
@@ -77,6 +54,8 @@ Playwright が使えるなら自動で確認する。音声（読み上げ）は
 - 1日ごとの記録 `S.days[日付]` の追加分：`cb`（最大コンボ）`pf`（全問正解の回数）`bs`（ボスバトル）`c0`〜`c2`・`ca`（今日のチャレンジの達成）
 - `S.set.exam`：英検の日（初期値 2027-01-24）。ホームの上に「あと◯日」を出す
 - 進化：なかよしLv3で進化、Lv7で最終進化（`evoReal`）。なかよし度はパートナーにして正解すると上がる（リスニング＋2、ほか＋1）。絵は `monSVG(m, シルエット, 段階)` が全なかま共通の部品で描く
+- 熟語クエスト：`STAGES`（10個ずつ18ステージ）。画面は `ilist`（一覧）と `istage`（単語集）。カードとテストは `startWords(list, o)` に設定を渡して単語トレーニングの画面を使う。「おぼえた」は単語のマスターと同じ（`wstat(i) === 'm'`）で、専用の記録は持たない
+- 選択肢：`SAME`（意味がほぼ同じ熟語）は4択でも穴うめでも並べない。`SYN`（入れかえても文が成り立つ言葉）は穴うめで並べない。熟語を足したら、似た意味のものをここに足す
 - ボスバトル：1日1回、リスニング10問、HP7。同じボスに3回勝つとなかまになる（ボスは `MONS` のレア度5、`BOSS_IDS`。ガチャからは出ない）
 - 今日のチャレンジ：`chToday()` が日付から3つ選ぶ。1つ10コイン、3つでごほうびガチャ1回
 - 保存：`save()` → localStorage＋IndexedDB →（claude.ai版）`db`、（サイト版）Firestore。読みこみは `mergeS()` で合体
@@ -106,7 +85,7 @@ Playwright が使えるなら自動で確認する。音声（読み上げ）は
 
 ## 変更後の手順
 
-1. `python3 build.py && python3 build_site.py`
-2. 上の「動作確認」
-3. `site/` を push（`config.js` は上書きしない）
-4. 変更点をユーザーに日本語で短く報告（小学生が使うので、画面の言葉はやさしい日本語・ひらがな多め）
+1. `python source/build.py && python source/build_site.py && python source/test_app.py`
+2. `cp source/site/index.html index.html`（`config.js` は触らない）
+3. 作業ブランチにコミットし、承認をもらってから `main` に push する
+4. 公開URLで確かめ、変更点を日本語で短く報告する（小学生が使うので、画面の言葉はやさしい日本語・ひらがな多め）

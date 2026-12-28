@@ -7,11 +7,12 @@
 
 | ファイル | 役割 |
 |---|---|
-| `index.html` | アプリ本体（単語885語・例文・リスニング200問・穴うめ845問） |
+| `index.html` | アプリ本体（単語956語（うち熟語・会話180）・例文・リスニング200問・穴うめ912問） |
 | `config.js` | Firebaseの設定を書くファイル（空のままでも動きます） |
 | `manifest.webmanifest` / `icon-*.png` / `apple-touch-icon.png` | ホーム画面に追加したときの名前とアイコン |
 | `sw.js` | オフラインでも開けるようにする仕組み |
 | `firestore.rules` | Firebaseのセキュリティルール（手順2で貼りつけ） |
+| `source/` | `index.html` のもとになるソース・問題データ・ビルド・テスト |
 
 ---
 
@@ -63,7 +64,15 @@
 
 ## 更新するとき
 
-`index.html` を差し替えるだけです（`config.js` はそのまま）。
+もとのソースは `source/` にあります。直したらビルドして、できた `index.html` だけを写します（`config.js` はそのまま）。
+
+```bash
+python source/build.py && python source/build_site.py   # source/site/ にできる（Pillow が必要）
+python source/test_app.py                               # 動作の確認（Playwright が必要）
+cp source/site/index.html index.html
+```
+
+写したものを push すると公開されます。
 ネットにつながっていれば、次に開いたときから新しい版になります。
 
 ## 知っておいてほしいこと
