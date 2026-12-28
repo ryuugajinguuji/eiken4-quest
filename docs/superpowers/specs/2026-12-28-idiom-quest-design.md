@@ -22,9 +22,11 @@
 
 ## 画面
 
+動く見本: [../../design/2026-12-28-idiom-quest/index.html](../../design/2026-12-28-idiom-quest/index.html)
+
 見た目は今のアプリの色・カード・ボタンに合わせる。画面の言葉はやさしい日本語にする。
 
-**ホーム**: 練習ボタンに「熟語クエスト」を足して4つにする（幅900pxまでは2列×2段、600pxまでは1列）。「おぼえた ○ / 180」を表示する。
+**ホーム**: 練習ボタンに「熟語クエスト」を足して4つにする（2列×2段、幅600pxまでは1列）。「おぼえた ○ / 180」を表示する。
 
 **ステージ一覧**
 
@@ -51,7 +53,7 @@
 - 10個の英語・意味・例文を並べ、単語ずかんと同じ形で発音と例文を聞ける
 - カード: 英語 → 日本語。めくって自分で〇×を決める
 - テスト: 日本語 → 英語の4択。そのステージの10個を順番を変えて1回ずつ出す
-- 結果画面: 「もう一度」は同じステージの10個を出し、「ステージへもどる」を足す。単語トレーニングから来たときの動きは変えない
+- 結果画面: ボタンは「もう一度」（同じステージの10個）・「まちがえた熟語だけ」・「ステージへもどる」・「ガチャへ」。単語トレーニングから来たときの動きは変えない
 
 ## 記録
 
@@ -75,9 +77,9 @@
 | 2 | 毎日のくらし | wake up、go to bed、take a bath、take a shower、put on ～、take off ～、turn on ～、turn off ～、**do my homework**、**clean up** |
 | 3 | go・come のなかま | go home、come home、come back、go out、go shopping、go fishing、go camping、**go back**、**come in**、**come from ～** |
 | 4 | おでかけ | take a picture、arrive at ～、**go for a walk**、**take a walk**、**go on a trip**、**take a trip**、**leave for ～**、**go straight**、**stay with ～**、**travel to ～** |
-| 5 | have・take・make のなかま | have a good time、have a cold、catch a cold、take care of ～、**have fun**、**have a fever**、**have a headache**、**make friends with ～**、**make a mistake**、**take part in ～** |
+| 5 | have・take・make | have a good time、have a cold、catch a cold、take care of ～、**have fun**、**have a fever**、**have a headache**、**make friends with ～**、**make a mistake**、**take part in ～** |
 | 6 | be のなかま | be late for ～、be good at ～、be interested in ～、be famous for ～、be ready for ～、be from ～、be born、**be afraid of ～**、**be full of ～**、**be kind to ～** |
-| 7 | したい・できる・しなければ | want to ～、would like to ～、have to ～、need to ～、try to ～、start to ～、be able to ～、be going to ～、**enjoy ～ing**、**finish ～ing** |
+| 7 | したい・できる | want to ～、would like to ～、have to ～、need to ～、try to ～、start to ～、be able to ～、be going to ～、**enjoy ～ing**、**finish ～ing** |
 | 8 | 話す・考える | talk about ～、think about ～、listen to ～、say hello to ～、**talk to ～**、**speak to ～**、**say goodbye to ～**、**hear about ～**、**worry about ～**、**write to ～** |
 | 9 | うごく・がんばる | sit down、stand up、grow up、hurry up、slow down、wait for ～、**give up**、**do my best**、**fall down**、**pick up** |
 | 10 | 数と量 | a lot of ～、a little、a few ～、a cup of ～、a glass of ～、a piece of ～、**lots of ～**、**a pair of ～**、**more than ～**、**one of ～** |

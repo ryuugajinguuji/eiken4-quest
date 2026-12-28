@@ -74,4 +74,5 @@
 
 ## 開発資料
 
+- [熟語クエスト 画面の見本](docs/design/2026-12-28-idiom-quest/index.html)
 - [熟語クエスト 設計書](docs/superpowers/specs/2026-12-28-idiom-quest-design.md)
