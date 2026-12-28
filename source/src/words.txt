@@ -884,3 +884,74 @@ sold|売った（sellの過去形）|x
 paid|支払った（payの過去形）|x
 grew|育てた（growの過去形）|x
 read|読んだ（readの過去形・発音はレッド）|x
+look around|見て回る、見回す|p
+get home|家に着く|p
+do my homework|宿題をする|p
+clean up|きれいにそうじする、かたづける|p
+go back|戻っていく、帰っていく|p
+come in|中に入る、入ってくる|p
+come from ~|～から来ている、～の出身だ|p
+go for a walk|散歩に行く|p
+take a walk|散歩をする|p
+go on a trip|旅行に出かける|p
+take a trip|旅行をする|p
+leave for ~|～に向けて出発する|p
+go straight|まっすぐ行く|p
+stay with ~|（人）の家に泊まる|p
+travel to ~|～へ旅行する|p
+have fun|楽しむ|p
+have a fever|熱がある|p
+have a headache|頭が痛い|p
+make friends with ~|～と友だちになる|p
+make a mistake|まちがえる|p
+take part in ~|～に参加する|p
+be afraid of ~|～がこわい|p
+be full of ~|～でいっぱいだ|p
+be kind to ~|～に親切だ、～にやさしい|p
+enjoy ~ing|～するのを楽しむ|p
+finish ~ing|～し終える|p
+talk to ~|～と話す|p
+speak to ~|～に話しかける|p
+say goodbye to ~|～にさようならを言う|p
+hear about ~|～について聞く|p
+worry about ~|～について心配する|p
+write to ~|～に手紙を書く|p
+give up|あきらめる|p
+do my best|全力をつくす|p
+fall down|転ぶ、たおれる|p
+pick up|拾う、（車で）むかえに行く|p
+lots of ~|たくさんの～|p
+a pair of ~|1組の～、1足の～|p
+more than ~|～より多くの|p
+one of ~|～の1つ、～の1人|p
+some of ~|～のうちのいくつか|p
+most of ~|～のほとんど|p
+all of ~|～のすべて|p
+such as ~|～のような、例えば～|p
+in the morning|朝に、午前中に|p
+last night|昨日の夜|p
+next week|来週|p
+at that time|そのとき|p
+on time|時間どおりに|p
+once a week|週に1回|p
+after that|そのあと|p
+on the way|とちゅうで|p
+out of ~|～から外へ|p
+far from ~|～から遠い|p
+because of ~|～のために（理由）|p
+by the way|ところで|p
+not ~ at all|まったく～ない|p
+as ~ as ...|…と同じくらい～|p
+again and again|何度も|p
+at the end of ~|～の終わりに|p
+in the world|世界で|p
+What kind of ~?|どんな種類の～|p
+How old ~?|何歳、どのくらい古い|p
+How far ~?|どのくらいの距離|p
+Shall we ~?|（いっしょに）～しませんか|p
+Could you ~?|～していただけますか（ていねい）|p
+Can you ~?|～できますか、～してくれますか|p
+May I ~?|～してもよろしいですか（ていねい）|p
+Would you like ~?|～はいかがですか|p
+What's wrong?|どうしたの？|p
+How was ~?|～はどうでしたか|p

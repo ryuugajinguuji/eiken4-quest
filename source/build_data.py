@@ -35,6 +35,19 @@ elig = [w for w in words if nz(re.search(r"\[(.+?)\]", w[3]).group(1)) == nz(w[0
 print("examples ok; fill-eligible", len(elig), collections.Counter(w[2] for w in elig))
 print("words", len(words), collections.Counter(w[2] for w in words))
 
+# stages（熟語クエスト）
+stages = []
+for ln in open(os.path.join(src, "stages.txt"), encoding="utf-8"):
+    ln = ln.strip()
+    if not ln or ln.startswith("#"): continue
+    name, ids = ln.split("|"); ids = ids.split(";")
+    assert name and len(ids) == 10, ln
+    stages.append([name, ids])
+used, idioms = [i for s in stages for i in s[1]], [w[0] for w in words if w[2] == "p"]
+assert len(stages) == 18 and sorted(used) == sorted(idioms), (len(stages), set(used) ^ set(idioms))
+print("stages", len(stages), "idioms", len(used))
+json.dump(stages, open(os.path.join(out, "stages.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
 # listening
 items, part = [], None
 for ln in open(os.path.join(src, "listening.txt"), encoding="utf-8"):

@@ -1,0 +1,19 @@
+# 熟語クエストのステージ：名前|熟語10個（;区切り）。words.txt の p（熟語・会話）を全部、1回ずつ入れる
+look・get のなかま|look at ~;look for ~;look like ~;look forward to ~;look around;get up;get to ~;get on ~;get off ~;get home
+毎日のくらし|wake up;go to bed;take a bath;take a shower;put on ~;take off ~;turn on ~;turn off ~;do my homework;clean up
+go・come のなかま|go home;come home;come back;go out;go shopping;go fishing;go camping;go back;come in;come from ~
+おでかけ|take a picture;arrive at ~;go for a walk;take a walk;go on a trip;take a trip;leave for ~;go straight;stay with ~;travel to ~
+have・take・make|have a good time;have a cold;catch a cold;take care of ~;have fun;have a fever;have a headache;make friends with ~;make a mistake;take part in ~
+be のなかま|be late for ~;be good at ~;be interested in ~;be famous for ~;be ready for ~;be from ~;be born;be afraid of ~;be full of ~;be kind to ~
+したい・できる|want to ~;would like to ~;have to ~;need to ~;try to ~;start to ~;be able to ~;be going to ~;enjoy ~ing;finish ~ing
+話す・考える|talk about ~;think about ~;listen to ~;say hello to ~;talk to ~;speak to ~;say goodbye to ~;hear about ~;worry about ~;write to ~
+うごく・がんばる|sit down;stand up;grow up;hurry up;slow down;wait for ~;give up;do my best;fall down;pick up
+数と量|a lot of ~;a little;a few ~;a cup of ~;a glass of ~;a piece of ~;lots of ~;a pair of ~;more than ~;one of ~
+なかま・組み合わせ|a kind of ~;a member of ~;each other;between A and B;both A and B;from A to B;some of ~;most of ~;all of ~;such as ~
+時をあらわす 1|at first;at last;at night;after school;all day;every day;one day;the other day;these days;right now
+時をあらわす 2|for a long time;for the first time;in the future;in the morning;last night;next week;at that time;on time;once a week;after that
+場所・行き方|at home;in front of ~;next to ~;on foot;by bus;over there;all over the world;on the way;out of ~;far from ~
+いろいろな言い方|for example;of course;on the phone;because of ~;by the way;not ~ at all;as ~ as ...;again and again;at the end of ~;in the world
+きいてみよう|How about ~?;How much ~?;How many ~?;How long ~?;How often ~?;What time ~?;Why don't you ~?;What kind of ~?;How old ~?;How far ~?
+おねがい・さそい|Shall I ~?;Will you ~?;Can I ~?;Shall we ~?;Could you ~?;Can you ~?;May I ~?;Would you like ~?;What's wrong?;How was ~?
+あいさつ・返事|You're welcome.;Here you are.;See you.;That's a good idea.;Sounds good.;Good luck.;I'm home.;Excuse me.;Me, too.;No problem.

@@ -497,3 +497,74 @@ sold|x|They [sold] all the cakes.|ケーキは全部売れました。
 paid|x|I [paid] five hundred yen for this book.|この本に500円払いました。
 grew|x|We [grew] tomatoes last summer.|去年の夏、トマトを育てました。
 read|x|I [read] this book last week.|先週この本を読みました。
+look around|p|Let's [look around] this town.|この町を見て回ろう。
+get home|p|I [get home] at five.|私は5時に家に着きます。
+do my homework|p|I [do my homework] before dinner.|私は夕食の前に宿題をします。
+clean up|p|Let's [clean up] the classroom.|教室をきれいにそうじしよう。
+go back|p|I have to [go back] to school.|学校に戻らなければなりません。
+come in|p|Please [come in]. It's cold outside.|どうぞ中に入って。外は寒いよ。
+come from ~|p|These students [come from] Canada.|この生徒たちはカナダの出身です。
+go for a walk|p|Let's [go for a walk] in the park.|公園に散歩に行こう。
+take a walk|p|I [take a walk] every morning.|私は毎朝散歩をします。
+go on a trip|p|We will [go on a trip] this summer.|この夏、旅行に出かけます。
+take a trip|p|I want to [take a trip] to Okinawa.|沖縄へ旅行をしたいです。
+leave for ~|p|We will [leave for] Osaka tomorrow.|私たちは明日大阪に向けて出発します。
+go straight|p|[Go straight] and turn left.|まっすぐ行って、左に曲がってください。
+stay with ~|p|I'll [stay with] my uncle this weekend.|今週末はおじの家に泊まります。
+travel to ~|p|I want to [travel to] Italy.|イタリアへ旅行したいです。
+have fun|p|Let's [have fun] at the beach.|浜辺で楽しもう。
+have a fever|p|I [have a fever] today.|今日は熱があります。
+have a headache|p|I [have a headache] now.|今、頭が痛いです。
+make friends with ~|p|I want to [make friends with] her.|彼女と友だちになりたいです。
+make a mistake|p|It's OK to [make a mistake].|まちがえても大丈夫だよ。
+take part in ~|p|I will [take part in] the speech contest.|スピーチコンテストに参加します。
+be afraid of ~|p|Don't [be afraid of] dogs.|犬をこわがらないで。
+be full of ~|p|The park will [be full of] people tomorrow.|明日、公園は人でいっぱいになるでしょう。
+be kind to ~|p|Please [be kind to] animals.|動物にやさしくしてください。
+enjoy ~ing|p|I [enjoy reading] books.|私は本を読むのを楽しみます。
+finish ~ing|p|Did you [finish reading] the book?|その本を読み終えましたか。
+talk to ~|p|I want to [talk to] the teacher.|先生と話したいです。
+speak to ~|p|May I [speak to] Mike, please?|（電話で）マイクさんと話せますか。
+say goodbye to ~|p|I have to [say goodbye to] my friends.|友だちにさようならを言わなければなりません。
+hear about ~|p|Did you [hear about] the new teacher?|新しい先生について聞きましたか。
+worry about ~|p|Don't [worry about] the test.|テストのことは心配しないで。
+write to ~|p|I often [write to] my grandmother.|私はよく祖母に手紙を書きます。
+give up|p|Don't [give up]! You can do it.|あきらめないで！きみならできるよ。
+do my best|p|I will [do my best] in the game.|試合で全力をつくします。
+fall down|p|Be careful. Don't [fall down].|気をつけて。転ばないでね。
+pick up|p|Please [pick up] that paper.|その紙を拾ってください。
+lots of ~|p|There are [lots of] stars in the sky.|空にはたくさんの星があります。
+a pair of ~|p|I want [a pair of] new shoes.|新しいくつが1足ほしいです。
+more than ~|p|I have [more than] fifty comic books.|私はまんが本を50冊より多く持っています。
+one of ~|p|Ken is [one of] my best friends.|ケンは私の親友の1人です。
+some of ~|p|[Some of] the students play tennis.|生徒の何人かはテニスをします。
+most of ~|p|[Most of] the students walk to school.|生徒のほとんどは歩いて学校に行きます。
+all of ~|p|[All of] my friends like music.|私の友だちはみんな音楽が好きです。
+such as ~|p|I like sports [such as] soccer and tennis.|私はサッカーやテニスのようなスポーツが好きです。
+in the morning|p|I walk my dog [in the morning].|私は朝に犬の散歩をします。
+last night|p|I watched TV [last night].|私は昨日の夜テレビを見ました。
+next week|p|We have a test [next week].|来週テストがあります。
+at that time|p|I was taking a bath [at that time].|そのとき、私はふろに入っていました。
+on time|p|The train came [on time].|電車は時間どおりに来ました。
+once a week|p|I have a piano lesson [once a week].|週に1回ピアノのレッスンがあります。
+after that|p|I did my homework. [After that], I watched TV.|宿題をしました。そのあと、テレビを見ました。
+on the way|p|I bought some bread [on the way].|とちゅうでパンを買いました。
+out of ~|p|The cat ran [out of] the house.|ねこが家から外へ走り出ました。
+far from ~|p|My house is [far from] the station.|私の家は駅から遠いです。
+because of ~|p|We stayed home [because of] the rain.|雨のために私たちは家にいました。
+by the way|p|[By the way], what time is it?|ところで、今何時ですか。
+not ~ at all|p|I'm [not hungry at all].|私はまったくおなかがすいていません。
+as ~ as ...|p|I'm [as tall as] my mother.|私は母と同じくらいの背の高さです。
+again and again|p|I read this book [again and again].|私はこの本を何度も読みます。
+at the end of ~|p|We have a test [at the end of] the month.|月の終わりにテストがあります。
+in the world|p|This is the longest river [in the world].|これは世界でいちばん長い川です。
+What kind of ~?|p|[What kind of] music do you like?|どんな種類の音楽が好きですか。
+How old ~?|p|[How old] is your brother?|あなたのお兄さんは何歳ですか。
+How far ~?|p|[How far] is it to the station?|駅までどのくらいの距離がありますか。
+Shall we ~?|p|[Shall we] play tennis?|いっしょにテニスをしませんか。
+Could you ~?|p|[Could you] open the door?|ドアを開けていただけますか。
+Can you ~?|p|[Can you] play the guitar?|ギターをひくことができますか。
+May I ~?|p|[May I] come in?|入ってもよろしいですか。
+Would you like ~?|p|[Would you like] some tea?|お茶はいかがですか。
+What's wrong?|p|[What's wrong]? You look sad.|どうしたの？ 悲しそうだね。
+How was ~?|p|[How was] your trip?|旅行はどうでしたか。

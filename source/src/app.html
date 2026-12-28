@@ -691,6 +691,8 @@ textarea{width:100%;min-height:110px;border-radius:12px;border:2px solid var(--l
 {
 const WORDS = __WORDS__;
 const LQ = __LISTEN__;
+/* 熟語クエスト：10個ずつのステージ（ids は WORDS の番号） */
+const STAGES = __STAGES__.map(([t, ws]) => ({t, ids:ws.map(en => WORDS.findIndex(w => w[0] === en && w[2] === 'p'))}));
 
 const POS = {n:'名詞',v:'動詞',a:'形容詞',d:'副詞・その他',p:'熟語・会話',x:'過去形'};
 const PART = {1:['第1部','会話の応答文選択','イラストを見ながら会話を聞き、最後の言葉への返事として一番いいものを選ぼう。'],2:['第2部','会話の内容一致選択','会話と質問を聞いて、答えとして一番いいものを選ぼう。'],3:['第3部','文の内容一致選択','英語の話と質問を聞いて、答えとして一番いいものを選ぼう。']};
@@ -1051,7 +1053,7 @@ async function say(lines, kind, force){
   if (id === AU.id) speaking(false);
   return id === AU.id;
 }
-const clean = t => t.replace(/~/g,' ').replace(/（[^）]*）/g,'').replace(/\s+/g,' ').trim();
+const clean = t => t.replace(/~ing\b/g,'doing').replace(/~|\.{3}/g,' ').replace(/（[^）]*）/g,'').replace(/\s+/g,' ').trim();
 document.addEventListener('visibilitychange', () => { if (document.hidden) { stop(); saveLocal(); clearTimeout(saveT); if (cloud.doc) push(); bkPush(true); } });
 addEventListener('pagehide', () => { saveLocal(); });
 
@@ -1195,15 +1197,15 @@ function drawCard(){
   $('#wEx').hidden = true;
   $('#flash').classList.toggle('quiz', quiz); $('#wJudge').hidden = quiz; $('#wNextRow').hidden = true; $('#wOpts').hidden = !quiz;
   $('#wTip').textContent = quiz ? '答えをタップしよう　｜　キーボード：1〜4＝答える、スペース＝発音' : '答えをめくってから、自分で〇か×を決めよう　｜　キーボード：スペース＝めくる、1＝わかった、2＝まだ';
-  if (quiz) { WS.opts = options(WS.list[WS.i], ej); $('#wOpts').innerHTML = WS.opts.map((j,k) => `<button class="op" data-act="wpick" data-k="${k}"><span class="no">${k+1}</span><span class="${ej ? '' : 'en'}">${esc(ej ? WORDS[j][1] : WORDS[j][0])}</span></button>`).join(''); }
+  if (quiz) { WS.opts = options(WS.list[WS.i]); $('#wOpts').innerHTML = WS.opts.map((j,k) => `<button class="op" data-act="wpick" data-k="${k}"><span class="no">${k+1}</span><span class="${ej ? '' : 'en'}">${esc(ej ? WORDS[j][1] : WORDS[j][0])}</span></button>`).join(''); }
   fit(q);
   if (S.set.auto && ej) say([{t:clean(w[0]), lang:'en', who:'n'}], 'word');
 }
-/* 4択の選択肢：同じ品詞から、答えと同じ表記にならないものを3つ */
-function options(i, ej){
-  const key = ej ? 1 : 0, w = WORDS[i], used = new Set([w[key], w[0]]), out = [i];
-  const take = pool => { for (const j of pool) { if (out.length >= 4) break; const t = WORDS[j][key]; if (used.has(t) || used.has(WORDS[j][0])) continue; used.add(t); used.add(WORDS[j][0]); out.push(j); } };
-  take(shuffle(WORDS.map((x,j) => j).filter(j => j !== i && WORDS[j][2] === w[2])));
+/* 4択の選択肢：同じ種類から、英語・訳・意味が重ならないものを3つ（正解が2つにならないように） */
+function options(i){
+  const w = WORDS[i], g = fgroup(i), same = new Set(sameOf[nz(w[0])] || []), used = new Set([w[0], w[1]]), out = [i];
+  const take = pool => { for (const j of pool) { if (out.length >= 4) break; const [en, ja] = WORDS[j]; if (used.has(en) || used.has(ja) || (sameOf[nz(en)] || []).some(x => same.has(x))) continue; used.add(en); used.add(ja); out.push(j); } };
+  take(shuffle(WORDS.map((x,j) => j).filter(j => j !== i && fgroup(j) === g)));
   take(shuffle(WORDS.map((x,j) => j).filter(j => j !== i)));
   return shuffle(out);
 }
@@ -1338,8 +1340,27 @@ const nz = t => t.replace(/~/g, '').replace(/[.?!]+$/, '').replace(/\s+/g, ' ').
 const blankOf = i => (WORDS[i][3].match(/\[(.+?)\]/) || ['',''])[1];
 const FILLS = WORDS.map((w,i) => i).filter(i => nz(blankOf(i)) === nz(WORDS[i][0]));
 const fgroup = i => { const w = WORDS[i]; return w[2] !== 'p' ? w[2] : /\.$/.test(w[0]) ? 'pc' : /\?$/.test(w[0]) ? 'pq' : 'pp'; };
-/* 入れかえても文が成り立ってしまう言葉どうしは、同じ問題の選択肢にしない */
-const SYN = [['monday','tuesday','wednesday','thursday','friday','saturday','sunday'],['january','february','march','april','may','june','july','august','september','october','november','december'],
+/* 意味がほぼ同じ熟語。4択でも穴うめでも、同じ問題の選択肢にしない */
+const SAME = [['get to','arrive at'],['get up','wake up'],['go home','come home','get home'],['go back','come back'],['be from','come from'],['take a walk','go for a walk'],['take a trip','go on a trip','travel to'],
+  ['have a good time','have fun'],['have a cold','catch a cold'],['want to','would like to'],['have to','need to'],['talk to','speak to'],['a lot of','lots of'],['a little','a few'],['for example','such as'],['in the world','all over the world'],
+  ['can i','may i'],['will you','could you','can you'],['shall we',"why don't you",'how about'],['would you like','how about'],['sounds good',"that's a good idea"],['of course','no problem']];
+const groupsOf = gs => { const m = {}; gs.forEach((g,k) => g.forEach(x => (m[x] = m[x] || []).push(k))); return m; };
+const sameOf = groupsOf(SAME);
+/* 入れかえても文が成り立ってしまう言葉どうしは、穴うめの同じ問題の選択肢にしない */
+const SYN = [...SAME,
+  ['get up','wake up','go to bed','go home','come home','get home','go back','come back','go out','come in','take a bath','take a shower','do my homework','clean up','take a walk','go for a walk','go shopping','go fishing','go camping','go on a trip','take a trip','take a picture','have fun','have a good time','have a cold','have a fever','have a headache'],
+  ['sit down','stand up','hurry up','slow down','wake up','get up','grow up','give up','clean up','fall down','go straight','look around','come in','come back','go out','go home','go back','do my best','have fun','make a mistake'],
+  ['look at','look for','look around','put on','take off','turn on','turn off','pick up','clean up','listen to','talk about','think about','hear about','worry about','look forward to','take care of'],
+  ['talk to','speak to','listen to','wait for','look for','look at','look like','write to','say hello to','say goodbye to','take care of','stay with','make friends with','be kind to','talk about','think about','hear about','worry about','pick up','be afraid of'],
+  ['get on','get off','wait for','look for','look at'],['get to','arrive at','leave for','travel to','go back','look around','look for','look at'],
+  ['take part in','be late for','talk about','think about','hear about','worry about','look forward to','listen to','look for','get to'],['be late for','be good at','be afraid of','be kind to','be full of'],
+  ['want to','would like to','have to','need to','try to','start to','be able to','be going to'],
+  ['a lot of','lots of','a few','some of','most of','all of','one of','a cup of','a glass of','a piece of','a pair of','more than','a kind of','a member of'],
+  ['at night','after school','all day','every day','one day','the other day','these days','right now','for a long time','for the first time','in the future','in the morning','last night','next week','at that time','on time','once a week','after that','on the way','at home','on foot','by bus','on the phone','over there','all over the world','in the world','again and again','a little','each other','at first','at last'],
+  ['at first','at last','by the way','for example','of course','one day','after that','at that time'],['in front of','next to','out of','far from','because of','at the end of'],
+  ['shall i','shall we','can i','may i','will you','could you','can you',"why don't you"],['how much','how many','how long','how often','how old','how far','how was','how about','what time','what kind of','would you like'],
+  ["that's a good idea",'sounds good','no problem','of course','me, too'],["you're welcome",'no problem','of course'],['here you are','no problem','of course'],["i'm home",'excuse me','see you','good luck','here you are','sounds good'],
+  ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'],['january','february','march','april','may','june','july','august','september','october','november','december'],
   ['red','blue','yellow','green','white','black','brown','pink','purple','gray'],['hundred','thousand'],['sunny','rainy','cloudy','snowy','windy','hot','cold','warm','cool','fine'],
   ['happy','glad','sad','angry','tired','sleepy','hungry','thirsty','sick','fine','busy','free','excited','surprised','nervous','sorry','ready','full'],
   ['big','large','small','little','long','short','tall','high','low'],['good','nice','great','wonderful','beautiful','pretty','cute','cool','interesting','exciting','funny','delicious','perfect','special'],
@@ -1349,7 +1370,7 @@ const SYN = [['monday','tuesday','wednesday','thursday','friday','saturday','sun
   ['doctor','nurse','farmer','pilot','singer','player','driver','artist','writer','police officer','firefighter','scientist','dentist','musician'],['go','come'],['bring','take','carry'],['buy','get'],['make','cook'],['give','send','show'],
   ['before','after'],['dinner','lunch','breakfast'],['morning','afternoon','evening','night'],['spring','summer','fall','winter'],['bus','train','plane','bike','car','subway','ship','boat','taxi'],['who','what','where','when','why','how','which','whose'],
   ['many','some','all','every','each','both','other','another','much'],['went','came','ran','walked','drove','rode','flew'],['had','ate','drank'],['got','bought','found','made'],['gave','sent','showed','brought'],['saw','heard','met']];
-const synOf = {}; SYN.forEach((g,k) => g.forEach(x => (synOf[x] = synOf[x] || []).push(k)));
+const synOf = groupsOf(SYN);
 const fdisp = (j, cap) => { let t = WORDS[j][0].replace(/\s*~\s*/g, ' ').replace(/[.?]+$/, '').trim(); return cap ? t[0].toUpperCase() + t.slice(1) : t; };
 function fopts(i){
   const key = nz(WORDS[i][0]), g = fgroup(i), bad = new Set(synOf[key] || []), used = new Set([key]), out = [i];
