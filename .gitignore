@@ -4,3 +4,4 @@ temp/
 .playwright-mcp/
 source/dist/
 source/site/
+__pycache__/
