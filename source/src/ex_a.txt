@@ -1,0 +1,388 @@
+# en|pos|例文（見出し語を[]で囲む）|日本語訳
+father|n|My [father] works at a hospital.|父は病院で働いています。
+mother|n|My [mother] makes breakfast every morning.|母は毎朝朝食を作ります。
+brother|n|My [brother] is good at soccer.|兄（弟）はサッカーが得意です。
+sister|n|My [sister] likes cats.|姉（妹）はねこが好きです。
+grandfather|n|My [grandfather] lives in Osaka.|祖父は大阪に住んでいます。
+grandmother|n|I visited my [grandmother] last Sunday.|この前の日曜日に祖母を訪ねました。
+parent|n|My [parents] are very kind.|私の両親はとても親切です。
+family|n|There are five people in my [family].|私の家族は5人です。
+child|n|The [child] is playing in the park.|その子どもは公園で遊んでいます。
+children|n|Many [children] came to the festival.|たくさんの子どもたちがお祭りに来ました。
+baby|n|The [baby] is sleeping now.|赤ちゃんは今眠っています。
+uncle|n|My [uncle] is a doctor.|おじは医者です。
+aunt|n|My [aunt] gave me a book.|おばが本をくれました。
+cousin|n|My [cousin] lives in Canada.|いとこはカナダに住んでいます。
+friend|n|Ken is my best [friend].|ケンは私の一番の友だちです。
+classmate|n|Yuki is my [classmate].|ユキは私のクラスメートです。
+teacher|n|Our English [teacher] is from Australia.|私たちの英語の先生はオーストラリア出身です。
+student|n|I am a [student] at Minami Elementary School.|私は南小学校の生徒です。
+doctor|n|I want to be a [doctor] in the future.|私は将来医者になりたいです。
+nurse|n|The [nurse] was very kind to me.|看護師さんは私にとても親切でした。
+farmer|n|The [farmer] grows rice and vegetables.|その農家の人は米と野菜を育てています。
+pilot|n|My dream is to be a [pilot].|私の夢はパイロットになることです。
+singer|n|She is a famous [singer] in Japan.|彼女は日本で有名な歌手です。
+player|n|He is a good baseball [player].|彼はよい野球選手です。
+driver|n|The bus [driver] said, "Good morning."|バスの運転手さんが「おはよう」と言いました。
+artist|n|The [artist] painted a picture of the sea.|その画家は海の絵をかきました。
+writer|n|My favorite [writer] wrote this book.|私の好きな作家がこの本を書きました。
+police officer|n|The [police officer] helped the old man.|警察官がそのおじいさんを助けました。
+firefighter|n|My uncle is a [firefighter].|おじは消防士です。
+scientist|n|I want to be a [scientist] like my father.|私は父のような科学者になりたいです。
+dentist|n|I went to the [dentist] yesterday.|昨日歯医者に行きました。
+musician|n|The [musician] played the guitar very well.|その音楽家はギターをとても上手にひきました。
+member|n|I'm a [member] of the tennis club.|私はテニス部の一員です。
+team|n|Our [team] practices every day.|私たちのチームは毎日練習します。
+captain|n|Taro is the [captain] of our soccer team.|タロウは私たちのサッカーチームのキャプテンです。
+neighbor|n|Our [neighbor] has a big dog.|となりの人は大きな犬を飼っています。
+people|n|Many [people] visit Kyoto every year.|毎年たくさんの人々が京都を訪れます。
+man|n|That [man] is my uncle.|あの男性は私のおじです。
+woman|n|The [woman] at the store was very kind.|お店の女性はとても親切でした。
+boy|n|The [boy] with the cap is my brother.|ぼうしをかぶった男の子は私の弟です。
+girl|n|The [girl] is reading a book under the tree.|その女の子は木の下で本を読んでいます。
+guest|n|We had a [guest] from America.|アメリカからお客さんが来ました。
+visitor|n|The museum had many [visitors] today.|今日は博物館にたくさんの訪問者がいました。
+person|n|She is a very kind [person].|彼女はとても親切な人です。
+kid|n|The [kids] are playing soccer.|子どもたちがサッカーをしています。
+school|n|I walk to [school] every day.|私は毎日歩いて学校へ行きます。
+house|n|His [house] is near the station.|彼の家は駅の近くです。
+home|n|I usually get [home] at five.|私はたいてい5時に家に着きます。
+room|n|My [room] is on the second floor.|私の部屋は2階にあります。
+kitchen|n|Mom is cooking in the [kitchen].|お母さんは台所で料理をしています。
+bathroom|n|Where is the [bathroom]?|トイレはどこですか。
+garden|n|We have many flowers in our [garden].|私たちの庭にはたくさんの花があります。
+park|n|Let's play baseball in the [park].|公園で野球をしよう。
+library|n|I borrowed two books from the [library].|図書館から本を2冊借りました。
+museum|n|We saw old pictures at the [museum].|美術館で古い絵を見ました。
+zoo|n|We saw pandas at the [zoo].|動物園でパンダを見ました。
+aquarium|n|There are many fish in the [aquarium].|水族館にはたくさんの魚がいます。
+hospital|n|My grandfather is in the [hospital] now.|祖父は今入院しています。
+station|n|Let's meet at the [station] at ten.|10時に駅で会おう。
+airport|n|We went to the [airport] by train.|私たちは電車で空港へ行きました。
+store|n|This [store] sells toys and games.|この店はおもちゃとゲームを売っています。
+shop|n|There is a flower [shop] near my house.|家の近くに花屋さんがあります。
+supermarket|n|Mom buys food at the [supermarket].|母はスーパーで食べ物を買います。
+restaurant|n|We had dinner at an Italian [restaurant].|私たちはイタリア料理のレストランで夕食を食べました。
+bakery|n|I bought some bread at the [bakery].|パン屋でパンを買いました。
+bookstore|n|There is a big [bookstore] in front of the station.|駅の前に大きな書店があります。
+post office|n|I sent a letter at the [post office].|郵便局で手紙を出しました。
+bank|n|The [bank] closes at three.|その銀行は3時に閉まります。
+hotel|n|We stayed at a [hotel] near the sea.|私たちは海の近くのホテルに泊まりました。
+theater|n|We watched a movie at the [theater].|劇場で映画を見ました。
+stadium|n|The baseball [stadium] was full of people.|野球場は人でいっぱいでした。
+gym|n|We play basketball in the [gym].|私たちは体育館でバスケットボールをします。
+pool|n|I swim in the [pool] in summer.|夏はプールで泳ぎます。
+beach|n|We played on the [beach] all day.|私たちは一日中ビーチで遊びました。
+sea|n|I like swimming in the [sea].|私は海で泳ぐのが好きです。
+river|n|There are many fish in this [river].|この川にはたくさんの魚がいます。
+lake|n|We went fishing at the [lake].|私たちは湖へつりに行きました。
+mountain|n|Mt. Fuji is a very high [mountain].|富士山はとても高い山です。
+forest|n|Many animals live in the [forest].|森にはたくさんの動物がすんでいます。
+island|n|Okinawa has many beautiful [islands].|沖縄には美しい島がたくさんあります。
+city|n|Tokyo is a big [city].|東京は大きな都市です。
+town|n|My [town] has a nice park.|私の町にはすてきな公園があります。
+village|n|My grandmother lives in a small [village].|祖母は小さな村に住んでいます。
+country|n|Which [country] do you want to visit?|どの国に行ってみたいですか。
+world|n|I want to travel around the [world].|私は世界中を旅行したいです。
+street|n|There are many shops on this [street].|この通りにはたくさんのお店があります。
+road|n|Be careful when you cross the [road].|道路を渡るときは気をつけてね。
+bridge|n|There is a long [bridge] over the river.|川に長い橋がかかっています。
+building|n|That tall [building] is a hotel.|あの高い建物はホテルです。
+office|n|My mother's [office] is in Nagoya.|母の会社は名古屋にあります。
+factory|n|My uncle works at a car [factory].|おじは車の工場で働いています。
+farm|n|There are many cows on the [farm].|農場にはたくさんの牛がいます。
+church|n|There is an old [church] in the town.|町には古い教会があります。
+temple|n|We visited an old [temple] in Kyoto.|京都で古いお寺を訪れました。
+shrine|n|We went to the [shrine] on New Year's Day.|元日に神社へ行きました。
+castle|n|We visited a big [castle] in Himeji.|姫路で大きなお城を訪れました。
+tower|n|We went up the [tower] and looked at the city.|塔にのぼって町をながめました。
+classroom|n|Our [classroom] is on the third floor.|私たちの教室は3階にあります。
+cafeteria|n|We eat lunch in the school [cafeteria].|私たちは学校の食堂で昼食を食べます。
+playground|n|The children are running on the [playground].|子どもたちが運動場で走っています。
+hall|n|The concert was in the city [hall].|コンサートは市のホールでありました。
+mall|n|Let's go shopping at the [mall].|ショッピングモールに買い物に行こう。
+center|n|There is a big tree in the [center] of the park.|公園の真ん中に大きな木があります。
+place|n|This park is my favorite [place].|この公園は私のお気に入りの場所です。
+festival|n|We enjoyed the summer [festival].|私たちは夏祭りを楽しみました。
+concert|n|I went to a piano [concert] last night.|昨夜ピアノのコンサートに行きました。
+subject|n|What [subject] do you like?|何の教科が好きですか。
+math|n|[Math] is my favorite subject.|算数は私の好きな教科です。
+science|n|I like [science] because it is interesting.|おもしろいので理科が好きです。
+English|n|I study [English] every day.|私は毎日英語を勉強します。
+history|n|I am interested in Japanese [history].|私は日本の歴史に興味があります。
+music|n|I listen to [music] after dinner.|夕食のあとに音楽を聞きます。
+art|n|We drew pictures in [art] class.|美術の授業で絵をかきました。
+homework|n|I have a lot of [homework] today.|今日は宿題がたくさんあります。
+test|n|We have a math [test] tomorrow.|明日算数のテストがあります。
+class|n|Our English [class] starts at nine.|英語の授業は9時に始まります。
+lesson|n|I have a swimming [lesson] on Saturdays.|土曜日に水泳のレッスンがあります。
+club|n|I'm in the art [club].|私は美術部に入っています。
+textbook|n|Open your [textbook] to page ten.|教科書の10ページを開きなさい。
+notebook|n|I wrote the new words in my [notebook].|新しい単語をノートに書きました。
+dictionary|n|Can I use your [dictionary]?|あなたの辞書を使ってもいいですか。
+pencil|n|May I borrow your [pencil]?|えんぴつを借りてもいいですか。
+eraser|n|I forgot my [eraser] at home.|消しゴムを家に忘れました。
+desk|n|My bag is on the [desk].|私のかばんは机の上にあります。
+chair|n|Please sit on this [chair].|このいすにすわってください。
+question|n|Do you have any [questions]?|何か質問はありますか。
+answer|n|Do you know the [answer]?|答えがわかりますか。
+idea|n|I have a good [idea].|いい考えがあります。
+report|n|I wrote a [report] about my town.|私は自分の町についてのレポートを書きました。
+speech|n|I made a [speech] in English.|私は英語でスピーチをしました。
+contest|n|She won the singing [contest].|彼女は歌のコンテストで優勝しました。
+vacation|n|What did you do during summer [vacation]?|夏休みの間に何をしましたか。
+holiday|n|Tomorrow is a [holiday], so there is no school.|明日は祝日なので学校はありません。
+practice|n|Soccer [practice] starts at four.|サッカーの練習は4時に始まります。
+problem|n|This math [problem] is difficult.|この算数の問題は難しいです。
+example|n|Can you give me an [example]?|例を出してくれますか。
+word|n|What does this [word] mean?|この単語はどういう意味ですか。
+story|n|My grandmother told me an old [story].|祖母が昔話をしてくれました。
+page|n|Please read [page] twenty.|20ページを読んでください。
+letter|n|I wrote a [letter] to my friend.|友だちに手紙を書きました。
+card|n|I made a birthday [card] for my mother.|母に誕生日カードを作りました。
+poster|n|There is a big [poster] on the wall.|かべに大きなポスターがはってあります。
+picture|n|Let's take a [picture] here.|ここで写真をとろう。
+photo|n|This is a [photo] of my family.|これは私の家族の写真です。
+map|n|Let's look at the [map].|地図を見てみよう。
+calendar|n|I wrote my birthday on the [calendar].|カレンダーに自分の誕生日を書きました。
+schedule|n|What's your [schedule] for tomorrow?|明日の予定は何ですか。
+event|n|Sports day is a big [event] at our school.|運動会は私たちの学校の大きな行事です。
+uniform|n|We wear a [uniform] at school.|私たちは学校で制服を着ます。
+time|n|What [time] is it now?|今何時ですか。
+day|n|It was a hot [day] today.|今日は暑い日でした。
+week|n|I play tennis twice a [week].|私は週に2回テニスをします。
+month|n|We have a test every [month].|毎月テストがあります。
+year|n|I went to Hawaii last [year].|去年ハワイに行きました。
+morning|n|I get up at six every [morning].|私は毎朝6時に起きます。
+afternoon|n|Let's play soccer this [afternoon].|今日の午後サッカーをしよう。
+evening|n|I study in the [evening].|私は夕方に勉強します。
+night|n|I saw many stars last [night].|昨夜たくさんの星を見ました。
+weekend|n|What are you going to do this [weekend]?|今週末は何をする予定ですか。
+hour|n|It takes one [hour] to get there.|そこに着くのに1時間かかります。
+minute|n|Please wait a [minute].|ちょっと待ってください。
+spring|n|Cherry trees bloom in [spring].|春に桜がさきます。
+summer|n|I go to the sea every [summer].|毎年夏に海へ行きます。
+fall|n|The leaves turn red in [fall].|秋には葉が赤くなります。
+winter|n|It snows a lot here in [winter].|ここでは冬に雪がたくさん降ります。
+season|n|Which [season] do you like the best?|どの季節が一番好きですか。
+birthday|n|When is your [birthday]?|あなたの誕生日はいつですか。
+future|n|What do you want to be in the [future]?|将来何になりたいですか。
+noon|n|Let's eat lunch at [noon].|正午に昼ごはんを食べよう。
+date|n|What's the [date] today?|今日は何日ですか。
+Monday|n|I have a piano lesson on [Monday].|月曜日にピアノのレッスンがあります。
+Tuesday|n|We have P.E. on [Tuesday].|火曜日に体育があります。
+Wednesday|n|The library is closed on [Wednesday].|図書館は水曜日がお休みです。
+Thursday|n|I play soccer after school on [Thursday].|木曜日は放課後にサッカーをします。
+Friday|n|We have an English test on [Friday].|金曜日に英語のテストがあります。
+Saturday|n|Let's go to the movies on [Saturday].|土曜日に映画に行こう。
+Sunday|n|I usually get up late on [Sunday].|日曜日はたいてい遅く起きます。
+January|n|New Year's Day is in [January].|元日は1月にあります。
+February|n|It is very cold in [February].|2月はとても寒いです。
+March|n|The school year ends in [March].|学年は3月に終わります。
+April|n|The new school year starts in [April].|新しい学年は4月に始まります。
+May|n|My birthday is in [May].|私の誕生日は5月です。
+June|n|It rains a lot in [June].|6月は雨がたくさん降ります。
+July|n|Summer vacation starts in [July].|夏休みは7月に始まります。
+August|n|We go to the beach in [August].|8月にビーチへ行きます。
+September|n|School starts again in [September].|9月に学校がまた始まります。
+October|n|We have sports day in [October].|10月に運動会があります。
+November|n|The leaves are beautiful in [November].|11月は紅葉がきれいです。
+December|n|Christmas is in [December].|クリスマスは12月にあります。
+hundred|n|This pen is one [hundred] yen.|このペンは100円です。
+thousand|n|This game is five [thousand] yen.|このゲームは5000円です。
+food|n|What's your favorite [food]?|あなたの好きな食べ物は何ですか。
+breakfast|n|I eat bread for [breakfast].|私は朝食にパンを食べます。
+lunch|n|Let's have [lunch] together.|いっしょにお昼ごはんを食べよう。
+dinner|n|We have [dinner] at seven.|私たちは7時に夕食を食べます。
+meal|n|Thank you for the nice [meal].|すてきな食事をありがとう。
+bread|n|Would you like some [bread]?|パンはいかがですか。
+rice|n|Japanese people eat [rice] every day.|日本人は毎日ご飯を食べます。
+egg|n|I had an [egg] for breakfast.|朝食に卵を食べました。
+meat|n|Do you like [meat] or fish?|肉と魚、どちらが好きですか。
+fish|n|My father caught a big [fish].|父は大きな魚をつりました。
+chicken|n|I like [chicken] curry.|私はチキンカレーが好きです。
+beef|n|We had [beef] for dinner.|夕食に牛肉を食べました。
+vegetable|n|Eat your [vegetables], Ken.|ケン、野菜を食べなさい。
+fruit|n|I like [fruit] very much.|私は果物が大好きです。
+strawberry|n|This [strawberry] is very sweet.|このいちごはとてもあまいです。
+grape|n|I'd like some [grape] juice.|ぶどうジュースがほしいです。
+peach|n|This [peach] is soft and sweet.|このももはやわらかくてあまいです。
+potato|n|My grandfather grows [potatoes].|祖父はじゃがいもを育てています。
+carrot|n|Rabbits like [carrots].|うさぎはにんじんが好きです。
+onion|n|Please cut the [onion].|たまねぎを切ってください。
+soup|n|This [soup] is hot.|このスープは熱いです。
+sandwich|n|I made a [sandwich] for lunch.|お昼にサンドイッチを作りました。
+curry|n|My father makes good [curry].|父はおいしいカレーを作ります。
+cookie|n|Would you like a [cookie]?|クッキーをひとついかが？
+candy|n|Don't eat too much [candy].|あめを食べすぎないでね。
+dessert|n|We had ice cream for [dessert].|デザートにアイスクリームを食べました。
+sugar|n|Do you want [sugar] in your tea?|紅茶に砂糖を入れますか。
+salt|n|Please pass me the [salt].|塩を取ってください。
+cheese|n|I like pizza with a lot of [cheese].|チーズたっぷりのピザが好きです。
+milk|n|I drink [milk] every morning.|毎朝牛乳を飲みます。
+juice|n|Can I have some orange [juice]?|オレンジジュースをもらえますか。
+tea|n|My mother drinks [tea] after dinner.|母は夕食のあとにお茶を飲みます。
+water|n|Can I have some [water]?|水をもらえますか。
+cup|n|I'd like a [cup] of tea.|紅茶を1杯ください。
+glass|n|He drank a [glass] of milk.|彼は牛乳をコップ1杯飲みました。
+plate|n|Please put the cake on the [plate].|ケーキをお皿にのせてください。
+dish|n|Please wash the [dishes].|お皿を洗ってください。
+chopsticks|n|Can you use [chopsticks]?|はしを使えますか。
+bottle|n|I bought a [bottle] of water.|水を1本買いました。
+box|n|What's in the [box]?|箱の中には何が入っていますか。
+bag|n|My [bag] is very heavy.|私のかばんはとても重いです。
+basket|n|There are some apples in the [basket].|かごにりんごがいくつか入っています。
+picnic|n|Let's go on a [picnic] this Sunday.|今度の日曜日にピクニックに行こう。
+recipe|n|Can you tell me the [recipe] for this cake?|このケーキのレシピを教えてくれますか。
+snack|n|I eat a [snack] after school.|放課後におやつを食べます。
+pie|n|My grandmother makes apple [pie].|祖母はアップルパイを作ります。
+animal|n|What [animal] do you like?|何の動物が好きですか。
+bird|n|A [bird] is singing in the tree.|木で鳥が鳴いています。
+horse|n|I rode a [horse] on the farm.|農場で馬に乗りました。
+cow|n|The [cow] gives us milk.|牛は私たちに牛乳をくれます。
+pig|n|There are three [pigs] on the farm.|農場にぶたが3頭います。
+sheep|n|We saw many [sheep] in Hokkaido.|北海道でたくさんの羊を見ました。
+rabbit|n|Our school has a white [rabbit].|私たちの学校には白いうさぎがいます。
+mouse|n|The cat is looking at a [mouse].|ねこがねずみを見ています。
+bear|n|Be careful. There are [bears] in this forest.|気をつけて。この森にはくまがいます。
+elephant|n|The [elephant] has a long nose.|ぞうは長い鼻をしています。
+monkey|n|The [monkey] is eating a banana.|さるがバナナを食べています。
+giraffe|n|A [giraffe] has a very long neck.|きりんはとても長い首をしています。
+dolphin|n|The [dolphin] jumped out of the water.|いるかが水から跳びだしました。
+whale|n|A [whale] is a very big animal.|くじらはとても大きな動物です。
+snake|n|I'm afraid of [snakes].|私はへびがこわいです。
+frog|n|A [frog] is jumping in the rain.|かえるが雨の中で跳びはねています。
+duck|n|There are some [ducks] on the lake.|湖にあひるが何羽かいます。
+insect|n|My brother likes [insects].|弟は虫が好きです。
+butterfly|n|A [butterfly] is flying over the flowers.|ちょうが花の上を飛んでいます。
+pet|n|Do you have a [pet]?|ペットを飼っていますか。
+weather|n|How is the [weather] today?|今日の天気はどうですか。
+sun|n|The [sun] is very hot today.|今日は太陽がとても暑いです。
+moon|n|The [moon] is beautiful tonight.|今夜は月がきれいです。
+star|n|I can see many [stars] in the sky.|空にたくさんの星が見えます。
+sky|n|The [sky] is blue today.|今日は空が青いです。
+cloud|n|There are no [clouds] in the sky.|空に雲がひとつもありません。
+rain|n|The [rain] stopped in the afternoon.|午後に雨がやみました。
+snow|n|We played in the [snow].|私たちは雪の中で遊びました。
+wind|n|The [wind] is strong today.|今日は風が強いです。
+flower|n|She gave me a [flower].|彼女は私に花をくれました。
+tree|n|There is a big [tree] in the park.|公園に大きな木があります。
+leaf|n|A [leaf] fell on my head.|葉っぱが1枚、頭に落ちてきました。
+grass|n|Let's sit on the [grass].|しば生の上にすわろう。
+rainbow|n|Look! There's a [rainbow] in the sky.|見て！空ににじが出ているよ。
+earth|n|The [earth] is our home.|地球は私たちの家です。
+air|n|The [air] is clean in the mountains.|山の空気はきれいです。
+fire|n|We made a [fire] at the camp.|キャンプで火をおこしました。
+ice|n|Put some [ice] in the juice.|ジュースに氷を入れてね。
+stone|n|The old house is made of [stone].|その古い家は石でできています。
+sand|n|The children played in the [sand].|子どもたちは砂で遊びました。
+field|n|The farmer is working in the [field].|農家の人が畑で働いています。
+hill|n|There is a small house on the [hill].|丘の上に小さな家があります。
+ground|n|The ball fell on the [ground].|ボールが地面に落ちました。
+nature|n|I like walking in [nature].|私は自然の中を歩くのが好きです。
+space|n|I want to go to [space] someday.|いつか宇宙に行きたいです。
+clothes|n|I bought new [clothes] for the trip.|旅行のために新しい服を買いました。
+shirt|n|He is wearing a white [shirt].|彼は白いシャツを着ています。
+sweater|n|My grandmother made this [sweater] for me.|祖母がこのセーターを作ってくれました。
+jacket|n|Take your [jacket]. It's cold outside.|上着を持っていきなさい。外は寒いよ。
+coat|n|Put on your [coat] before you go out.|出かける前にコートを着なさい。
+dress|n|She has a pretty pink [dress].|彼女はかわいいピンクのワンピースを持っています。
+pants|n|These [pants] are too long for me.|このズボンは私には長すぎます。
+shoes|n|Take off your [shoes] here.|ここでくつをぬいでください。
+socks|n|I'm looking for my blue [socks].|青いくつしたを探しています。
+hat|n|My father wears a [hat] in summer.|父は夏にぼうしをかぶります。
+cap|n|I got a baseball [cap] for my birthday.|誕生日に野球帽をもらいました。
+gloves|n|Wear your [gloves]. It's snowing.|手袋をしなさい。雪が降っているよ。
+umbrella|n|Take an [umbrella] with you. It will rain.|かさを持っていきなさい。雨が降るよ。
+watch|n|I got a new [watch] from my father.|父から新しい腕時計をもらいました。
+clock|n|The [clock] on the wall is slow.|かべの時計が遅れています。
+glasses|n|My grandfather wears [glasses].|祖父はめがねをかけています。
+key|n|I can't find my [key].|かぎが見つかりません。
+wallet|n|I left my [wallet] at home.|さいふを家に置いてきてしまいました。
+money|n|I don't have much [money].|私はあまりお金を持っていません。
+ticket|n|I have two [tickets] for the concert.|コンサートのチケットを2枚持っています。
+present|n|This [present] is for you.|このプレゼントはあなたにです。
+gift|n|Thank you for the nice [gift].|すてきなおくりものをありがとう。
+toy|n|My little brother has many [toys].|弟はおもちゃをたくさん持っています。
+doll|n|My sister is playing with her [doll].|妹は人形で遊んでいます。
+racket|n|I bought a new tennis [racket].|新しいテニスラケットを買いました。
+camera|n|This [camera] takes good pictures.|このカメラはきれいな写真がとれます。
+computer|n|I use a [computer] at school.|学校でコンピューターを使います。
+phone|n|Can I use your [phone]?|電話を使ってもいいですか。
+song|n|This [song] is very popular.|この歌はとても人気があります。
+movie|n|Do you want to see a [movie]?|映画を見たい？
+magazine|n|I read a soccer [magazine] every month.|毎月サッカー雑誌を読みます。
+newspaper|n|My father reads the [newspaper] every morning.|父は毎朝新聞を読みます。
+comic book|n|I like reading [comic books].|私はまんが本を読むのが好きです。
+bike|n|I go to the park by [bike].|私は自転車で公園に行きます。
+car|n|My father washed his [car].|父は車を洗いました。
+bus|n|I take the [bus] to school.|私はバスで学校に行きます。
+train|n|The [train] is very crowded.|電車はとても混んでいます。
+plane|n|We went to Okinawa by [plane].|私たちは飛行機で沖縄に行きました。
+ship|n|We traveled to the island by [ship].|私たちは船で島へ行きました。
+boat|n|We rode a [boat] on the lake.|湖でボートに乗りました。
+subway|n|Let's take the [subway] to the museum.|地下鉄で博物館へ行こう。
+door|n|Please close the [door].|ドアを閉めてください。
+window|n|Can you open the [window]?|窓を開けてくれますか。
+wall|n|There is a clock on the [wall].|かべに時計がかかっています。
+floor|n|The cat is sleeping on the [floor].|ねこが床で寝ています。
+roof|n|There is snow on the [roof].|屋根に雪がつもっています。
+table|n|Please put the plates on the [table].|お皿をテーブルに置いてください。
+bed|n|My cat sleeps on my [bed].|ねこは私のベッドで寝ます。
+light|n|The [light] in my room is very bright.|私の部屋の明かりはとても明るいです。
+paper|n|Please write your name on this [paper].|この紙に名前を書いてください。
+color|n|What [color] do you like?|何色が好きですか。
+shape|n|This cookie has a star [shape].|このクッキーは星の形をしています。
+size|n|Do you have a bigger [size]?|もっと大きいサイズはありますか。
+number|n|What's your phone [number]?|あなたの電話番号は何ですか。
+name|n|What's your [name]?|あなたの名前は何ですか。
+sign|n|The [sign] says "No swimming."|看板に「遊泳禁止」と書いてあります。
+message|n|Can I leave a [message]?|伝言をお願いできますか。
+e-mail|n|I got an [e-mail] from my friend.|友だちからEメールが届きました。
+information|n|You can get [information] on the internet.|インターネットで情報を手に入れることができます。
+kind|n|What [kind] of music do you like?|どんな種類の音楽が好きですか。
+way|n|Can you tell me the [way] to the station?|駅への道を教えてくれますか。
+thing|n|I have many [things] to do today.|今日はやることがたくさんあります。
+part|n|This is my favorite [part] of the movie.|ここが映画の中で一番好きな部分です。
+side|n|There are trees on both [sides] of the road.|道路の両側に木があります。
+top|n|We got to the [top] of the mountain.|私たちは山の頂上に着きました。
+front|n|I sat at the [front] of the bus.|私はバスの前のほうにすわりました。
+end|n|We have a test at the [end] of this month.|今月の終わりにテストがあります。
+plan|n|Do you have any [plans] for the weekend?|週末に何か予定はありますか。
+trip|n|How was your school [trip]?|修学旅行はどうでしたか。
+tour|n|We went on a bus [tour] in Kyoto.|京都でバスツアーに参加しました。
+race|n|I won the [race] on sports day.|運動会の競走で1位になりました。
+game|n|Let's play a [game].|ゲームをしよう。
+match|n|We watched a tennis [match] on TV.|テレビでテニスの試合を見ました。
+sport|n|What [sport] do you like?|どんなスポーツが好きですか。
+swimming|n|[Swimming] is good for your health.|水泳は健康によいです。
+hobby|n|My [hobby] is taking pictures.|私の趣味は写真をとることです。
+fun|n|We had a lot of [fun] at the party.|パーティーはとても楽しかったです。
+dream|n|My [dream] is to be a soccer player.|私の夢はサッカー選手になることです。
+job|n|What's your father's [job]?|あなたのお父さんの仕事は何ですか。
+life|n|[Life] in the city is busy.|都会の生活は忙しいです。
+culture|n|I want to learn about Japanese [culture].|私は日本の文化について学びたいです。
+language|n|How many [languages] can you speak?|あなたはいくつの言語を話せますか。
+volunteer|n|She works as a [volunteer] at the hospital.|彼女は病院でボランティアとして働いています。
+prize|n|He got first [prize] in the contest.|彼はコンテストで1等賞をとりました。
+cold|n|I have a [cold], so I'll stay home.|かぜをひいているので家にいます。
+fever|n|She has a [fever] today.|彼女は今日熱があります。
+head|n|My [head] hurts.|頭が痛いです。
+face|n|Wash your [face] before breakfast.|朝食の前に顔を洗いなさい。
+eye|n|She has big brown [eyes].|彼女は大きな茶色の目をしています。
+ear|n|Rabbits have long [ears].|うさぎは長い耳をしています。
+nose|n|My dog has a black [nose].|私の犬は黒い鼻をしています。
+mouth|n|Open your [mouth], please.|口を開けてください。
+hand|n|Raise your [hand] if you know the answer.|答えがわかったら手をあげてください。
+arm|n|I hurt my [arm] when I fell.|ころんで腕をけがしました。
+leg|n|My [legs] are tired after the long walk.|長く歩いたので脚が疲れました。
+foot|n|My left [foot] hurts.|左足が痛いです。
+hair|n|My sister has long [hair].|姉は長い髪をしています。
+tooth|n|I have a bad [tooth].|虫歯が1本あります。
+body|n|Exercise is good for your [body].|運動は体によいです。
+heart|n|Thank you from my [heart].|心からありがとう。
+voice|n|She has a beautiful [voice].|彼女は美しい声をしています。
+price|n|What is the [price] of this bag?|このかばんの値段はいくらですか。
+dollar|n|This T-shirt is ten [dollars].|このTシャツは10ドルです。
+yen|n|This notebook is two hundred [yen].|このノートは200円です。
+sale|n|These shoes are on [sale] today.|このくつは今日セールです。

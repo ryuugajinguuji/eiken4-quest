@@ -1,0 +1,499 @@
+# en|pos|例文|日本語訳
+go|v|Let's [go] to the zoo tomorrow.|明日動物園に行こう。
+come|v|Can you [come] to my party?|私のパーティーに来られますか。
+get|v|Where did you [get] that cap?|そのぼうしはどこで手に入れたの？
+make|v|Let's [make] a cake for Mom.|お母さんのためにケーキを作ろう。
+take|v|Please [take] me to the park.|公園に連れていってください。
+give|v|I'll [give] you this book.|この本をあなたにあげます。
+have|v|I [have] two brothers.|私には兄弟が2人います。
+see|v|Can you [see] the mountain over there?|向こうの山が見えますか。
+look|v|[Look]! It's snowing.|見て！雪が降っているよ。
+watch|v|I [watch] TV after dinner.|夕食のあとにテレビを見ます。
+hear|v|Can you [hear] me?|私の声が聞こえますか。
+listen|v|Please [listen] carefully.|よく聞いてください。
+speak|v|Can you [speak] English?|英語を話せますか。
+talk|v|I often [talk] with my friends after school.|放課後によく友だちとおしゃべりします。
+say|v|What did you [say]?|何と言いましたか。
+tell|v|Can you [tell] me your name?|名前を教えてくれますか。
+ask|v|Let's [ask] the teacher.|先生にたずねてみよう。
+call|v|I'll [call] you tonight.|今夜電話するね。
+write|v|Please [write] your name here.|ここに名前を書いてください。
+read|v|I [read] books before bed.|寝る前に本を読みます。
+study|v|I [study] English every day.|毎日英語を勉強します。
+learn|v|I want to [learn] Chinese.|中国語を学びたいです。
+teach|v|Can you [teach] me how to swim?|泳ぎ方を教えてくれますか。
+know|v|Do you [know] that boy?|あの男の子を知っていますか。
+think|v|I [think] this book is interesting.|この本はおもしろいと思います。
+understand|v|I don't [understand] this question.|この問題がわかりません。
+remember|v|Do you [remember] my name?|私の名前を覚えていますか。
+forget|v|Don't [forget] your homework.|宿題を忘れないでね。
+like|v|I [like] dogs very much.|私は犬が大好きです。
+love|v|I [love] my family.|私は家族を愛しています。
+want|v|I [want] a new bike.|新しい自転車がほしいです。
+need|v|I [need] a pencil.|えんぴつが必要です。
+hope|v|I [hope] it will be sunny tomorrow.|明日晴れるといいな。
+wish|v|We [wish] you a merry Christmas.|楽しいクリスマスを。
+try|v|Let's [try] this game.|このゲームをやってみよう。
+use|v|Can I [use] your eraser?|消しゴムを使ってもいいですか。
+help|v|Can you [help] me?|手伝ってくれますか。
+play|v|Let's [play] soccer after school.|放課後にサッカーをしよう。
+run|v|I [run] in the park every morning.|私は毎朝公園で走ります。
+walk|v|I [walk] my dog every evening.|毎晩犬の散歩をします。
+swim|v|Can you [swim] fast?|速く泳げますか。
+jump|v|Cats can [jump] very high.|ねこはとても高く跳べます。
+ride|v|I can [ride] a horse.|私は馬に乗れます。
+drive|v|My mother can [drive] a car.|母は車を運転できます。
+fly|v|Birds can [fly] in the sky.|鳥は空を飛べます。
+sing|v|Let's [sing] a song together.|いっしょに歌を歌おう。
+dance|v|She can [dance] very well.|彼女はとても上手に踊れます。
+draw|v|Can you [draw] a cat?|ねこの絵をかけますか。
+paint|v|Let's [paint] the wall blue.|かべを青くぬろう。
+cook|v|My father likes to [cook].|父は料理をするのが好きです。
+eat|v|What do you want to [eat]?|何を食べたいですか。
+drink|v|I [drink] milk every day.|私は毎日牛乳を飲みます。
+sleep|v|I [sleep] for eight hours every night.|私は毎晩8時間眠ります。
+wake|v|Please [wake] me up at six.|6時に起こしてください。
+open|v|Please [open] the window.|窓を開けてください。
+close|v|Please [close] your books.|本を閉じてください。
+start|v|Let's [start] the game.|試合を始めよう。
+begin|v|The movie will [begin] at seven.|映画は7時に始まります。
+finish|v|I must [finish] my homework first.|まず宿題を終えなければなりません。
+stop|v|Please [stop] talking.|話すのをやめてください。
+wait|v|Please [wait] here.|ここで待っていてください。
+stay|v|I will [stay] at my aunt's house this summer.|この夏はおばの家に泊まります。
+live|v|I [live] in Aichi.|私は愛知に住んでいます。
+leave|v|The bus will [leave] at eight.|バスは8時に出発します。
+arrive|v|We will [arrive] in Tokyo at noon.|私たちは正午に東京に着きます。
+return|v|Please [return] the book by Friday.|金曜日までに本を返してください。
+visit|v|I want to [visit] Hokkaido.|北海道を訪れたいです。
+meet|v|Nice to [meet] you.|はじめまして。
+buy|v|I want to [buy] a new game.|新しいゲームを買いたいです。
+sell|v|They [sell] fresh vegetables at that store.|あの店では新鮮な野菜を売っています。
+pay|v|I will [pay] for lunch.|お昼は私が払います。
+bring|v|Please [bring] your lunch tomorrow.|明日はお弁当を持ってきてください。
+carry|v|Can you [carry] this box?|この箱を運んでくれますか。
+send|v|I'll [send] you a photo.|写真を送るね。
+show|v|Please [show] me your picture.|あなたの絵を見せてください。
+put|v|Please [put] your bag here.|かばんをここに置いてください。
+find|v|I can't [find] my pencil case.|筆箱が見つかりません。
+lose|v|Don't [lose] your key.|かぎをなくさないでね。
+keep|v|Please [keep] the room clean.|部屋をきれいにしておいてね。
+move|v|My friend will [move] to Osaka next month.|友だちは来月大阪に引っ越します。
+turn|v|[Turn] left at the next corner.|次の角を左に曲がってください。
+sit|v|Please [sit] here.|ここにすわってください。
+stand|v|Please [stand] in line.|一列に並んでください。
+wash|v|[Wash] your hands before lunch.|昼ごはんの前に手を洗いなさい。
+clean|v|Let's [clean] the classroom.|教室をそうじしよう。
+change|v|I'll [change] my clothes.|服を着がえます。
+enjoy|v|I [enjoy] reading books.|私は本を読むのを楽しんでいます。
+worry|v|Don't [worry]. You can do it.|心配しないで。きみならできるよ。
+feel|v|I [feel] happy today.|今日は幸せな気分です。
+smile|v|Please [smile] for the picture.|写真のために笑ってください。
+laugh|v|We [laugh] a lot in English class.|英語の授業ではたくさん笑います。
+cry|v|Don't [cry]. It's OK.|泣かないで。だいじょうぶだよ。
+win|v|I hope our team will [win].|私たちのチームが勝つといいな。
+join|v|Do you want to [join] us?|私たちに加わらない？
+invite|v|I'll [invite] my friends to my party.|友だちをパーティーに招待します。
+borrow|v|Can I [borrow] your pen?|ペンを借りてもいいですか。
+lend|v|Can you [lend] me your umbrella?|かさを貸してくれますか。
+catch|v|I need to [catch] the next bus.|次のバスに乗らなくては。
+throw|v|Can you [throw] the ball to me?|ボールを私に投げてくれますか。
+hit|v|He can [hit] the ball very far.|彼はボールをとても遠くまで打てます。
+kick|v|[Kick] the ball hard!|ボールを強くけって！
+grow|v|We [grow] tomatoes in our garden.|私たちは庭でトマトを育てています。
+become|v|I want to [become] a doctor.|私は医者になりたいです。
+sound|v|That [sounds] fun!|それは楽しそう！
+hurry|v|[Hurry], or you'll be late.|急いで、さもないと遅れるよ。
+believe|v|I can't [believe] it!|信じられない！
+decide|v|Did you [decide] what to eat?|何を食べるか決めましたか。
+collect|v|I [collect] stamps.|私は切手を集めています。
+check|v|Let's [check] the answers.|答えを確かめよう。
+choose|v|Please [choose] one card.|カードを1枚選んでください。
+climb|v|Let's [climb] that mountain.|あの山に登ろう。
+cut|v|Please [cut] the cake into six pieces.|ケーキを6つに切ってください。
+fall|v|Be careful. Don't [fall].|気をつけて。落ちないでね。
+fix|v|My father can [fix] my bike.|父は私の自転車を直せます。
+hold|v|Can you [hold] my bag?|かばんを持っていてくれますか。
+introduce|v|Let me [introduce] my friend, Ken.|友だちのケンを紹介します。
+miss|v|Hurry up, or you'll [miss] the train.|急がないと電車に乗り遅れるよ。
+order|v|Are you ready to [order]?|ご注文はお決まりですか。
+pick|v|Let's [pick] some flowers.|花をつもう。
+rest|v|You should [rest] today.|今日は休んだほうがいいよ。
+save|v|I [save] money for a new game.|新しいゲームのためにお金を貯めています。
+shop|v|I like to [shop] with my friends.|私は友だちと買い物をするのが好きです。
+spend|v|I [spend] a lot of time reading.|私は読書にたくさんの時間を使います。
+taste|v|This soup [tastes] good.|このスープはおいしいです。
+touch|v|Don't [touch] the pictures.|絵にさわらないでください。
+travel|v|I want to [travel] to Italy.|イタリアに旅行したいです。
+wear|v|I [wear] a cap when it's sunny.|晴れた日はぼうしをかぶります。
+agree|v|I [agree] with you.|あなたに賛成です。
+count|v|Let's [count] from one to ten in English.|英語で1から10まで数えよう。
+cross|v|Look both ways before you [cross] the street.|通りを渡る前に左右を見なさい。
+explain|v|Can you [explain] this word?|この単語を説明してくれますか。
+prepare|v|Let's [prepare] for the party.|パーティーの準備をしよう。
+share|v|Let's [share] this pizza.|このピザを分けよう。
+smell|v|This flower [smells] sweet.|この花はあまいにおいがします。
+ring|v|The bell will [ring] at eight thirty.|8時半にベルが鳴ります。
+build|v|They will [build] a new library here.|ここに新しい図書館が建てられます。
+break|v|Be careful. Don't [break] the glass.|気をつけて。コップを割らないでね。
+happen|v|What will [happen] next?|次に何が起こるのかな。
+welcome|v|We [welcome] you to our school.|私たちの学校へようこそ。
+practice|v|I [practice] the piano every day.|毎日ピアノを練習します。
+plant|v|Let's [plant] some flowers in the garden.|庭に花を植えよう。
+drop|v|Don't [drop] the eggs.|卵を落とさないでね。
+fill|v|Please [fill] the glass with water.|コップを水でいっぱいにしてください。
+answer|v|Please [answer] the question.|質問に答えてください。
+work|v|I want to [work] at a zoo.|私は動物園で働きたいです。
+big|a|You have a [big] house.|大きな家ですね。
+small|a|This T-shirt is too [small] for me.|このTシャツは私には小さすぎます。
+large|a|I'd like a [large] pizza.|Lサイズのピザをください。
+little|a|I have a [little] brother.|私には弟がいます。
+long|a|This river is very [long].|この川はとても長いです。
+short|a|My hair is [short].|私の髪は短いです。
+tall|a|My brother is very [tall].|兄はとても背が高いです。
+high|a|That mountain is very [high].|あの山はとても高いです。
+low|a|This chair is too [low] for me.|このいすは私には低すぎます。
+new|a|I have a [new] bike.|私は新しい自転車を持っています。
+old|a|This temple is very [old].|このお寺はとても古いです。
+young|a|My aunt is [young].|おばは若いです。
+good|a|You're a [good] singer.|あなたは歌が上手ですね。
+bad|a|That's too [bad].|それは残念だね。
+nice|a|Have a [nice] day!|よい一日を！
+great|a|You did a [great] job!|よくやったね！
+wonderful|a|We had a [wonderful] time in Hawaii.|ハワイですばらしい時間を過ごしました。
+beautiful|a|The sunset is [beautiful].|夕日がきれいです。
+pretty|a|What a [pretty] flower!|なんてきれいな花なんでしょう！
+cute|a|Your puppy is so [cute]!|あなたの子犬、とってもかわいい！
+cool|a|Your new shoes are [cool].|あなたの新しいくつ、かっこいいね。
+hot|a|It's very [hot] today.|今日はとても暑いです。
+cold|a|It's [cold] outside.|外は寒いです。
+warm|a|It's [warm] today.|今日は暖かいです。
+sunny|a|It's [sunny] today.|今日は晴れています。
+rainy|a|I stay home on [rainy] days.|雨の日は家にいます。
+cloudy|a|It was [cloudy] yesterday.|昨日はくもりでした。
+snowy|a|It was [snowy] in Sapporo.|札幌は雪でした。
+windy|a|It's [windy] today, so be careful.|今日は風が強いので気をつけて。
+happy|a|I'm [happy] to see you.|あなたに会えてうれしいです。
+sad|a|The movie was very [sad].|その映画はとても悲しかったです。
+glad|a|I'm [glad] you like it.|気に入ってくれてうれしいです。
+angry|a|Why are you [angry]?|なぜ怒っているの？
+tired|a|I'm [tired] after soccer practice.|サッカーの練習のあとで疲れています。
+sleepy|a|I'm [sleepy]. I'll go to bed.|眠い。もう寝るね。
+hungry|a|I'm [hungry]. What's for dinner?|おなかがすいた。夕食は何？
+thirsty|a|I'm [thirsty]. Can I have some water?|のどがかわいた。水をもらえる？
+sick|a|He was [sick] in bed yesterday.|彼は昨日病気で寝ていました。
+fine|a|I'm [fine], thank you.|元気です、ありがとう。
+busy|a|My mother is [busy] every day.|母は毎日忙しいです。
+free|a|Are you [free] tomorrow?|明日はひまですか。
+easy|a|This test was [easy].|このテストは簡単でした。
+difficult|a|This question is [difficult].|この問題は難しいです。
+hard|a|Math is [hard] for me.|算数は私には難しいです。
+important|a|Breakfast is very [important].|朝食はとても大切です。
+interesting|a|This book is very [interesting].|この本はとてもおもしろいです。
+exciting|a|The soccer game was [exciting].|サッカーの試合はわくわくしました。
+excited|a|I'm [excited] about the trip.|旅行が楽しみでわくわくしています。
+famous|a|He is a [famous] baseball player.|彼は有名な野球選手です。
+popular|a|This game is [popular] with children.|このゲームは子どもたちに人気があります。
+favorite|a|What's your [favorite] color?|あなたの好きな色は何ですか。
+kind|a|Thank you. You're very [kind].|ありがとう。とても親切ですね。
+friendly|a|The people in this town are [friendly].|この町の人たちは親しみやすいです。
+funny|a|That story was very [funny].|その話はとてもおもしろかったです。
+strong|a|My father is very [strong].|父はとても力が強いです。
+weak|a|I'm [weak] at math.|私は算数が苦手です。
+fast|a|This train is very [fast].|この電車はとても速いです。
+slow|a|This computer is very [slow].|このコンピューターはとても遅いです。
+early|a|I took the [early] bus to school.|早い時間のバスで学校へ行きました。
+late|a|Don't be [late] for school.|学校に遅れないようにね。
+quiet|a|Please be [quiet] in the library.|図書館では静かにしてください。
+clean|a|My room is always [clean].|私の部屋はいつもきれいです。
+dirty|a|Your shoes are [dirty].|あなたのくつはよごれています。
+dark|a|It's getting [dark]. Let's go home.|暗くなってきた。家に帰ろう。
+bright|a|The room is [bright] and warm.|その部屋は明るくて暖かいです。
+heavy|a|This box is too [heavy].|この箱は重すぎます。
+expensive|a|This watch is very [expensive].|この腕時計はとても高いです。
+cheap|a|These apples are [cheap].|このりんごは安いです。
+rich|a|The [rich] man has a big house.|そのお金持ちの男性は大きな家を持っています。
+poor|a|The family was very [poor].|その家族はとても貧しかったです。
+delicious|a|This cake is [delicious]!|このケーキ、とてもおいしい！
+sweet|a|This chocolate is very [sweet].|このチョコレートはとてもあまいです。
+full|a|I'm [full]. I can't eat anymore.|おなかいっぱい。もう食べられない。
+ready|a|Dinner is [ready].|夕食の準備ができたよ。
+right|a|You're [right].|あなたの言う通りです。
+wrong|a|Sorry, I gave the [wrong] answer.|ごめん、まちがった答えを言いました。
+same|a|We are in the [same] class.|私たちは同じクラスです。
+different|a|My bag is [different] from yours.|私のかばんはあなたのとちがいます。
+special|a|Today is a [special] day for me.|今日は私にとって特別な日です。
+true|a|Is that story [true]?|その話は本当ですか。
+sure|a|Are you [sure]?|本当にだいじょうぶ？（確かなの？）
+careful|a|Be [careful]! The road is wet.|気をつけて！道路がぬれているよ。
+dangerous|a|Swimming in this river is [dangerous].|この川で泳ぐのは危険です。
+useful|a|This dictionary is very [useful].|この辞書はとても役に立ちます。
+near|a|The station is [near] my house.|駅は私の家の近くです。
+far|a|Is the zoo [far] from here?|動物園はここから遠いですか。
+last|a|I went to Kyoto [last] week.|先週京都に行きました。
+next|a|See you [next] week.|また来週ね。
+every|a|I eat breakfast [every] day.|私は毎日朝食を食べます。
+all|a|[All] the students went to the gym.|生徒全員が体育館へ行きました。
+many|a|I have [many] friends.|私にはたくさんの友だちがいます。
+much|a|I don't have [much] time.|あまり時間がありません。
+some|a|I want [some] water.|水が少しほしいです。
+other|a|Do you have any [other] colors?|ほかの色はありますか。
+another|a|Can I have [another] cookie?|クッキーをもう1枚もらえますか。
+each|a|[Each] student has a computer.|それぞれの生徒がコンピューターを持っています。
+both|a|[Both] my parents are teachers.|両親はどちらも先生です。
+foreign|a|I want to visit a [foreign] country.|外国に行ってみたいです。
+international|a|There is an [international] school in our city.|私たちの市にはインターナショナルスクールがあります。
+traditional|a|Kimono is [traditional] Japanese clothing.|着物は日本の伝統的な衣服です。
+surprised|a|I was [surprised] at the news.|その知らせにおどろきました。
+nervous|a|I was [nervous] before the speech.|スピーチの前は緊張しました。
+afraid|a|Don't be [afraid] of dogs.|犬をこわがらないで。
+sorry|a|I'm [sorry] I'm late.|遅れてごめんなさい。
+wet|a|My shoes are [wet] from the rain.|雨でくつがぬれています。
+soft|a|This bed is very [soft].|このベッドはとてもやわらかいです。
+crowded|a|The train was very [crowded].|電車はとても混んでいました。
+healthy|a|Vegetables keep you [healthy].|野菜を食べると健康でいられます。
+perfect|a|Your English is [perfect]!|あなたの英語は完ぺきです！
+red|a|I have a [red] bike.|私は赤い自転車を持っています。
+blue|a|The sky is [blue].|空が青いです。
+yellow|a|Bananas are [yellow].|バナナは黄色です。
+green|a|The leaves are [green] in summer.|夏は葉が緑色です。
+white|a|Snow is [white].|雪は白いです。
+black|a|My cat is [black].|私のねこは黒いです。
+brown|a|He has a [brown] dog.|彼は茶色の犬を飼っています。
+pink|a|She likes [pink] flowers.|彼女はピンクの花が好きです。
+purple|a|Grapes are [purple].|ぶどうはむらさき色です。
+gray|a|The sky is [gray] today.|今日は空が灰色です。
+very|d|This cake is [very] good.|このケーキはとてもおいしいです。
+too|d|I like dogs, [too].|私も犬が好きです。
+also|d|She can [also] play the piano.|彼女はピアノもひけます。
+often|d|I [often] go to the library.|私はよく図書館に行きます。
+usually|d|I [usually] get up at six.|私はたいてい6時に起きます。
+always|d|My mother [always] gets up early.|母はいつも早く起きます。
+sometimes|d|I [sometimes] play tennis with my father.|ときどき父とテニスをします。
+never|d|I [never] eat natto.|私は納豆を決して食べません。
+again|d|Please say that [again].|もう一度言ってください。
+soon|d|Dinner will be ready [soon].|夕食はもうすぐできます。
+now|d|What are you doing [now]?|今何をしているの？
+then|d|I finished my homework, and [then] I watched TV.|宿題を終えて、それからテレビを見ました。
+later|d|See you [later].|またあとでね。
+already|d|I [already] know that.|それはもう知っています。
+still|d|It's [still] raining.|まだ雨が降っています。
+just|d|It's [just] nine o'clock.|ちょうど9時です。
+only|d|I have [only] one brother.|兄弟は1人だけです。
+together|d|Let's go [together].|いっしょに行こう。
+here|d|Come [here], please.|ここに来てください。
+there|d|Let's meet [there] at five.|5時にそこで会おう。
+well|d|She can sing [well].|彼女は上手に歌えます。
+really|d|I [really] like this song.|私はこの歌が本当に好きです。
+maybe|d|[Maybe] it will rain tomorrow.|たぶん明日は雨が降るでしょう。
+ago|d|I lived in Tokyo three years [ago].|3年前は東京に住んでいました。
+abroad|d|I want to study [abroad].|外国で勉強したいです。
+outside|d|Let's play [outside].|外で遊ぼう。
+inside|d|It's raining. Let's stay [inside].|雨が降っている。中にいよう。
+upstairs|d|My room is [upstairs].|私の部屋は上の階です。
+downstairs|d|Mom is [downstairs] in the kitchen.|母は下の階の台所にいます。
+once|d|I go swimming [once] a week.|週に1回泳ぎに行きます。
+twice|d|I visit my grandmother [twice] a month.|月に2回祖母を訪ねます。
+almost|d|It's [almost] noon.|もうすぐ正午です。
+enough|d|Is this bag big [enough]?|このかばんは十分な大きさですか。
+slowly|d|Please speak more [slowly].|もっとゆっくり話してください。
+quickly|d|He ate his lunch [quickly].|彼はすばやく昼ごはんを食べました。
+carefully|d|Listen [carefully].|注意して聞きなさい。
+finally|d|We [finally] got to the top.|ついに頂上に着きました。
+today|d|It's very hot [today].|今日はとても暑いです。
+tomorrow|d|See you [tomorrow].|また明日ね。
+yesterday|d|I went to the park [yesterday].|昨日公園に行きました。
+tonight|d|What are you going to do [tonight]?|今夜は何をする予定ですか。
+someday|d|I want to visit Paris [someday].|いつかパリを訪れたいです。
+about|d|This book is [about] dinosaurs.|この本は恐竜についての本です。
+around|d|Let's walk [around] the lake.|湖のまわりを歩こう。
+between|d|The bank is [between] the post office and the park.|銀行は郵便局と公園の間にあります。
+during|d|I went to Okinawa [during] the summer vacation.|夏休みの間に沖縄へ行きました。
+until|d|I studied [until] ten last night.|昨夜は10時まで勉強しました。
+without|d|He went out [without] his umbrella.|彼はかさを持たずに出かけました。
+behind|d|The cat is [behind] the sofa.|ねこはソファーの後ろにいます。
+under|d|The ball is [under] the table.|ボールはテーブルの下にあります。
+over|d|A plane is flying [over] the city.|飛行機が町の上を飛んでいます。
+across|d|The library is [across] the street.|図書館は通りの向こう側にあります。
+along|d|We walked [along] the river.|私たちは川に沿って歩きました。
+into|d|The cat ran [into] the house.|ねこが家の中にかけこみました。
+through|d|The train went [through] a long tunnel.|電車は長いトンネルを通りぬけました。
+before|d|Wash your hands [before] dinner.|夕食の前に手を洗いなさい。
+after|d|I do my homework [after] dinner.|夕食のあとに宿題をします。
+because|d|I stayed home [because] it was raining.|雨が降っていたので家にいました。
+if|d|[If] it's sunny tomorrow, let's go to the beach.|もし明日晴れたら、ビーチに行こう。
+when|d|[When] is your birthday?|誕生日はいつですか。
+but|d|I like dogs, [but] my sister likes cats.|私は犬が好きだけど、妹はねこが好きです。
+or|d|Do you want tea [or] coffee?|紅茶とコーヒー、どちらがいいですか。
+so|d|It was cold, [so] I wore a coat.|寒かったのでコートを着ました。
+than|d|My brother is taller [than] me.|兄は私より背が高いです。
+whose|d|[Whose] bag is this?|これはだれのかばんですか。
+which|d|[Which] do you like, summer or winter?|夏と冬、どちらが好きですか。
+why|d|[Why] are you so happy?|どうしてそんなにうれしそうなの？
+how|d|[How] do you go to school?|どうやって学校に行きますか。
+where|d|[Where] do you live?|どこに住んでいますか。
+something|d|I want [something] to drink.|何か飲み物がほしいです。
+someone|d|[Someone] is at the door.|だれかがドアのところにいます。
+everyone|d|Good morning, [everyone]!|みなさん、おはようございます！
+everything|d|Thank you for [everything].|いろいろとありがとう。
+nothing|d|There is [nothing] in the box.|箱の中には何もありません。
+first|d|[First], wash your hands.|まず手を洗いなさい。
+get up|p|I [get up] at six every day.|私は毎日6時に起きます。
+go to bed|p|I [go to bed] at nine.|私は9時に寝ます。
+wake up|p|[Wake up], Ken! It's seven.|起きて、ケン！7時だよ。
+look at ~|p|[Look at] that big cloud!|あの大きな雲を見て！
+look for ~|p|Let's [look for] the key together.|いっしょにかぎを探そう。
+look like ~|p|You [look like] your mother.|あなたはお母さんに似ていますね。
+listen to ~|p|I [listen to] music every night.|私は毎晩音楽を聞きます。
+wait for ~|p|Please [wait for] me at the station.|駅で私を待っていてください。
+take a picture|p|Can I [take a picture] here?|ここで写真をとってもいいですか。
+take a bath|p|I [take a bath] before dinner.|夕食の前にふろに入ります。
+take a shower|p|I [take a shower] every morning.|毎朝シャワーを浴びます。
+have a good time|p|[Have a good time] at the party!|パーティーで楽しんでね！
+have a cold|p|I [have a cold], so I can't go.|かぜをひいているので行けません。
+catch a cold|p|Wear a coat, or you'll [catch a cold].|コートを着ないとかぜをひくよ。
+go shopping|p|Let's [go shopping] on Saturday.|土曜日に買い物に行こう。
+go fishing|p|My father and I [go fishing] every weekend.|父と私は毎週末つりに行きます。
+go camping|p|We will [go camping] this summer.|この夏キャンプに行きます。
+go home|p|It's late. Let's [go home].|もう遅いよ。家に帰ろう。
+come home|p|My father will [come home] at seven.|父は7時に帰宅します。
+come back|p|Please [come back] soon.|すぐに戻ってきてね。
+go out|p|Don't [go out] at night.|夜に外出してはいけません。
+get to ~|p|How can I [get to] the station?|駅へはどうやって行けますか。
+get on ~|p|Let's [get on] the bus.|バスに乗ろう。
+get off ~|p|We will [get off] the train at the next station.|次の駅で電車を降ります。
+arrive at ~|p|We will [arrive at] the airport at ten.|10時に空港に着きます。
+be late for ~|p|Don't [be late for] school.|学校に遅れないで。
+be good at ~|p|I want to [be good at] English.|英語が得意になりたいです。
+be interested in ~|p|I'm [interested in] space.|私は宇宙に興味があります。
+be famous for ~|p|Kyoto [is famous for] its old temples.|京都は古いお寺で有名です。
+be ready for ~|p|Are you [ready for] the test?|テストの準備はできていますか。
+be able to ~|p|I will [be able to] swim next year.|来年は泳げるようになるでしょう。
+be going to ~|p|I'm [going to] visit my aunt tomorrow.|明日おばを訪ねるつもりです。
+be from ~|p|Ms. Smith [is from] London.|スミス先生はロンドン出身です。
+be born|p|I [was born] in 2016.|私は2016年に生まれました。
+want to ~|p|I [want to] be a pilot.|私はパイロットになりたいです。
+would like to ~|p|I [would like to] go to Canada.|カナダに行きたいです。
+have to ~|p|I [have to] clean my room.|部屋をそうじしなければなりません。
+need to ~|p|You [need to] go to bed early.|あなたは早く寝る必要があります。
+try to ~|p|I'll [try to] get up early.|早く起きるようにします。
+start to ~|p|It [started to] rain.|雨が降り始めました。
+talk about ~|p|Let's [talk about] our summer vacation.|夏休みについて話そう。
+think about ~|p|Please [think about] it.|それについて考えてみてね。
+take care of ~|p|I [take care of] my dog every day.|私は毎日犬の世話をします。
+put on ~|p|[Put on] your coat. It's cold.|コートを着なさい。寒いよ。
+take off ~|p|Please [take off] your shoes.|くつをぬいでください。
+turn on ~|p|Can you [turn on] the light?|電気をつけてくれますか。
+turn off ~|p|Please [turn off] the TV.|テレビを消してください。
+sit down|p|Please [sit down].|すわってください。
+stand up|p|Please [stand up].|立ってください。
+grow up|p|What do you want to be when you [grow up]?|大人になったら何になりたいですか。
+look forward to ~|p|I [look forward to] seeing you.|あなたに会えるのを楽しみにしています。
+say hello to ~|p|Please [say hello to] your family.|ご家族によろしく伝えてください。
+hurry up|p|[Hurry up]! The bus is coming.|急いで！バスが来るよ。
+slow down|p|[Slow down]! It's dangerous.|スピードを落として！危ないよ。
+a lot of ~|p|I have [a lot of] books.|私は本をたくさん持っています。
+a little|p|I can speak English [a little].|私は英語を少し話せます。
+a few ~|p|I have [a few] friends in America.|アメリカに少し友だちがいます。
+a cup of ~|p|Would you like [a cup of] coffee?|コーヒーを1杯いかがですか。
+a glass of ~|p|I drank [a glass of] water.|水をコップ1杯飲みました。
+a piece of ~|p|Can I have [a piece of] cake?|ケーキを1切れもらえますか。
+a kind of ~|p|Sushi is [a kind of] Japanese food.|すしは日本料理の一種です。
+a member of ~|p|I'm [a member of] the soccer team.|私はサッカーチームの一員です。
+at home|p|I stayed [at home] yesterday.|昨日は家にいました。
+at first|p|[At first], I couldn't swim.|最初は泳げませんでした。
+at last|p|[At last], spring came.|ついに春が来ました。
+at night|p|I can see stars [at night].|夜は星が見えます。
+after school|p|Let's play tennis [after school].|放課後にテニスをしよう。
+all day|p|It rained [all day].|一日中雨が降りました。
+every day|p|I practice the piano [every day].|毎日ピアノを練習します。
+for a long time|p|I waited [for a long time].|長い間待ちました。
+for example|p|I like fruit, [for example], apples and peaches.|私は果物が好きです。例えば、りんごやももです。
+for the first time|p|I ate sushi [for the first time].|初めてすしを食べました。
+in front of ~|p|Let's meet [in front of] the station.|駅の前で会おう。
+next to ~|p|The bank is [next to] the post office.|銀行は郵便局のとなりにあります。
+on foot|p|I go to school [on foot].|私は歩いて学校に行きます。
+by bus|p|We went to the zoo [by bus].|私たちはバスで動物園に行きました。
+on the phone|p|My sister is talking [on the phone].|姉は電話で話しています。
+over there|p|Look at the bird [over there].|向こうにいる鳥を見て。
+right now|p|I'm busy [right now].|今ちょうど忙しいです。
+one day|p|[One day], a boy found a big egg.|ある日、男の子が大きな卵を見つけました。
+the other day|p|I saw Ken at the park [the other day].|先日公園でケンを見ました。
+in the future|p|I want to live in Hawaii [in the future].|将来ハワイに住みたいです。
+these days|p|I'm very busy [these days].|最近とても忙しいです。
+each other|p|We help [each other].|私たちはおたがいに助け合います。
+of course|p|A: Can I use your pen? B: [Of course].|A：ペンを使ってもいい？ B：もちろん。
+all over the world|p|People [all over the world] love soccer.|世界中の人々がサッカーを愛しています。
+between A and B|p|The park is [between the school and the library].|公園は学校と図書館の間にあります。
+both A and B|p|I like [both dogs and cats].|私は犬もねこも両方好きです。
+from A to B|p|We have school [from Monday to Friday].|月曜日から金曜日まで学校があります。
+How about ~?|p|[How about] this red one?|この赤いのはどうですか。
+How much ~?|p|[How much] is this cap?|このぼうしはいくらですか。
+How many ~?|p|[How many] books do you have?|本を何冊持っていますか。
+How long ~?|p|[How long] does it take to the station?|駅までどのくらいかかりますか。
+How often ~?|p|[How often] do you play tennis?|どのくらいよくテニスをしますか。
+What time ~?|p|[What time] do you get up?|何時に起きますか。
+Why don't you ~?|p|[Why don't you] come with us?|いっしょに来たらどう？
+Shall I ~?|p|[Shall I] open the window?|窓を開けましょうか。
+Will you ~?|p|[Will you] help me?|手伝ってくれますか。
+Can I ~?|p|[Can I] use this computer?|このコンピューターを使ってもいいですか。
+You're welcome.|p|A: Thank you for your help. B: [You're welcome].|A：手伝ってくれてありがとう。 B：どういたしまして。
+Here you are.|p|A: Can I have the salt? B: Sure. [Here you are].|A：塩を取ってくれる？ B：いいよ。はい、どうぞ。
+See you.|p|Bye, Ken. [See you] tomorrow.|じゃあね、ケン。また明日。
+That's a good idea.|p|A: Let's go to the park. B: [That's a good idea].|A：公園に行こうよ。 B：それはいい考えだね。
+Sounds good.|p|A: Let's have pizza for lunch. B: [Sounds good].|A：お昼はピザにしよう。 B：いいね。
+Good luck.|p|You have a test today? [Good luck]!|今日テストなの？がんばってね！
+I'm home.|p|[I'm home], Mom!|ただいま、お母さん！
+Excuse me.|p|[Excuse me]. Where is the station?|すみません。駅はどこですか。
+Me, too.|p|A: I like soccer. B: [Me, too].|A：ぼくはサッカーが好き。 B：ぼくも。
+No problem.|p|A: Can you help me? B: [No problem].|A：手伝ってくれる？ B：いいよ。
+went|x|I [went] to Kyoto last week.|先週京都に行きました。
+came|x|My cousin [came] to my house yesterday.|昨日いとこが家に来ました。
+saw|x|I [saw] a big fish in the river.|川で大きな魚を見ました。
+ate|x|I [ate] curry for dinner.|夕食にカレーを食べました。
+had|x|We [had] a good time at the beach.|ビーチで楽しい時間を過ごしました。
+made|x|My mother [made] a cake for me.|母が私にケーキを作ってくれました。
+took|x|I [took] many pictures in Hokkaido.|北海道でたくさん写真をとりました。
+got|x|I [got] a letter from my friend.|友だちから手紙をもらいました。
+bought|x|I [bought] a new bag yesterday.|昨日新しいかばんを買いました。
+gave|x|My father [gave] me a watch.|父が腕時計をくれました。
+wrote|x|I [wrote] a letter to my grandmother.|祖母に手紙を書きました。
+ran|x|I [ran] to the station.|駅まで走りました。
+swam|x|We [swam] in the sea last summer.|去年の夏、海で泳ぎました。
+sang|x|We [sang] songs at the party.|パーティーで歌を歌いました。
+said|x|My teacher [said], "Good job!"|先生は「よくできました！」と言いました。
+told|x|She [told] me a funny story.|彼女はおもしろい話をしてくれました。
+found|x|I [found] my key under the bed.|ベッドの下でかぎを見つけました。
+left|x|The train [left] at seven.|電車は7時に出発しました。
+met|x|I [met] Ken at the park.|公園でケンに会いました。
+sat|x|I [sat] next to Yumi in class.|授業でユミのとなりにすわりました。
+stood|x|We [stood] in line for an hour.|1時間列に並びました。
+slept|x|I [slept] well last night.|昨夜はよく眠れました。
+thought|x|I [thought] the test was easy.|テストは簡単だと思いました。
+taught|x|My father [taught] me how to swim.|父が泳ぎ方を教えてくれました。
+brought|x|She [brought] cookies to the party.|彼女はパーティーにクッキーを持ってきました。
+felt|x|I [felt] tired after the game.|試合のあと疲れを感じました。
+began|x|It [began] to rain in the afternoon.|午後に雨が降りだしました。
+became|x|He [became] a doctor.|彼は医者になりました。
+lost|x|I [lost] my umbrella yesterday.|昨日かさをなくしました。
+won|x|Our team [won] the game.|私たちのチームが試合に勝ちました。
+drank|x|I [drank] some milk this morning.|今朝牛乳を飲みました。
+flew|x|A bird [flew] over my head.|鳥が頭の上を飛んでいきました。
+forgot|x|I [forgot] my homework.|宿題を忘れました。
+knew|x|I [knew] the answer.|その答えを知っていました。
+sent|x|I [sent] an e-mail to my teacher.|先生にEメールを送りました。
+spent|x|I [spent] the weekend with my grandparents.|週末を祖父母と過ごしました。
+wore|x|She [wore] a pretty dress at the party.|彼女はパーティーでかわいいドレスを着ていました。
+broke|x|I [broke] my mother's cup.|母のカップを割ってしまいました。
+caught|x|My brother [caught] a big fish.|兄は大きな魚をつりました。
+drove|x|My father [drove] us to the beach.|父が車でビーチへ連れていってくれました。
+rode|x|I [rode] a bike to the park.|公園まで自転車に乗っていきました。
+heard|x|I [heard] a strange sound.|変な音が聞こえました。
+did|x|I [did] my homework after dinner.|夕食のあとに宿題をしました。
+was|x|It [was] very hot yesterday.|昨日はとても暑かったです。
+were|x|We [were] very tired after the trip.|旅行のあと私たちはとても疲れていました。
+understood|x|I [understood] the story well.|話がよくわかりました。
+sold|x|They [sold] all the cakes.|ケーキは全部売れました。
+paid|x|I [paid] five hundred yen for this book.|この本に500円払いました。
+grew|x|We [grew] tomatoes last summer.|去年の夏、トマトを育てました。
+read|x|I [read] this book last week.|先週この本を読みました。

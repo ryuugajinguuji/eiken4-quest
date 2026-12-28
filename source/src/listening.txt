@@ -1,0 +1,207 @@
+# 正解は必ず選択肢の1番目に書く（アプリ側でシャッフル）
+# P1: 場面|会話(//区切り)|選択肢3つ(;区切り)|ヒント
+# P2: 場面|会話|質問|選択肢4つ|ヒント
+# P3: 場面|話し手:文|質問|選択肢4つ|ヒント
+#P1
+🏫 教室で|m:Is this your eraser, Emma?//f:No, it isn't.//m:Whose is it?|It's Tom's.;It's on the desk.;It's very small.|「だれの？」には持ち主の名前で答える
+🍳 台所で|f:Dad, I'm hungry.//m:Dinner will be ready soon.//f:What are we having?|Curry and rice.;At seven o'clock.;In the kitchen.|「何を食べるの？」→ 料理の名前で答える
+🚉 駅で|m:Excuse me. Which train goes to the zoo?//f:The blue one.|Thank you very much.;You're welcome.;It's very fast.|教えてもらったら「ありがとう」
+📞 電話で|f:Hello, this is Kate. Can I speak to Mike?//m:Sorry, he's out now.|OK. I'll call again later.;Yes, I'm Kate.;Here you are.|マイクは外出中 →「あとでかけ直すね」
+🎾 公園で|m:Let's play tennis this afternoon.//f:Sorry, I can't. I have to do my homework.//m:How about tomorrow?|That sounds good.;I did it yesterday.;It's my racket.|「明日はどう？」→「いいね」
+🎂 誕生日パーティーで|f:Happy birthday, Ken! This is for you.//m:Wow, thank you! Can I open it now?|Sure, go ahead.;No, it's my birthday.;I bought it yesterday.|「今開けていい？」→「もちろん、どうぞ」
+👕 洋服店で|m:How much is this T-shirt?//f:It's fifteen dollars.|OK, I'll take it.;It's blue.;I like shopping.|値段を聞いたあと →「それをください」
+🏠 家で|f:Where are you going, Sam?//m:To the library.//f:When will you come back?|Before dinner.;With my friend.;By bike.|When（いつ）には時で答える
+🚌 バス停で|f:Does this bus go to City Hospital?//m:No. Take the number five bus.|Thanks for your help.;It's a big hospital.;I'm a doctor.|教えてもらったら「助かりました」
+🏫 ろう下で|m:Hi, Lisa. You look happy.//f:Yes. I got a good score on my math test.|That's great!;I don't like math.;It's on Friday.|テストがよかった →「すごいね！」
+🍰 カフェで|f:Would you like some cake?//m:Yes, please. What kind do you have?|Chocolate and strawberry.;It's five hundred yen.;In the box.|What kind（どんな種類）→ 種類で答える
+🎒 朝の玄関で|m:Mom, have you seen my cap?//f:It's on the sofa.|Thanks, Mom.;It's new.;I'll buy one.|場所を教えてもらった →「ありがとう」
+☔ 学校の玄関で|f:Oh no, it's raining. I don't have an umbrella.//m:You can use mine.|Thank you. That's kind of you.;It's sunny today.;I like rainy days.|かさを貸してくれる →「親切にありがとう」
+📚 図書館で|m:How many books can I borrow?//f:Five books.|How long can I keep them?;I read them.;Here's my bag.|冊数を聞いた → 次は期間を聞く
+⚽ グラウンドで|f:What time does the game start?//m:At three thirty.|Let's go early.;Yes, it does.;We won the game.|3時半に始まる →「早めに行こう」
+🛋 リビングで|m:Can you help me with my homework, Kate?//f:Sure. What subject is it?|It's science.;It's on my desk.;At eight o'clock.|What subject（何の教科）→ 教科名
+🐕 公園で|f:Is that your dog?//m:Yes. His name is Max.|He's so cute.;I have a cat.;He's my brother.|犬を見て →「かわいいね」
+🍝 レストランで|m:Are you ready to order?//f:Yes. I'd like the spaghetti, please.//m:Something to drink?|Orange juice, please.;Yes, I'm hungry.;It's very delicious.|「何か飲み物は？」→ 飲み物を答える
+🏫 教室で|f:Who is your new English teacher?//m:Mr. Brown. He's from Canada.|Is he nice?;I went to Canada.;He's at home.|新しい先生の話 →「やさしい？」
+🎮 子ども部屋で|m:Can I play your new video game?//f:Sure, but finish your homework first.|OK, I will.;It's my game.;You're welcome.|「宿題が先ね」→「うん、そうする」
+🏖 夏休みのあとで|f:How was your summer vacation?//m:It was great. I went to Okinawa.|Did you swim in the sea?;I'll go next week.;It's in winter.|沖縄に行った →「海で泳いだ？」
+🚲 道で|m:Nice bike! Is it new?//f:Yes. My grandfather gave it to me.|Lucky you!;It's very old.;I don't have a car.|おじいさんにもらった →「いいなあ！」
+🍙 昼休みに|f:I forgot my lunch today.//m:Do you want some of my sandwiches?|Yes, thank you!;No, it's Tuesday.;I made lunch.|分けてくれる →「ありがとう！」
+🎹 音楽室で|m:You play the piano very well.//f:Thanks. I practice every day.|How long do you practice?;I like baseball.;It's on the table.|毎日練習 →「どれくらい練習するの？」
+🏥 病院で|f:How are you feeling today?//m:Much better, thank you.|Good. You can go home tomorrow.;I'm a nurse.;It's very cold.|「ずっとよくなった」→「明日帰れますよ」
+🛒 スーパーで|m:Mom, can we buy some ice cream?//f:OK, but just one.|Thanks! I'll get vanilla.;I bought it yesterday.;It's too cold.|「1つだけね」→「バニラにする」
+🗺 道で|f:Excuse me. Where's the post office?//m:Go straight and turn left at the bank.|Thanks a lot.;I'm a student.;It's ten dollars.|道を教えてもらった →「ありがとう」
+🏫 職員室の前で|m:Ms. White, I'm sorry I'm late.//f:What happened, Jim?|I missed the bus.;I'm fine, thanks.;It's ten o'clock.|「何があったの？」→ 遅れた理由
+🥛 朝の台所で|f:Good morning, Dad. Is breakfast ready?//m:Almost. Can you get the milk?|Sure.;It's breakfast.;I'm full.|「牛乳を取って」→「いいよ」
+🎬 映画館で|m:Which movie do you want to see?//f:The one about dinosaurs.|Good idea. I'll get the tickets.;Yes, I saw a dinosaur.;At the theater.|見たい映画が決まった →「チケット買うね」
+☎ 電話で|f:Hi, Tom. Are you free on Saturday?//m:Yes. Why?|Let's go to the zoo.;I'm fine.;It's on Saturday.|「なんで？」→ さそう理由を言う
+🏀 体育館で|m:How often do you practice basketball?//f:Three times a week.|Wow, that's a lot.;For two hours.;At the gym.|週3回 →「たくさんだね」
+🎨 美術室で|f:What are you drawing?//m:My cat.|It looks great!;It's my pencil.;I don't have a cat.|ねこをかいている →「すてきだね！」
+🧳 空港で|m:When will you come back from London?//f:Next Friday.|Have a nice trip!;It's a big city.;I went there last year.|旅に出る人には「いい旅を！」
+🍎 おじいさんの家で|f:Can I have an apple?//m:Sure. Take a red one.|Thanks, Grandpa.;I like grapes.;It's in the box.|「どうぞ」→「ありがとう」
+🧑‍🏫 授業中に|m:Excuse me, Ms. Green. Can I go to the bathroom?//f:Yes, but come back quickly.|OK, I will.;It's next to the gym.;No, thank you.|「早く戻ってね」→「はい」
+🚃 電車の中で|f:Is this seat free?//m:Yes, it is.|Thank you.;I'm free today.;It's my bag.|空いている →「ありがとう」
+🌸 公園で|m:The flowers are beautiful.//f:Yes. Let's take a picture.|Good idea!;They're red.;It's April.|「写真をとろう」→「いい考え！」
+🛍 デパートで|f:This sweater is nice. Can I try it on?//m:Sure. The fitting room is over there.|Thank you.;It's a sweater.;I'll pay by card.|試着室を教えてもらった →「ありがとう」
+🏫 放課後に|m:Do you want to come to my house after school?//f:I'd love to. What should I bring?|Just bring your games.;At four o'clock.;My house is big.|「何を持っていけばいい？」→ 物で答える
+🐕 家で|f:Did you walk the dog?//m:Not yet. I'll do it after lunch.|OK. Don't forget.;He's a big dog.;I had lunch.|あとでやる →「忘れないでね」
+⛺ キャンプ場で|m:It's getting dark.//f:Yes. Let's make a fire.|I'll get some wood.;It's very bright.;It's morning.|「火をおこそう」→「木を取ってくる」
+📖 図書館で|f:What are you reading?//m:A book about space.|Is it interesting?;I'm reading.;It's on the shelf.|宇宙の本 →「おもしろい？」
+🍕 家で|m:Let's order pizza for dinner.//f:Good idea. What kind do you want?|Cheese and tomato.;At six.;It's hot.|What kind → 種類で答える
+🏫 校門で|f:Bye, Ken. See you tomorrow.//m:See you. Oh, wait! You forgot your notebook.|Oh, thanks!;See you.;It's my book.|忘れ物を教えてもらった →「ありがとう！」
+☀ 朝の家で|m:What's the weather like today?//f:It's sunny, but it will rain in the afternoon.|I'll take my umbrella.;I like summer.;It's Monday.|午後は雨 →「かさを持っていく」
+🏊 プールで|f:Can you swim?//m:Yes, but not very well.|I can teach you.;It's a big pool.;I'm cold.|あまり上手じゃない →「教えてあげる」
+🎤 音楽会のあとで|m:Your song was wonderful!//f:Thank you. I was so nervous.|You did a great job.;I'm not a singer.;It's my song.|緊張した →「よくがんばったね」
+📅 家で|f:When is your piano lesson?//m:On Wednesday.|What time?;At the school.;I like music.|曜日を聞いた → 次は時刻
+🧹 教室で|m:Let's clean the classroom.//f:OK. I'll clean the windows.|Then I'll clean the floor.;It's a big window.;Thank you for coming.|役割分担 →「じゃあぼくは床」
+🏪 コンビニで|f:Do you have any batteries?//m:Yes, they're next to the drinks.|Thank you.;I'll drink some.;How much is the cake?|場所を教えてもらった →「ありがとう」
+🌙 夜の家で|m:It's ten o'clock. Go to bed, Amy.//f:But I want to finish this book.|You can read it tomorrow.;It's a good book.;Good morning.|「寝なさい」→「明日読めるよ」
+🍲 夕食で|f:This soup is delicious! Who made it?//m:My brother did.|He's a good cook.;It's hot.;I made it.|お兄さんが作った →「料理上手だね」
+🚗 車の中で|m:Are we there yet?//f:Not yet. About ten more minutes.|OK. I'll wait.;It's a nice car.;Yes, we are.|あと10分 →「待つね」
+💐 花屋で|f:I want to buy a present for my mother.//m:How about these flowers?|They're beautiful. I'll take them.;My mother is a teacher.;I bought them yesterday.|すすめられた →「それにします」
+🏫 教室で|m:Did you finish the science report?//f:No. Can you help me?|Sure. Let's do it together.;Yes, I finished it.;It's a science book.|「手伝って」→「いっしょにやろう」
+⚾ 試合のあとで|f:Did your team win?//m:No, we lost by one point.|That's too bad.;Congratulations!;It's a big team.|負けた →「残念だったね」
+🛏 朝の部屋で|m:Wake up, Lucy! It's seven thirty.//f:Oh no! I'm going to be late!|Hurry up!;Good night.;I'm sleepy.|遅刻しそう →「急いで！」
+🍦 アイス屋さんで|f:Do you want chocolate or vanilla?//m:Chocolate, please.|Here you are.;It's cold.;Yes, please.|注文を受けた →「はい、どうぞ」
+⛩ 月曜日の教室で|m:Did you go anywhere last weekend?//f:Yes. I went to Kyoto with my family.|Did you see any temples?;I'll go next week.;It's a big family.|京都に行った →「お寺を見た？」
+🐈 家で|f:Where's the cat?//m:She's sleeping under the table.|She looks so happy.;It's a big table.;I have a dog.|テーブルの下で寝ている →「幸せそう」
+🧃 家で|m:Can I have something to drink?//f:Sure. There's some juice in the kitchen.|Thanks.;I'm not hungry.;It's my cup.|ジュースがある →「ありがとう」
+🎒 遠足の前の日|f:What time should we meet tomorrow?//m:At eight at the station.|OK. See you then.;By train.;It's tomorrow.|待ち合わせが決まった →「じゃあそのときに」
+🏫 クラブの話|m:Which club are you in?//f:The art club. How about you?|I'm in the soccer club.;I like art.;I'm twelve.|「あなたは？」→ 自分のクラブを答える
+🌌 夜の庭で|f:Look at the sky! So many stars.//m:Wow, they're beautiful.|Let's watch them for a while.;It's sunny today.;Good morning.|星がきれい →「しばらく見ようよ」
+👟 くつ屋で|m:These shoes are too small.//f:Here's a bigger size.|Thanks. I'll try them on.;I like red.;They're my shoes.|大きいサイズ →「はいてみます」
+📱 家で|f:Who was on the phone?//m:It was Grandma. She's coming to visit on Sunday.|That's great news!;She's seventy.;I'll call you.|おばあちゃんが来る →「うれしい知らせ！」
+✏ 教室で|m:I lost my pen.//f:Here, you can use mine.|Thanks. I'll give it back tomorrow.;It's my pen.;I bought a pen.|貸してくれる →「明日返すね」
+✂ 図工の時間に|f:Can I borrow your scissors?//m:Sorry, I'm using them now.|OK. I'll ask someone else.;Thanks a lot.;Yes, here you are.|今使っている →「ほかの人に聞くね」
+🥳 パーティーで|m:Thanks for coming to my party, Meg.//f:Thanks for inviting me.|Please enjoy the food.;You're late.;I'm Meg.|招待のお礼 →「料理を楽しんでね」
+#P2
+🏠 家で|f:Ken, where are you going?//m:To the park. I'm going to play soccer with Taro.//f:Come home by five.//m:OK, Mom.|What is Ken going to do?|Play soccer.;Play tennis.;Go shopping.;Do his homework.|play soccer with Taro と言っている
+🎹 学校で|m:Lisa, when is your piano contest?//f:It's next Sunday.//m:Are you nervous?//f:A little.|When is Lisa's piano contest?|Next Sunday.;Next Saturday.;This Sunday.;Tomorrow.|next Sunday（来週の日曜日）
+🍽 放課後に|f:What did you have for lunch, Mike?//m:I had a hamburger and some salad.//f:Was it good?//m:Yes, very.|What did Mike have for lunch?|A hamburger and salad.;Pizza and salad.;A sandwich.;Spaghetti.|hamburger and some salad
+📚 図書館で|m:Excuse me. I'm looking for books about dogs.//f:They're on the second floor.//m:Thank you.|Where are the books about dogs?|On the second floor.;On the first floor.;On the third floor.;Next to the door.|second floor（2階）
+🚲 公園で|f:Is that your new bike, Jack?//m:Yes. My uncle bought it for me.//f:It's cool!|Who bought Jack's bike?|His uncle.;His father.;His aunt.;His grandfather.|uncle（おじ）が買ってくれた
+🎂 学校で|m:How old is your sister, Emma?//f:She's eight. Her birthday was last week.//m:Did you have a party?//f:Yes, we did.|How old is Emma's sister?|Eight years old.;Six years old.;Seven years old.;Nine years old.|She's eight.
+🎬 映画の前に|f:What time does the movie start?//m:At two fifteen.//f:Let's have lunch first.//m:Good idea.|What will they do first?|Have lunch.;Watch the movie.;Buy tickets.;Go home.|first（最初に）→ 昼ごはん
+⚾ 教室で|m:Did you watch the baseball game yesterday?//f:No. I was busy with my homework.//m:Our team won!|Why didn't the girl watch the game?|She was busy with her homework.;She was sick.;She was at the library.;She was sleeping.|busy with my homework
+🧢 お店で|f:How much is this cap?//m:It's twelve dollars.//f:And this T-shirt?//m:Twenty dollars.|How much is the T-shirt?|Twenty dollars.;Twelve dollars.;Two dollars.;Thirty dollars.|ぼうしは12ドル、Tシャツは20ドル
+☎ 電話で|m:Hello, Grandma. It's Ben.//f:Hi, Ben. How's school?//m:It's fun. I joined the swimming club.|What club did Ben join?|The swimming club.;The tennis club.;The music club.;The art club.|joined the swimming club
+🌧 雨の日に|f:It's raining. Let's stay home today.//m:OK. Let's watch a DVD.//f:Good idea. I'll make popcorn.|What will the girl make?|Popcorn.;A cake.;Sandwiches.;Cookies.|I'll make popcorn.
+🏫 教室で|m:Ms. Hill, I can't find my textbook.//f:Did you look in your locker?//m:Oh, here it is! Thank you.|What was the boy looking for?|His textbook.;His notebook.;His locker.;His pencil case.|can't find my textbook
+🚌 学校で|f:How do you come to school, Tom?//m:I usually walk, but I take the bus on rainy days.//f:I see.|How does Tom come to school on rainy days?|By bus.;On foot.;By bike.;By train.|雨の日はバス（ふだんは歩き）
+🐈 休み時間に|m:Do you have any pets, Amy?//f:Yes. I have two cats and a bird.//m:I have a dog.|How many cats does Amy have?|Two.;One.;Three.;Four.|two cats and a bird
+🍅 台所で|f:Dad, can I help you?//m:Yes. Can you wash the tomatoes?//f:Sure.|What will the girl do?|Wash the tomatoes.;Cut the onions.;Make soup.;Set the table.|wash the tomatoes
+🧳 夏休みのあとで|m:Where did you go during summer vacation?//f:I went to Hokkaido with my family.//m:How was it?//f:It was cool and beautiful.|Where did the girl go?|To Hokkaido.;To Okinawa.;To Kyoto.;To Tokyo.|went to Hokkaido
+🏀 体育館で|f:How long do you practice basketball every day?//m:For two hours.//f:Wow, that's long.|How long does the boy practice every day?|For two hours.;For one hour.;For three hours.;For thirty minutes.|For two hours.
+🎁 家で|m:What are you going to give Mom for her birthday?//f:Some flowers. How about you?//m:I'm going to make a card.|What is the boy going to give his mother?|A card.;Some flowers.;A cake.;A bag.|花は女の子、男の子はカード
+🍰 ケーキ屋で|f:Which cake do you want, Ken?//m:The strawberry one, please.//f:OK. I'll have the chocolate one.|Which cake does Ken want?|The strawberry one.;The chocolate one.;The cheese one.;The lemon one.|ケンはいちご、女の子はチョコ
+🏫 保健室の前で|m:You don't look well, Kate.//f:I have a headache.//m:You should go home and rest.|What is Kate's problem?|She has a headache.;She has a stomachache.;She is hungry.;She lost her bag.|headache（頭痛）
+📅 放課後に|f:Are you free this Saturday, Jim?//m:Sorry, I have a soccer game. How about Sunday?//f:OK. Let's go shopping on Sunday.|When will they go shopping?|On Sunday.;On Saturday.;On Friday.;Today.|土曜はサッカー → 日曜に買い物
+👕 朝の家で|m:Mom, where's my blue shirt?//f:It's in the washing machine.//m:Oh no. I wanted to wear it today.|Where is the boy's blue shirt?|In the washing machine.;On the bed.;In his bag.;At school.|washing machine（洗濯機）
+🎤 教室で|f:Who is your favorite singer?//m:I like Lucy Star. Her songs are great.//f:Me, too!|Who is the boy's favorite singer?|Lucy Star.;Mary Green.;Ken Brown.;Kate Smith.|I like Lucy Star.
+🥧 台所で|m:How many apples do we need for the pie?//f:Four.//m:We only have three.//f:Then let's buy one more.|How many apples do they have now?|Three.;Four.;One.;Five.|必要なのは4つ、今あるのは3つ
+🚌 バスで|f:Excuse me. Does this bus go to the museum?//m:Yes, it does. It takes about twenty minutes.//f:Thank you.|How long does it take to the museum by bus?|About twenty minutes.;About ten minutes.;About thirty minutes.;About two hours.|about twenty minutes
+🏫 教室で|m:What's your favorite subject, Yuki?//f:Music. I like singing. What about you?//m:I like P.E.|What is Yuki's favorite subject?|Music.;P.E.;Math.;Science.|ユキは音楽、男の子は体育
+🎣 月曜日に|f:What did you do last Sunday, Sam?//m:I went fishing with my dad.//f:Did you catch any fish?//m:Yes, five!|Who did Sam go fishing with?|His father.;His mother.;His brother.;His friend.|my dad ＝ お父さん
+🌅 学校で|m:When do you get up in the morning, Meg?//f:At six thirty. I walk my dog before breakfast.//m:That's early!|What does Meg do before breakfast?|She walks her dog.;She takes a bath.;She does her homework.;She plays the piano.|walk my dog before breakfast
+🛍 洋服店で|f:Can I help you?//m:Yes. I'm looking for a sweater for my sister.//f:How about this pink one?//m:She likes pink. I'll take it.|Who is the sweater for?|The boy's sister.;The boy's mother.;The boy.;The boy's friend.|a sweater for my sister
+📖 教室で|m:Is this your book, Nancy?//f:No, it's Bill's. I borrowed it from him.//m:Oh, I see.|Whose book is it?|Bill's.;Nancy's.;The boy's.;The teacher's.|it's Bill's（ビルのもの）
+⛅ 家で|f:What's the weather going to be like tomorrow?//m:It's going to be sunny.//f:Great. Let's go to the beach.|What will they do tomorrow?|Go to the beach.;Go to the mountains.;Stay home.;Go to the zoo.|晴れ → ビーチへ
+🎹 学校で|m:How often do you have piano lessons?//f:Twice a week, on Tuesdays and Fridays.//m:That's a lot!|When does the girl have piano lessons?|On Tuesdays and Fridays.;On Mondays and Thursdays.;On Saturdays.;Every day.|Tuesdays and Fridays
+🧹 家で|f:Tom, please clean your room.//m:I'm doing my homework now.//f:Then clean it after dinner.|When will Tom clean his room?|After dinner.;Before dinner.;Now.;Tomorrow morning.|after dinner（夕食後）
+⚽ 学校で|m:Did you go to the soccer game last night?//f:Yes. I went with my brother.//m:Was it exciting?//f:Very!|Who went to the soccer game with the girl?|Her brother.;Her sister.;Her father.;Her friend.|with my brother
+🍛 夕方の家で|f:What do you want for dinner, Dad?//m:How about pizza?//f:Again? We had pizza last night.//m:OK, then let's have curry.|What will they have for dinner?|Curry.;Pizza.;Spaghetti.;Sushi.|ピザは昨日食べた → カレー
+🧢 家で|m:Mom, I can't find my cap.//f:Did you leave it at school?//m:Maybe. I'll look for it tomorrow.|What did the boy lose?|His cap.;His bag.;His shoes.;His umbrella.|can't find my cap
+🦷 放課後に|f:Let's play in the park after school.//m:Sorry, I have to go to the dentist.//f:OK. Maybe next time.|Where does the boy have to go after school?|To the dentist.;To the park.;To the library.;To his friend's house.|dentist（歯医者）
+📸 教室で|m:Nice photo! Where did you take it?//f:At Lake Biwa. My aunt lives near there.//m:It's beautiful.|Who lives near Lake Biwa?|The girl's aunt.;The girl's uncle.;The boy's aunt.;The girl's grandmother.|My aunt lives near there.
+⏰ 学校で|f:What time does school start?//m:At eight thirty. But I get there at eight fifteen.//f:You're early.|What time does the boy get to school?|At 8:15.;At 8:30.;At 8:00.;At 8:45.|始まるのは8:30、着くのは8:15
+🎫 チケット売り場で|m:How many tickets do you need?//f:Three, please. Two adults and one child.//m:That's twenty-five dollars.|How many tickets does the woman need?|Three.;Two.;One.;Four.|大人2人＋子ども1人＝3枚
+🍦 暑い日に|f:It's so hot today.//m:Let's go and get some ice cream.//f:Good idea. I know a good shop near the station.|Where is the ice cream shop?|Near the station.;Near the school.;Near the park.;Near the library.|near the station
+💻 家で|m:What are you doing, Emily?//f:I'm writing an e-mail to my friend in Australia.//m:Cool.|Who is Emily writing to?|Her friend in Australia.;Her teacher.;Her friend in Canada.;Her grandmother.|my friend in Australia
+🍲 台所で|f:Dad, what are you cooking?//m:Beef stew. It's your favorite.//f:Yay! When will it be ready?//m:In thirty minutes.|When will the food be ready?|In thirty minutes.;In ten minutes.;In one hour.;In fifteen minutes.|In thirty minutes.
+🚴 公園で|m:How did you come here, Jenny?//f:By bike. It took about fifteen minutes.//m:That's not bad.|How did Jenny come?|By bike.;By bus.;By car.;On foot.|By bike.
+🏊 学校で|f:Can you come swimming with us on Saturday?//m:I'd like to, but I have to visit my grandparents.//f:OK.|What will the boy do on Saturday?|Visit his grandparents.;Go swimming.;Go shopping.;Stay home.|visit my grandparents
+📺 夜の家で|m:What's on TV tonight?//f:A movie about animals in Africa.//m:Sounds interesting. What time?//f:At nine.|What is the TV movie about?|Animals in Africa.;Animals in Japan.;Fish in the sea.;Birds in Africa.|animals in Africa
+🏪 家で|f:I'm going to the store. Do you need anything?//m:Can you buy some milk and eggs?//f:Sure.|What will the woman buy?|Milk and eggs.;Milk and bread.;Juice and eggs.;Bread and butter.|milk and eggs
+🎸 学校で|m:Can you play the guitar, Rika?//f:Yes. My father taught me.//m:Can you teach me?//f:Sure!|Who taught Rika the guitar?|Her father.;Her mother.;Her teacher.;Her brother.|My father taught me.
+🌷 家で|f:Where's Dad?//m:He's in the garden. He's planting some flowers.//f:I'll go and help him.|What is Dad doing?|Planting flowers.;Washing the car.;Cutting the grass.;Reading a book.|planting some flowers
+🎪 学校で|m:Is the school festival on Friday?//f:No, it's on Saturday. It starts at ten.//m:Thanks.|When does the school festival start?|On Saturday at ten.;On Friday at ten.;On Saturday at two.;On Sunday at ten.|金曜ではなく土曜の10時
+🐼 動物園の入り口で|f:Which animal do you want to see at the zoo?//m:The pandas! How about you?//f:I want to see the lions.|Which animal does the boy want to see?|The pandas.;The lions.;The elephants.;The monkeys.|男の子はパンダ、女の子はライオン
+☕ 家で|m:Would you like some tea?//f:No, thank you. Can I have some water?//m:Sure.|What does the girl want to drink?|Water.;Tea.;Milk.;Juice.|お茶は断って水
+📝 放課後に|f:How was the English test?//m:It was easy, but the math test was difficult.//f:I see.|Which test was difficult for the boy?|The math test.;The English test.;The science test.;The music test.|英語は簡単、算数は難しい
+🎄 冬休みのあとで|m:What did you get for Christmas, Kate?//f:A new camera. I'm going to take lots of pictures.//m:That's nice!|What did Kate get for Christmas?|A camera.;A computer.;A bike.;A watch.|A new camera.
+🚃 朝の家で|f:Hurry up, Mike! The train leaves at 7:10.//m:What time is it now?//f:It's 7:00.|What time does the train leave?|At 7:10.;At 7:00.;At 7:30.;At 6:50.|電車は7:10、今は7:00
+🍞 家で|m:Mom, I'm going to the bakery.//f:Can you buy some bread for tomorrow's breakfast?//m:Sure. How about some donuts, too?//f:OK, just two.|How many donuts can the boy buy?|Two.;One.;Three.;Four.|just two（2つだけ）
+🏃 公園で|f:You run very fast, Ken!//m:Thanks. I run in the park every morning.//f:Every morning? That's great.|When does Ken run in the park?|Every morning.;Every evening.;On weekends.;After school.|every morning
+🏠 おばさんの家で|m:Hi, Aunt Mary. Thanks for inviting me.//f:Welcome, Taro. Please come in. Lunch is ready.//m:It smells good!|Where is Taro?|At his aunt's house.;At his school.;At a restaurant.;At his friend's house.|Aunt Mary（メアリーおばさん）の家
+🧸 おもちゃ屋で|f:This toy is for my little brother.//m:How old is he?//f:He's three. His birthday is tomorrow.|When is the brother's birthday?|Tomorrow.;Today.;Next week.;Yesterday.|His birthday is tomorrow.
+🎨 美術室で|m:What are you going to draw for the contest?//f:Mt. Fuji. I'm going to use a lot of colors.//m:I'm sure it'll be beautiful.|What is the girl going to draw?|Mt. Fuji.;The sea.;Her family.;A flower.|Mt. Fuji（富士山）
+📦 家で|f:What's in the box, Dad?//m:A new computer for the office.//f:Wow, can I use it?//m:Maybe on weekends.|What is in the box?|A computer.;A camera.;A game.;A TV.|A new computer
+🌙 夜の家で|m:Are you still studying, Amy?//f:Yes. I have a test tomorrow.//m:Don't stay up too late.|Why is Amy studying?|She has a test tomorrow.;She likes studying.;She has a speech tomorrow.;She has homework.|I have a test tomorrow.
+🧑‍🏫 ろう下で|f:Who's that man over there?//m:That's Mr. Kato. He's our new science teacher.//f:He looks kind.|Who is Mr. Kato?|A science teacher.;A math teacher.;A doctor.;The boy's father.|new science teacher
+🌺 空港で|m:How long are you going to stay in Hawaii?//f:For one week.//m:Have a great time!|How long will the girl stay in Hawaii?|For one week.;For two weeks.;For three days.;For one month.|For one week.
+🍙 昼休みに|f:Did you make this lunch?//m:Yes. I made rice balls and an omelet.//f:They look delicious!|What did the boy make?|Rice balls and an omelet.;Sandwiches.;Curry and rice.;Pizza.|rice balls and an omelet
+🎟 教室で|m:I have two tickets for the concert. Do you want to come?//f:Sure! When is it?//m:Next Saturday evening.|When is the concert?|Next Saturday evening.;Next Sunday evening.;This Saturday morning.;Next Friday evening.|next Saturday evening
+🏆 ろう下で|f:Why are you so happy, Jim?//m:I won first prize in the speech contest!//f:Congratulations!|Why is Jim happy?|He won a speech contest.;He got a new bike.;His team won.;He finished his homework.|won first prize in the speech contest
+🛁 学校で|m:Who cleans the bathroom in your house?//f:My brother and I. We do it every Saturday.//m:That's good.|When does the girl clean the bathroom?|Every Saturday.;Every Sunday.;Every day.;Every Friday.|every Saturday
+🐕 公園で|f:Your dog is so big! How old is he?//m:He's only one. He eats a lot.//f:Ha-ha.|How old is the boy's dog?|One year old.;Two years old.;Three years old.;Ten years old.|He's only one.
+🖼 月曜日に|m:Did you climb the mountain last weekend?//f:No. It rained, so we went to a museum.//m:That's too bad.|Where did the girl go last weekend?|To a museum.;To the mountain.;To the beach.;To the zoo.|雨だったので博物館へ
+#P3
+🎹|f:I have a piano lesson every Tuesday. My teacher is very kind. Next month, I'm going to play in a concert.|What will the girl do next month?|Play in a concert.;Start piano lessons.;Meet a new teacher.;Go to a concert.|Next month, I'm going to play in a concert.
+⚽|m:I'm on the soccer team at school. We practice on Mondays, Wednesdays, and Fridays. On weekends, we often have games.|When does the boy's team practice?|On Mondays, Wednesdays, and Fridays.;Every day.;On weekends.;On Tuesdays and Thursdays.|月・水・金に練習、週末は試合
+🥞|f:My mother is busy on Sundays, so I make breakfast. Last Sunday, I made pancakes. My family liked them very much.|What did the girl make last Sunday?|Pancakes.;Rice balls.;Sandwiches.;Eggs.|I made pancakes.
+🐕|m:I have a dog. His name is Shiro. I walk him every morning before school. He likes to play with a ball.|When does the boy walk his dog?|Every morning before school.;Every evening.;After school.;On weekends.|every morning before school
+📚|f:Yesterday, I went to the library by bike. I borrowed three books about birds. I'm going to read them this weekend.|What did the girl borrow?|Books about birds.;Books about dogs.;A bike.;Comic books.|three books about birds
+🏖|m:Last summer, my family went to Okinawa. We swam in the sea every day. I want to go there again next year.|What did the boy's family do in Okinawa?|They swam in the sea.;They climbed a mountain.;They went skiing.;They went to a zoo.|We swam in the sea every day.
+🎂|f:Today is my brother's birthday. He's ten years old. I made a cake for him with my father.|Who made a cake with the girl?|Her father.;Her mother.;Her brother.;Her friend.|with my father
+🌌|m:I like reading. I usually read for one hour before bed. My favorite books are about space.|How long does the boy read before bed?|For one hour.;For two hours.;For thirty minutes.;For three hours.|for one hour before bed
+🌧|f:This morning, it was raining hard, so my father drove me to school. After school, it was sunny, so I walked home.|How did the girl go to school this morning?|By car.;On foot.;By bus.;By bike.|父が車で送った（drove）→ 帰りは歩き
+🍎|m:My grandparents have an apple farm. Every fall, I help them. We pick a lot of apples.|What does the boy do every fall?|He helps on his grandparents' farm.;He goes to a festival.;He buys apples at a store.;He plays baseball.|Every fall, I help them.
+🏫|f:Our school has an English day every Friday. We speak only English in the classroom. It's difficult but fun.|What happens every Friday at the girl's school?|They speak only English.;They have a test.;They go on a trip.;They cook lunch.|speak only English
+🎮|m:I wanted a new video game, so I saved my money for three months. Last Saturday, I finally bought it.|How long did the boy save money?|For three months.;For three weeks.;For one month.;For one year.|for three months
+🐈|f:I have two cats, Momo and Kuro. Momo is white, and Kuro is black. Kuro likes to sleep on my bed.|Which cat likes to sleep on the girl's bed?|The black one.;The white one.;The brown one.;The gray one.|クロ（黒いねこ）がベッドで寝る
+⛩|m:Next week, my class is going on a school trip to Kyoto. We're going to visit some old temples. I'm going to take a lot of pictures.|What will the boy do in Kyoto?|Take pictures.;Buy a camera.;Visit a zoo.;Go shopping.|take a lot of pictures
+🎨|f:I joined the art club this year. We meet every Thursday after school. Now I'm painting a picture of my town.|What is the girl painting?|Her town.;Her family.;Her school.;Her cat.|a picture of my town
+🍜|m:My father is a cook. He works at a Chinese restaurant. On his days off, he cooks dinner for us.|Where does the boy's father work?|At a Chinese restaurant.;At a hospital.;At a school.;At a bakery.|works at a Chinese restaurant
+⛄|f:It snowed a lot last night. This morning, my brother and I made a big snowman in the garden. Then we drank hot chocolate.|What did the girl do this morning?|She made a snowman.;She went skiing.;She cleaned the garden.;She made hot chocolate.|made a big snowman
+🚂|m:I like trains. Last weekend, my father took me to a train museum. I saw many old trains there.|Where did the boy go last weekend?|To a train museum.;To a station.;To an art museum.;To the zoo.|a train museum
+🍁|f:Ms. Brown is my English teacher. She's from Canada. She often tells us about her country.|Where is Ms. Brown from?|Canada.;America.;Australia.;England.|She's from Canada.
+🏀|m:I'm not very tall, but I love basketball. I practice shooting every evening in the park. I want to be a good player.|When does the boy practice shooting?|Every evening.;Every morning.;On Sundays.;At lunchtime.|every evening in the park
+🌸|f:In spring, my family has a picnic under the cherry trees. My mother makes sandwiches, and my father brings drinks.|Who makes sandwiches?|The girl's mother.;The girl's father.;The girl.;The girl's grandmother.|母がサンドイッチ、父が飲み物
+🧢|m:Yesterday, I went shopping with my mother. I wanted a red cap, but the store only had blue ones. So I bought a blue cap.|What did the boy buy?|A blue cap.;A red cap.;A blue shirt.;A red shirt.|赤がほしかったけど青を買った
+🐬|f:Last Sunday, I went to the aquarium with my friends. We saw dolphins and penguins. The dolphin show was the best part.|What did the girl like the best?|The dolphin show.;The penguins.;The big fish.;The restaurant.|The dolphin show was the best part.
+✉|m:My grandmother lives in Hokkaido. I write her a letter every month. She always writes back to me.|How often does the boy write to his grandmother?|Every month.;Every week.;Every year.;Every day.|every month
+⚾|f:My brother is on a baseball team. Last Sunday, his team had a big game. He hit a home run, and his team won.|What happened last Sunday?|The girl's brother hit a home run.;The girl played baseball.;The team lost the game.;It rained.|He hit a home run
+🥐|m:Every Saturday, I help at my aunt's bakery. I carry boxes and wash dishes. She gives me some bread when I go home.|What does the boy's aunt give him?|Some bread.;Some money.;Some boxes.;Some cake.|She gives me some bread
+🏊|f:I'm in the swimming club. I can swim 500 meters now. Next year, I want to swim 1,000 meters.|How far can the girl swim now?|500 meters.;100 meters.;1,000 meters.;50 meters.|今は500メートル、来年は1000メートルが目標
+🎻|m:My sister plays the violin. She practices for two hours every day. Next week, she has a big concert at City Hall.|Where is the sister's concert?|At City Hall.;At school.;At a church.;At home.|at City Hall（市役所のホール）
+🌻|f:I planted some flowers in my garden in May. Now they are very tall. I water them every morning.|When does the girl water the flowers?|Every morning.;Every evening.;Every Sunday.;In May.|I water them every morning.
+🚌|m:My school is far from my house. I take the bus to school. It takes about forty minutes.|How long does it take the boy to get to school?|About forty minutes.;About fourteen minutes.;About four minutes.;About one hour.|forty（40）と fourteen（14）に注意
+🎄|f:Every December, my family goes to my grandfather's house. We eat a big dinner together. I always look forward to it.|Where does the girl's family go every December?|To her grandfather's house.;To a restaurant.;To Hawaii.;To a hotel.|my grandfather's house
+🐕|m:My friend Taku has a big dog. Yesterday, I went to his house and played with the dog. It was very friendly.|What did the boy do yesterday?|He played with Taku's dog.;He bought a dog.;He walked his dog.;He went to the zoo.|played with the dog
+🥗|f:I didn't like vegetables before. But my mother taught me how to make salad. Now I eat vegetables every day.|What did the girl's mother teach her?|How to make salad.;How to make cake.;How to grow vegetables.;How to cook rice.|taught me how to make salad
+⛺|m:This summer, I went camping with my uncle. We cooked fish over a fire. At night, we looked at the stars.|What did the boy do at night?|He looked at the stars.;He went fishing.;He cooked dinner.;He went to bed early.|At night, we looked at the stars.
+📷|f:My father likes taking pictures. Last month, one of his photos won a prize. He was very happy.|What happened to the father last month?|His photo won a prize.;He bought a camera.;He took a trip.;He lost his camera.|one of his photos won a prize
+📞|m:Last night, my friend in America called me. We talked in English for thirty minutes. It was a lot of fun.|What language did the boy speak?|English.;Japanese.;Chinese.;French.|talked in English
+🧹|f:My family cleans the house every Sunday morning. I clean my room and the bathroom. After that, we have lunch together.|What does the girl clean?|Her room and the bathroom.;The kitchen.;The windows.;The garden.|my room and the bathroom
+🍦|m:It was very hot yesterday. My brother and I went to the park. We bought ice cream and ate it under a tree.|Where did the boys eat ice cream?|Under a tree.;At home.;In a shop.;At school.|ate it under a tree
+✏|f:I want to be a writer in the future. I write short stories in my notebook. My friends like to read them.|What does the girl want to be?|A writer.;A teacher.;A singer.;A doctor.|want to be a writer
+🎒|m:Tomorrow is the school trip. I'm going to bring my camera and a map. My mother is going to make my lunch.|Who will make the boy's lunch?|His mother.;His father.;The boy.;His teacher.|My mother is going to make my lunch.
+🏔|f:My father loves mountains. He climbs a mountain every month. Next month, I'm going to climb Mt. Takao with him.|What will the girl do next month?|Climb a mountain with her father.;Visit her friend.;Go to the sea.;Go skiing.|climb Mt. Takao with him
+🚲|m:I got a new bike for my birthday. Now I ride to the park every day after school. It's fast and cool.|What did the boy get for his birthday?|A bike.;A ball.;A computer.;A watch.|a new bike for my birthday
+🍪|f:Today, my class had a cooking lesson. We made cookies. I gave some to my little sister. She loved them.|Who did the girl give cookies to?|Her little sister.;Her teacher.;Her mother.;Her friend.|gave some to my little sister
+😴|m:Last night, I couldn't sleep well. This morning, I was very tired. So tonight, I'm going to go to bed early.|What is the boy going to do tonight?|Go to bed early.;Watch TV.;Study late.;Play games.|go to bed early
+🎤|f:Our class is going to sing in the school music festival. We practice every day after lunch. I hope we win.|When does the class practice?|Every day after lunch.;Every morning.;After school.;On Saturdays.|every day after lunch
+🦁|m:I went to the zoo with my family last Sunday. I wanted to see the lions, but they were sleeping. So we watched the monkeys.|Why couldn't the boy see the lions well?|They were sleeping.;It was raining.;The zoo was closed.;They were eating.|they were sleeping
+✈|f:Next week, my uncle is coming from London. He's going to stay at our house for two weeks. I'm going to show him around my town.|How long will the uncle stay?|For two weeks.;For one week.;For two days.;For one month.|for two weeks
+🏯|m:I go to the library every Saturday. I usually borrow books about history. I like learning about old Japan.|What kind of books does the boy borrow?|History books.;Science books.;Comic books.;Cookbooks.|books about history
+🏃|f:There was a sports day at my school yesterday. I ran in the relay. Our team came in second.|What did the girl do on sports day?|She ran in the relay.;She danced.;She played soccer.;She watched the games.|I ran in the relay.
+🐦|m:There is a bird's nest in a tree in our garden. Every morning, I can hear the baby birds. My sister and I watch them from the window.|What does the boy hear every morning?|Baby birds.;His sister.;A dog.;An alarm clock.|hear the baby birds
+🍓|f:Last weekend, my family went to a strawberry farm. We picked a lot of strawberries. My mother made jam with them.|What did the girl's mother make?|Jam.;A cake.;Juice.;Ice cream.|My mother made jam
+🖍|m:My brother is good at the piano, and my sister is good at singing. I'm not good at music, but I'm good at drawing.|What is the boy good at?|Drawing.;Playing the piano.;Singing.;Swimming.|I'm good at drawing.
+📖|f:Our school library is open until five. I often study there after school. It's quiet, so I can study well.|Why does the girl study at the library?|It's quiet.;It's near her house.;It's big.;Her friends are there.|It's quiet, so I can study well.
+🛫|m:My family is going to travel to Kyushu during winter vacation. We're going to go by plane. I'm excited because it's my first time on a plane.|How will the family travel to Kyushu?|By plane.;By train.;By car.;By ship.|go by plane
+🍙|f:Every morning, my father makes rice balls for my lunch. Today, he put salmon in them. They were delicious.|What was in the rice balls today?|Salmon.;Tuna.;Chicken.;Egg.|put salmon in them（さけ）
+🎈|m:Next Sunday is my mother's birthday. My father and I are going to have a surprise party for her. We're going to buy flowers and a cake.|What will the boy and his father buy?|Flowers and a cake.;A dress and a cake.;A bag.;Some books.|buy flowers and a cake
+🏸|f:I started badminton last year. At first, I couldn't play well. Now I play in games with my team.|When did the girl start badminton?|Last year.;Last month.;Two years ago.;This year.|I started badminton last year.
+🗼|m:Last spring, I visited Tokyo with my parents. We went to the top of a tall tower. We could see Mt. Fuji from there.|What could the boy see from the tower?|Mt. Fuji.;The sea.;His house.;His school.|We could see Mt. Fuji
+📝|f:I had a math test today. I studied hard last night, so I could answer all the questions. I think I did well.|Why could the girl answer all the questions?|She studied hard.;The test was easy.;Her friend helped her.;She had a lot of time.|I studied hard last night
+🌈|m:After the rain stopped, I saw a big rainbow from my window. I called my little brother, and we looked at it together.|What did the boy see after the rain?|A rainbow.;A bird.;An airplane.;A cloud.|a big rainbow

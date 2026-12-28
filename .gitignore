@@ -2,3 +2,5 @@
 .context-diet/
 temp/
 .playwright-mcp/
+source/dist/
+source/site/

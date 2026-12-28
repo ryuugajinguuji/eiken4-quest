@@ -1,0 +1,886 @@
+# en|ja|pos   pos: n=名詞 v=動詞 a=形容詞 d=副詞・その他 p=熟語・会話 x=過去形
+father|父|n
+mother|母|n
+brother|兄、弟|n
+sister|姉、妹|n
+grandfather|祖父、おじいさん|n
+grandmother|祖母、おばあさん|n
+parent|親|n
+family|家族|n
+child|子ども|n
+children|子どもたち（childの複数形）|n
+baby|赤ちゃん|n
+uncle|おじ|n
+aunt|おば|n
+cousin|いとこ|n
+friend|友だち|n
+classmate|クラスメート|n
+teacher|先生|n
+student|生徒、学生|n
+doctor|医者|n
+nurse|看護師|n
+farmer|農場主、農家の人|n
+pilot|パイロット|n
+singer|歌手|n
+player|選手、演奏者|n
+driver|運転手|n
+artist|芸術家、画家|n
+writer|作家|n
+police officer|警察官|n
+firefighter|消防士|n
+scientist|科学者|n
+dentist|歯医者|n
+musician|音楽家|n
+member|メンバー、一員|n
+team|チーム|n
+captain|キャプテン、船長|n
+neighbor|近所の人|n
+people|人々|n
+man|男性|n
+woman|女性|n
+boy|男の子|n
+girl|女の子|n
+guest|客|n
+visitor|訪問者|n
+person|人|n
+kid|子ども|n
+school|学校|n
+house|家|n
+home|家、家庭|n
+room|部屋|n
+kitchen|台所|n
+bathroom|浴室、トイレ|n
+garden|庭|n
+park|公園|n
+library|図書館|n
+museum|博物館、美術館|n
+zoo|動物園|n
+aquarium|水族館|n
+hospital|病院|n
+station|駅|n
+airport|空港|n
+store|店|n
+shop|店|n
+supermarket|スーパーマーケット|n
+restaurant|レストラン|n
+bakery|パン屋|n
+bookstore|書店|n
+post office|郵便局|n
+bank|銀行|n
+hotel|ホテル|n
+theater|劇場|n
+stadium|スタジアム、競技場|n
+gym|体育館、ジム|n
+pool|プール|n
+beach|浜辺、ビーチ|n
+sea|海|n
+river|川|n
+lake|湖|n
+mountain|山|n
+forest|森|n
+island|島|n
+city|都市、市|n
+town|町|n
+village|村|n
+country|国、いなか|n
+world|世界|n
+street|通り|n
+road|道路|n
+bridge|橋|n
+building|建物|n
+office|事務所、会社|n
+factory|工場|n
+farm|農場|n
+church|教会|n
+temple|寺|n
+shrine|神社|n
+castle|城|n
+tower|塔、タワー|n
+classroom|教室|n
+cafeteria|カフェテリア、食堂|n
+playground|運動場、遊び場|n
+hall|ホール、会館|n
+mall|ショッピングモール|n
+center|中心、センター|n
+place|場所|n
+festival|祭り|n
+concert|コンサート|n
+subject|教科|n
+math|数学、算数|n
+science|理科、科学|n
+English|英語|n
+history|歴史|n
+music|音楽|n
+art|美術、芸術|n
+homework|宿題|n
+test|テスト|n
+class|授業、クラス|n
+lesson|レッスン、授業|n
+club|クラブ、部|n
+textbook|教科書|n
+notebook|ノート|n
+dictionary|辞書|n
+pencil|えんぴつ|n
+eraser|消しゴム|n
+desk|机|n
+chair|いす|n
+question|質問|n
+answer|答え|n
+idea|考え、アイデア|n
+report|レポート、報告|n
+speech|スピーチ|n
+contest|コンテスト|n
+vacation|休暇、休み|n
+holiday|休日、祝日|n
+practice|練習|n
+problem|問題|n
+example|例|n
+word|単語、言葉|n
+story|物語、話|n
+page|ページ|n
+letter|手紙、文字|n
+card|カード|n
+poster|ポスター|n
+picture|絵、写真|n
+photo|写真|n
+map|地図|n
+calendar|カレンダー|n
+schedule|予定、スケジュール|n
+event|行事、イベント|n
+uniform|制服、ユニフォーム|n
+time|時間、～回|n
+day|日|n
+week|週|n
+month|月（1か月）|n
+year|年|n
+morning|朝、午前|n
+afternoon|午後|n
+evening|夕方、晩|n
+night|夜|n
+weekend|週末|n
+hour|1時間|n
+minute|分|n
+spring|春|n
+summer|夏|n
+fall|秋|n
+winter|冬|n
+season|季節|n
+birthday|誕生日|n
+future|将来、未来|n
+noon|正午、昼の12時|n
+date|日付|n
+Monday|月曜日|n
+Tuesday|火曜日|n
+Wednesday|水曜日|n
+Thursday|木曜日|n
+Friday|金曜日|n
+Saturday|土曜日|n
+Sunday|日曜日|n
+January|1月|n
+February|2月|n
+March|3月|n
+April|4月|n
+May|5月|n
+June|6月|n
+July|7月|n
+August|8月|n
+September|9月|n
+October|10月|n
+November|11月|n
+December|12月|n
+hundred|100|n
+thousand|1000|n
+food|食べ物|n
+breakfast|朝食|n
+lunch|昼食|n
+dinner|夕食|n
+meal|食事|n
+bread|パン|n
+rice|ご飯、米|n
+egg|卵|n
+meat|肉|n
+fish|魚|n
+chicken|とり肉、にわとり|n
+beef|牛肉|n
+vegetable|野菜|n
+fruit|果物|n
+strawberry|いちご|n
+grape|ぶどう|n
+peach|もも|n
+potato|じゃがいも|n
+carrot|にんじん|n
+onion|たまねぎ|n
+soup|スープ|n
+sandwich|サンドイッチ|n
+curry|カレー|n
+cookie|クッキー|n
+candy|あめ、キャンディー|n
+dessert|デザート|n
+sugar|砂糖|n
+salt|塩|n
+cheese|チーズ|n
+milk|牛乳|n
+juice|ジュース|n
+tea|お茶、紅茶|n
+water|水|n
+cup|カップ、茶わん|n
+glass|コップ、ガラス|n
+plate|皿|n
+dish|皿、料理|n
+chopsticks|はし|n
+bottle|びん、ボトル|n
+box|箱|n
+bag|かばん、ふくろ|n
+basket|かご|n
+picnic|ピクニック|n
+recipe|レシピ|n
+snack|軽食、おやつ|n
+pie|パイ|n
+animal|動物|n
+bird|鳥|n
+horse|馬|n
+cow|牛|n
+pig|ぶた|n
+sheep|羊|n
+rabbit|うさぎ|n
+mouse|ねずみ|n
+bear|くま|n
+elephant|ぞう|n
+monkey|さる|n
+giraffe|きりん|n
+dolphin|いるか|n
+whale|くじら|n
+snake|へび|n
+frog|かえる|n
+duck|あひる、かも|n
+insect|虫、昆虫|n
+butterfly|ちょう|n
+pet|ペット|n
+weather|天気|n
+sun|太陽|n
+moon|月（空の月）|n
+star|星|n
+sky|空|n
+cloud|雲|n
+rain|雨|n
+snow|雪|n
+wind|風|n
+flower|花|n
+tree|木|n
+leaf|葉|n
+grass|草、しば生|n
+rainbow|にじ|n
+earth|地球|n
+air|空気|n
+fire|火|n
+ice|氷|n
+stone|石|n
+sand|砂|n
+field|野原、畑、競技場|n
+hill|丘|n
+ground|地面|n
+nature|自然|n
+space|宇宙|n
+clothes|服|n
+shirt|シャツ|n
+sweater|セーター|n
+jacket|ジャケット、上着|n
+coat|コート|n
+dress|ドレス、ワンピース|n
+pants|ズボン|n
+shoes|くつ|n
+socks|くつした|n
+hat|ぼうし（ふちのある）|n
+cap|ぼうし（ふちのない）|n
+gloves|手袋|n
+umbrella|かさ|n
+watch|腕時計|n
+clock|時計（置き時計・かけ時計）|n
+glasses|めがね|n
+key|かぎ|n
+wallet|さいふ|n
+money|お金|n
+ticket|チケット、きっぷ|n
+present|プレゼント|n
+gift|おくりもの|n
+toy|おもちゃ|n
+doll|人形|n
+racket|ラケット|n
+camera|カメラ|n
+computer|コンピューター|n
+phone|電話|n
+song|歌|n
+movie|映画|n
+magazine|雑誌|n
+newspaper|新聞|n
+comic book|まんが本|n
+bike|自転車|n
+car|車|n
+bus|バス|n
+train|電車|n
+plane|飛行機|n
+ship|船|n
+boat|ボート|n
+subway|地下鉄|n
+door|ドア|n
+window|窓|n
+wall|かべ|n
+floor|床、～階|n
+roof|屋根|n
+table|テーブル|n
+bed|ベッド|n
+light|明かり、光|n
+paper|紙|n
+color|色|n
+shape|形|n
+size|大きさ、サイズ|n
+number|数、番号|n
+name|名前|n
+sign|標識、看板|n
+message|メッセージ、伝言|n
+e-mail|Eメール|n
+information|情報|n
+kind|種類|n
+way|道、方法|n
+thing|もの、こと|n
+part|部分|n
+side|側、わき|n
+top|頂上、上部|n
+front|前、正面|n
+end|終わり|n
+plan|計画|n
+trip|旅行|n
+tour|見学、ツアー|n
+race|競走、レース|n
+game|試合、ゲーム|n
+match|試合|n
+sport|スポーツ|n
+swimming|水泳|n
+hobby|趣味|n
+fun|楽しみ、楽しいこと|n
+dream|夢|n
+job|仕事|n
+life|生活、生命|n
+culture|文化|n
+language|言語、言葉|n
+volunteer|ボランティア|n
+prize|賞|n
+cold|かぜ|n
+fever|熱|n
+head|頭|n
+face|顔|n
+eye|目|n
+ear|耳|n
+nose|鼻|n
+mouth|口|n
+hand|手|n
+arm|腕|n
+leg|脚|n
+foot|足（足首から下）|n
+hair|髪の毛|n
+tooth|歯|n
+body|体|n
+heart|心臓、心|n
+voice|声|n
+price|値段|n
+dollar|ドル|n
+yen|円（お金）|n
+sale|特売、セール|n
+go|行く|v
+come|来る|v
+get|手に入れる、～になる|v
+make|作る|v
+take|取る、連れていく|v
+give|あたえる、あげる|v
+have|持っている、食べる|v
+see|見る、見える、会う|v
+look|（注意して）見る|v
+watch|（じっと）見る|v
+hear|聞こえる|v
+listen|（注意して）聞く|v
+speak|話す|v
+talk|話す、おしゃべりする|v
+say|言う|v
+tell|伝える、話す|v
+ask|たずねる、たのむ|v
+call|電話する、呼ぶ|v
+write|書く|v
+read|読む|v
+study|勉強する|v
+learn|学ぶ、覚える|v
+teach|教える|v
+know|知っている|v
+think|思う、考える|v
+understand|理解する|v
+remember|覚えている、思い出す|v
+forget|忘れる|v
+like|好きである|v
+love|大好きである、愛する|v
+want|ほしい|v
+need|必要とする|v
+hope|望む|v
+wish|願う|v
+try|やってみる、ためす|v
+use|使う|v
+help|手伝う、助ける|v
+play|遊ぶ、（スポーツを）する、演奏する|v
+run|走る|v
+walk|歩く|v
+swim|泳ぐ|v
+jump|跳ぶ|v
+ride|乗る|v
+drive|運転する|v
+fly|飛ぶ|v
+sing|歌う|v
+dance|踊る|v
+draw|（線で絵を）かく|v
+paint|（絵の具で）かく、ぬる|v
+cook|料理する|v
+eat|食べる|v
+drink|飲む|v
+sleep|眠る|v
+wake|目を覚ます|v
+open|開ける|v
+close|閉める|v
+start|始める、始まる|v
+begin|始める、始まる|v
+finish|終える|v
+stop|止まる、やめる|v
+wait|待つ|v
+stay|滞在する、とどまる|v
+live|住む|v
+leave|出発する、去る、置いていく|v
+arrive|到着する|v
+return|戻る、返す|v
+visit|訪問する|v
+meet|会う|v
+buy|買う|v
+sell|売る|v
+pay|支払う|v
+bring|持ってくる|v
+carry|運ぶ|v
+send|送る|v
+show|見せる|v
+put|置く|v
+find|見つける|v
+lose|なくす、負ける|v
+keep|保つ、持っておく|v
+move|動く、引っ越す|v
+turn|曲がる、回す|v
+sit|すわる|v
+stand|立つ|v
+wash|洗う|v
+clean|そうじする|v
+change|変える、着がえる|v
+enjoy|楽しむ|v
+worry|心配する|v
+feel|感じる|v
+smile|ほほえむ|v
+laugh|（声を出して）笑う|v
+cry|泣く|v
+win|勝つ|v
+join|参加する、加わる|v
+invite|招待する|v
+borrow|借りる|v
+lend|貸す|v
+catch|つかまえる、（乗り物に）間に合う|v
+throw|投げる|v
+hit|打つ|v
+kick|ける|v
+grow|育てる、成長する|v
+become|～になる|v
+sound|～に聞こえる|v
+hurry|急ぐ|v
+believe|信じる|v
+decide|決める|v
+collect|集める|v
+check|確かめる|v
+choose|選ぶ|v
+climb|登る|v
+cut|切る|v
+fall|落ちる|v
+fix|直す、修理する|v
+hold|持つ、開催する|v
+introduce|紹介する|v
+miss|乗り遅れる、～がいなくてさびしい|v
+order|注文する|v
+pick|つむ、拾う|v
+rest|休む|v
+save|救う、貯める|v
+shop|買い物をする|v
+spend|（時間を）過ごす、（お金を）使う|v
+taste|～の味がする|v
+touch|さわる|v
+travel|旅行する|v
+wear|着ている、身につけている|v
+agree|賛成する|v
+count|数える|v
+cross|渡る、横切る|v
+explain|説明する|v
+prepare|準備する|v
+share|分け合う、共有する|v
+smell|～のにおいがする|v
+ring|鳴る|v
+build|建てる|v
+break|こわす|v
+happen|起こる|v
+welcome|歓迎する|v
+practice|練習する|v
+plant|植える|v
+drop|落とす|v
+fill|満たす|v
+answer|答える|v
+work|働く、（機械が）動く|v
+big|大きい|a
+small|小さい|a
+large|大きい、広い|a
+little|小さい、少しの|a
+long|長い|a
+short|短い、背の低い|a
+tall|背の高い|a
+high|高い|a
+low|低い|a
+new|新しい|a
+old|古い、年をとった|a
+young|若い|a
+good|よい、上手な|a
+bad|悪い|a
+nice|すてきな|a
+great|すばらしい、偉大な|a
+wonderful|すばらしい|a
+beautiful|美しい|a
+pretty|かわいい、きれいな|a
+cute|かわいい|a
+cool|かっこいい、すずしい|a
+hot|暑い、熱い、からい|a
+cold|寒い、冷たい|a
+warm|暖かい|a
+sunny|晴れた|a
+rainy|雨の|a
+cloudy|くもった|a
+snowy|雪の降る|a
+windy|風の強い|a
+happy|幸せな、うれしい|a
+sad|悲しい|a
+glad|うれしい|a
+angry|怒った|a
+tired|疲れた|a
+sleepy|眠い|a
+hungry|おなかがすいた|a
+thirsty|のどがかわいた|a
+sick|病気の|a
+fine|元気な、晴れた|a
+busy|忙しい|a
+free|ひまな、無料の|a
+easy|簡単な|a
+difficult|難しい|a
+hard|難しい、かたい|a
+important|大切な|a
+interesting|おもしろい、興味深い|a
+exciting|わくわくさせる|a
+excited|わくわくした|a
+famous|有名な|a
+popular|人気のある|a
+favorite|お気に入りの、いちばん好きな|a
+kind|親切な|a
+friendly|友好的な、人なつっこい|a
+funny|おかしい、おもしろい|a
+strong|強い|a
+weak|弱い|a
+fast|速い|a
+slow|遅い（速度）|a
+early|早い|a
+late|遅れた、遅い（時間）|a
+quiet|静かな|a
+clean|きれいな、清潔な|a
+dirty|よごれた|a
+dark|暗い|a
+bright|明るい|a
+heavy|重い|a
+expensive|高価な|a
+cheap|安い|a
+rich|金持ちの|a
+poor|貧しい|a
+delicious|とてもおいしい|a
+sweet|あまい|a
+full|いっぱいの、満腹の|a
+ready|準備ができた|a
+right|正しい、右の|a
+wrong|まちがった|a
+same|同じ|a
+different|ちがう|a
+special|特別な|a
+true|本当の|a
+sure|確信して|a
+careful|注意深い|a
+dangerous|危険な|a
+useful|役に立つ|a
+near|近い|a
+far|遠い|a
+last|最後の、この前の|a
+next|次の|a
+every|毎～、すべての|a
+all|すべての|a
+many|たくさんの（数）|a
+much|たくさんの（量）|a
+some|いくつかの|a
+other|ほかの|a
+another|もう1つの、別の|a
+each|それぞれの|a
+both|両方の|a
+foreign|外国の|a
+international|国際的な|a
+traditional|伝統的な|a
+surprised|おどろいた|a
+nervous|緊張した|a
+afraid|こわがって|a
+sorry|すまないと思って、気の毒で|a
+wet|ぬれた|a
+soft|やわらかい|a
+crowded|混雑した|a
+healthy|健康な|a
+perfect|完ぺきな|a
+red|赤い|a
+blue|青い|a
+yellow|黄色い|a
+green|緑の|a
+white|白い|a
+black|黒い|a
+brown|茶色の|a
+pink|ピンクの|a
+purple|むらさきの|a
+gray|灰色の|a
+very|とても|d
+too|～も、～すぎる|d
+also|～もまた|d
+often|よく、しばしば|d
+usually|ふつうは、たいてい|d
+always|いつも|d
+sometimes|ときどき|d
+never|一度も～ない|d
+again|再び、もう一度|d
+soon|すぐに|d
+now|今|d
+then|そのとき、それから|d
+later|あとで|d
+already|すでに、もう|d
+still|まだ、今でも|d
+just|ちょうど|d
+only|～だけ|d
+together|いっしょに|d
+here|ここに|d
+there|そこに|d
+well|上手に、よく|d
+really|本当に|d
+maybe|たぶん|d
+ago|～前に|d
+abroad|外国に|d
+outside|外で|d
+inside|中で|d
+upstairs|上の階へ|d
+downstairs|下の階へ|d
+once|一度、かつて|d
+twice|2回|d
+almost|ほとんど|d
+enough|十分に|d
+slowly|ゆっくりと|d
+quickly|すばやく|d
+carefully|注意深く|d
+finally|ついに、最後に|d
+today|今日|d
+tomorrow|明日|d
+yesterday|昨日|d
+tonight|今夜|d
+someday|いつか|d
+about|～について、約|d
+around|～のまわりに、～ごろ|d
+between|～の間に（2つ）|d
+during|～の間ずっと|d
+until|～まで（ずっと）|d
+without|～なしで|d
+behind|～の後ろに|d
+under|～の下に|d
+over|～の上に、～を越えて|d
+across|～を横切って|d
+along|～に沿って|d
+into|～の中へ|d
+through|～を通って|d
+before|～の前に|d
+after|～のあとに|d
+because|なぜなら、～なので|d
+if|もし～なら|d
+when|いつ、～するとき|d
+but|しかし|d
+or|または|d
+so|だから、とても|d
+than|～よりも|d
+whose|だれの|d
+which|どちらの、どれ|d
+why|なぜ|d
+how|どのように、どうやって|d
+where|どこに|d
+something|何か|d
+someone|だれか|d
+everyone|みんな|d
+everything|すべてのこと|d
+nothing|何も～ない|d
+first|最初に、まず|d
+get up|起きる|p
+go to bed|寝る|p
+wake up|目を覚ます|p
+look at ~|～を見る|p
+look for ~|～を探す|p
+look like ~|～のように見える|p
+listen to ~|～を聞く|p
+wait for ~|～を待つ|p
+take a picture|写真をとる|p
+take a bath|ふろに入る|p
+take a shower|シャワーを浴びる|p
+have a good time|楽しい時を過ごす|p
+have a cold|かぜをひいている|p
+catch a cold|かぜをひく|p
+go shopping|買い物に行く|p
+go fishing|つりに行く|p
+go camping|キャンプに行く|p
+go home|家に帰る|p
+come home|帰宅する|p
+come back|戻ってくる|p
+go out|外出する|p
+get to ~|～に着く|p
+get on ~|～に乗る|p
+get off ~|～から降りる|p
+arrive at ~|～に着く|p
+be late for ~|～に遅れる|p
+be good at ~|～が得意だ|p
+be interested in ~|～に興味がある|p
+be famous for ~|～で有名だ|p
+be ready for ~|～の準備ができている|p
+be able to ~|～できる|p
+be going to ~|～するつもりだ|p
+be from ~|～の出身だ|p
+be born|生まれる|p
+want to ~|～したい|p
+would like to ~|～したい（ていねい）|p
+have to ~|～しなければならない|p
+need to ~|～する必要がある|p
+try to ~|～しようとする|p
+start to ~|～し始める|p
+talk about ~|～について話す|p
+think about ~|～について考える|p
+take care of ~|～の世話をする|p
+put on ~|～を着る|p
+take off ~|～をぬぐ|p
+turn on ~|（電気など）をつける|p
+turn off ~|（電気など）を消す|p
+sit down|すわる|p
+stand up|立ち上がる|p
+grow up|成長する、大人になる|p
+look forward to ~|～を楽しみに待つ|p
+say hello to ~|～によろしく伝える|p
+hurry up|急ぐ|p
+slow down|スピードを落とす|p
+a lot of ~|たくさんの～|p
+a little|少し|p
+a few ~|少しの～（数）|p
+a cup of ~|カップ1杯の～|p
+a glass of ~|コップ1杯の～|p
+a piece of ~|1切れの～、1枚の～|p
+a kind of ~|一種の～|p
+a member of ~|～の一員|p
+at home|家で|p
+at first|最初は|p
+at last|ついに|p
+at night|夜に|p
+after school|放課後に|p
+all day|一日中|p
+every day|毎日|p
+for a long time|長い間|p
+for example|例えば|p
+for the first time|初めて|p
+in front of ~|～の前に|p
+next to ~|～のとなりに|p
+on foot|歩いて|p
+by bus|バスで|p
+on the phone|電話で|p
+over there|向こうに|p
+right now|今すぐ|p
+one day|ある日|p
+the other day|先日|p
+in the future|将来|p
+these days|最近|p
+each other|おたがい|p
+of course|もちろん|p
+all over the world|世界中で|p
+between A and B|AとBの間に|p
+both A and B|AとBの両方|p
+from A to B|AからBまで|p
+How about ~?|～はどうですか|p
+How much ~?|～はいくらですか|p
+How many ~?|いくつの～|p
+How long ~?|どのくらいの長さ|p
+How often ~?|どのくらいよく（何回）|p
+What time ~?|何時に～|p
+Why don't you ~?|～してはどうですか|p
+Shall I ~?|～しましょうか|p
+Will you ~?|～してくれませんか|p
+Can I ~?|～してもいいですか|p
+You're welcome.|どういたしまして。|p
+Here you are.|はい、どうぞ。|p
+See you.|またね。|p
+That's a good idea.|それはいい考えだね。|p
+Sounds good.|いいね。|p
+Good luck.|がんばってね。|p
+I'm home.|ただいま。|p
+Excuse me.|すみません。|p
+Me, too.|わたしもです。|p
+No problem.|問題ないよ、いいよ。|p
+went|行った（goの過去形）|x
+came|来た（comeの過去形）|x
+saw|見た（seeの過去形）|x
+ate|食べた（eatの過去形）|x
+had|持っていた、食べた（haveの過去形）|x
+made|作った（makeの過去形）|x
+took|取った、連れていった（takeの過去形）|x
+got|手に入れた（getの過去形）|x
+bought|買った（buyの過去形）|x
+gave|あたえた（giveの過去形）|x
+wrote|書いた（writeの過去形）|x
+ran|走った（runの過去形）|x
+swam|泳いだ（swimの過去形）|x
+sang|歌った（singの過去形）|x
+said|言った（sayの過去形）|x
+told|伝えた（tellの過去形）|x
+found|見つけた（findの過去形）|x
+left|出発した（leaveの過去形）|x
+met|会った（meetの過去形）|x
+sat|すわった（sitの過去形）|x
+stood|立った（standの過去形）|x
+slept|眠った（sleepの過去形）|x
+thought|思った（thinkの過去形）|x
+taught|教えた（teachの過去形）|x
+brought|持ってきた（bringの過去形）|x
+felt|感じた（feelの過去形）|x
+began|始めた（beginの過去形）|x
+became|～になった（becomeの過去形）|x
+lost|なくした、負けた（loseの過去形）|x
+won|勝った（winの過去形）|x
+drank|飲んだ（drinkの過去形）|x
+flew|飛んだ（flyの過去形）|x
+forgot|忘れた（forgetの過去形）|x
+knew|知っていた（knowの過去形）|x
+sent|送った（sendの過去形）|x
+spent|過ごした（spendの過去形）|x
+wore|着ていた（wearの過去形）|x
+broke|こわした（breakの過去形）|x
+caught|つかまえた（catchの過去形）|x
+drove|運転した（driveの過去形）|x
+rode|乗った（rideの過去形）|x
+heard|聞こえた（hearの過去形）|x
+did|した（doの過去形）|x
+was|～だった（am・isの過去形）|x
+were|～だった（areの過去形）|x
+understood|理解した（understandの過去形）|x
+sold|売った（sellの過去形）|x
+paid|支払った（payの過去形）|x
+grew|育てた（growの過去形）|x
+read|読んだ（readの過去形・発音はレッド）|x
