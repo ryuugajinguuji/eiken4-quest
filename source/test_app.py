@@ -78,6 +78,21 @@ def test_look_alike_pairs_are_never_choices(b):
     assert not bad, bad
 
 
+def test_fill_never_offers_swappable_idioms(b):
+    """日本語訳を消しても、入れかえて文が成り立つ熟語が並ばない"""
+    p = open_app(b)
+    pairs = [["sit down", "go to bed"], ["make a mistake", "take a picture"], ["come from ~", "travel to ~"], ["travel to ~", "talk about ~"], ["catch a cold", "have a fever"]]
+    bad = p.T("""(() => { const at = t => WORDS.findIndex(w => w[0] === t && w[2] === 'p');
+      return %s.filter(([q, x]) => at(x) < 0 || Array.from({length: 1500}, () => fopts(at(q))).some(o => o.includes(at(x)))).map(x => x.join(' / ')); })()""" % json.dumps(pairs))
+    assert not bad, bad
+
+
+def test_as_as_is_not_mixed_with_greetings(b):
+    p = open_app(b)
+    assert p.T("""(() => { const a = WORDS.findIndex(w => w[0] === 'as ~ as ...'), y = WORDS.findIndex(w => w[0] === "You're welcome."), n = Array.from({length: 300});
+      return n.every(() => !options(y).includes(a)) && n.every(() => !options(a).some(j => /[a-z]\\.$/.test(WORDS[j][0]))); })()""")
+
+
 def test_same_translation_is_never_a_choice(b):
     """単語もふくめて、日本語 → 英語で正解が2つにならない"""
     p = open_app(b)
@@ -195,15 +210,30 @@ def test_review_only_wrong_idioms(b):
     assert p.T("WS.list") == [wrong] and p.T("WS.mode") == "quiz"
     answer(p)
     assert "ステージ一覧へ" in buttons(p, "v-wres")
-    p.click("#v-wres [data-act=wagain]")  # もう間違いは無いので、お知らせだけで画面は変わらない
-    assert p.is_visible("#v-wres")
+    assert buttons(p, "v-wres") == ["ステージ一覧へ", "ガチャへ"]  # もう間違いは無いので「もう一度」は出ない
     p.get_by_role("button", name="ステージ一覧へ").click(); assert p.is_disabled("[data-act=ireview]")
     assert p.errors == [], p.errors
 
 
 def test_idiom_fill(b):
     p = open_app(b); p.click(".modes [data-act=ilist]"); p.click("[data-act=ifill]")
-    assert p.is_visible("#v-fplay") and p.T("FS.list.length === 10 && FS.list.every(i => WORDS[i][2] === 'p')")
+    idioms = "FS.list.length === 10 && FS.list.every(i => WORDS[i][2] === 'p')"
+    assert p.is_visible("#v-fplay") and p.T(idioms)
+    p.click("#v-fplay [data-act=quit]"); p.click("#mYes"); assert p.is_visible("#v-ilist")
+    p.click("[data-act=ifill]")
+    for i in range(10): p.locator("#fCh .ch").nth(p.T("FS.opts.indexOf(FS.list[FS.i])")).click(); p.click("#fNextBtn")
+    assert buttons(p, "v-fres") == ["もう10問", "ステージ一覧へ", "ガチャへ"], buttons(p, "v-fres")
+    p.click("#v-fres [data-act=fagain]"); assert p.is_visible("#v-fplay") and p.T(idioms)
+    p.click(".logo"); p.click(".modes [data-act=fsetup]")  # ふつうの穴うめの範囲は変わらない
+    assert p.locator("#fcats [data-v=all]").get_attribute("aria-pressed") == "true"
+    assert p.errors == [], p.errors
+
+
+def test_stage_rows_have_no_word_class(b):
+    p = open_app(b, json.dumps(OLD)); open_stage(p)
+    assert "熟語・会話" not in p.locator("#isList").text_content()
+    p.click("header [data-act=zukan]"); p.fill("#zq", "look at")
+    assert "熟語・会話・〇2 ×0" in p.locator("#zlist").text_content()
 
 
 def test_new_tag_until_first_clear(b):
@@ -213,6 +243,9 @@ def test_new_tag_until_first_clear(b):
     p = open_app(b, json.dumps(done))
     assert not p.locator(".modes [data-act=ilist] .newtag").is_visible()
     assert "10 / 180" in p.inner_text(".modes [data-act=ilist]")
+    done["w"]["look at ~|p"] = [2, 1, 0]  # ★が外れても、NEW は戻らない
+    p = open_app(b, json.dumps(done))
+    assert "9 / 180" in p.inner_text(".modes [data-act=ilist]") and not p.locator(".modes [data-act=ilist] .newtag").is_visible()
 
 
 def test_other_modes_still_work(b):

@@ -184,7 +184,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
     <section class="modes">
       <button class="mode m-w" data-act="wsetup">
         <svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="26" width="72" height="84" rx="12" fill="#0003" transform="rotate(-12 54 68)"/><rect x="30" y="18" width="72" height="84" rx="12" fill="#fff" transform="rotate(8 66 60)"/><text x="68" y="70" text-anchor="middle" font-size="30" font-family="Lexend,sans-serif" font-weight="700" fill="#e23b12" transform="rotate(8 66 60)">ABC</text></svg>
-        <span class="cnt" id="wCount">885語</span>
+        <span class="cnt" id="wCount"></span>
         <h3>単語トレーニング</h3>
         <p>英語と日本語のカード。発音を聞いて、答えをめくって覚えよう。</p>
         <span class="go">スタート →</span>
@@ -198,7 +198,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
       </button>
       <button class="mode m-f" data-act="fsetup">
         <svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="34" width="104" height="52" rx="12" fill="#fff"/><text x="22" y="67" font-size="18" font-family="Lexend,sans-serif" font-weight="700" fill="#08765a">I</text><rect x="38" y="46" width="44" height="28" rx="6" fill="none" stroke="#ffbd1a" stroke-width="4" stroke-dasharray="6 4"/><text x="88" y="67" font-size="18" font-family="Lexend,sans-serif" font-weight="700" fill="#08765a">it.</text></svg>
-        <span class="cnt" id="fCount">845問</span>
+        <span class="cnt" id="fCount"></span>
         <h3>穴うめチャレンジ</h3>
         <p>筆記の大問1と同じ形。英文の（　）に入る言葉を4つから選ぼう。</p>
         <span class="go">スタート →</span>
@@ -356,7 +356,7 @@ mark{background:color-mix(in srgb,var(--gold) 60%,transparent);color:inherit;bor
 <main id="v-wres" class="view" hidden><div class="wrap">
   <section class="card res"><div class="score dg"><b id="wrS">0</b> / <span id="wrT">10</span></div><p id="wrMsg"></p><span class="xpg">+<span id="wrXP">0</span> XP</span></section>
   <section class="card sec2"><h2>ふりかえり</h2><ul class="rv" id="wrList"></ul></section>
-  <div class="row"><button class="btn" data-act="wagain" id="wagainBtn">もう10問</button><button class="btn sec" data-act="wwrong" id="wwrongBtn">まちがえた単語をもう一度</button><button class="btn sec" data-act="gacha" id="wgachaBtn">ガチャへ</button><button class="btn sec" data-act="home" id="wbackBtn">ホームへ</button></div>
+  <div class="row"><button class="btn" data-act="wagain" id="wagainBtn">もう10問</button><button class="btn sec" data-act="wwrong" id="wwrongBtn">まちがえた単語をもう一度</button><button class="btn sec" data-act="gacha">ガチャへ</button><button class="btn sec" data-act="home" id="wbackBtn">ホームへ</button></div>
 </div></main>
 
 <style>
@@ -473,7 +473,7 @@ body.speaking .wave{display:flex}
 <main id="v-fres" class="view" hidden><div class="wrap">
   <section class="card res"><div class="score dg"><b id="frS">0</b> / <span id="frT">10</span></div><p id="frMsg"></p><span class="xpg">+<span id="frXP">0</span> XP</span></section>
   <section class="card sec2"><h2>ふりかえり</h2><ul class="rv" id="frList"></ul></section>
-  <div class="row"><button class="btn" data-act="fagain">もう10問</button><button class="btn sec" data-act="fwrong" id="fwrongBtn">まちがえた問題をもう一度</button><button class="btn sec" data-act="gacha">ガチャへ</button><button class="btn sec" data-act="home">ホームへ</button></div>
+  <div class="row"><button class="btn" data-act="fagain">もう10問</button><button class="btn sec" data-act="fwrong" id="fwrongBtn">まちがえた問題をもう一度</button><button class="btn sec" data-act="gacha">ガチャへ</button><button class="btn sec" data-act="home" id="fbackBtn">ホームへ</button></div>
 </div></main>
 
 <main id="v-lres" class="view" hidden><div class="wrap">
@@ -1198,7 +1198,7 @@ function renderHome(){
     return `<li><span class="chk${ok ? ' on' : ''}">${ok ? CHECK : ''}</span><div><b>${lab}</b><div class="mbar"><i style="width:${Math.min(100,n*10)}%"></i></div></div><span class="n">${Math.min(n,10)} / 10</span></li>`; }).join('');
   const md = $('#mdone'); md.classList.toggle('on', !!d.m); md.textContent = d.m ? 'ミッションコンプリート！ +100 XP ゲット' : '2つクリアでボーナス +100 XP';
   $('#wCount').textContent = WORDS.length + '語'; $('#fCount').textContent = FILLS.length + '問'; $('#lCount').textContent = LQ.length + '問';
-  $('#iCount').textContent = `おぼえた ${itotal()} / ${STAGES.length * 10}`; $('#iNew').hidden = STAGES.some((s,k) => inum(k) === 10);
+  $('#iCount').textContent = `おぼえた ${itotal()} / ${STAGES.length * 10}`; $('#iNew').hidden = STAGES.some(s => s.ids.every(i => S.w[wid(i)]));
   const weak = WORDS.map((w,i) => i).filter(i => { const r = S.w[wid(i)]; return r && r[2] === 0; }).length;
   const wrong = LQ.filter(q => S.L[q.id] && S.L[q.id][2] === 0).length;
   $('#links').innerHTML = `<button class="card lk" data-act="zukan"><span class="ic" style="background:#0e9a55">本</span><span><b>単語ずかん</b><small>${mastered()}語マスター／全${WORDS.length}語</small></span></button>
@@ -1229,6 +1229,11 @@ function renderWSetup(){
   $('#poolInfo').textContent = n ? `${n}語の中からランダムに${Math.min(10,n)}問出ます` : 'この条件の単語はまだありません。ほかの出し方をえらんでね';
 }
 let WS = null;
+/* 結果画面の「もどる」ボタン。熟語クエストから来たときは、行き先を変えてガチャの前に出す */
+function setBack(sel, o){
+  const bk = $(sel); bk.dataset.act = o.back || 'home'; bk.textContent = {istage:'ステージへもどる', ilist:'ステージ一覧へ'}[o.back] || 'ホームへ';
+  bk.parentElement.querySelector('[data-act=gacha]')[o.back ? 'before' : 'after'](bk);
+}
 /* o：熟語クエストから始めるときの設定。dir・mode（なければ単語トレーニングの設定）、again・back（結果画面のボタンの行き先）、st（ステージ） */
 function startWords(list, o = {}){
   if (!list) { const p = wpool(WSEL.cat, WSEL.src); if (!p.length) { toast('この条件の単語はありません'); return; } list = shuffle(p).slice(0, 10); }
@@ -1291,9 +1296,9 @@ function finishWords(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   $('#wrMsg').textContent = (o.st != null && inum(o.st) === 10 ? `ステージ${o.st + 1} クリア！ 10個ぜんぶ おぼえたよ` : n === T ? 'パーフェクト！ すごい！ ボーナス +50 XP' : n >= T*0.8 ? 'すばらしい！ この調子でいこう' : n >= T*0.5 ? `いい調子！ まちがえた${nm}をもう一度やろう` : 'ナイスチャレンジ！ くり返せば必ず覚えられる') + (WS.maxc >= 3 ? `（最高 ${WS.maxc}コンボ）` : '');
   $('#wrList').innerHTML = WS.res.map(([i,ok]) => { const w = WORDS[i]; return `<li data-act="sayW" data-i="${i}" style="cursor:pointer"><span class="mk ${ok ? 'o' : 'x'}">${ok ? '〇' : '×'}</span><div class="t"><span class="en">${esc(w[0])}</span><small>${esc(w[1])}・${POS[w[2]]}</small></div><span class="zb"><button class="mini ex" data-act="sayEx" data-i="${i}" aria-label="例文を聞く">例</button><button class="mini" data-act="sayW" data-i="${i}" aria-label="${esc(w[0])}の発音">${SPK}</button></span></li>`; }).join('');
   $('#wwrongBtn').hidden = n === T;
+  $('#wagainBtn').hidden = o.again === 'ireview' && !wpool('p','weak').length;
   $('#wagainBtn').textContent = o.back ? 'もう一度' : 'もう10問'; $('#wwrongBtn').textContent = o.back ? 'まちがえた熟語だけ' : 'まちがえた単語をもう一度';
-  const bk = $('#wbackBtn'); bk.dataset.act = o.back || 'home'; bk.textContent = {istage:'ステージへもどる', ilist:'ステージ一覧へ'}[o.back] || 'ホームへ';
-  $('#wgachaBtn')[o.back ? 'before' : 'after'](bk);
+  setBack('#wbackBtn', o);
 }
 
 /* ---------- リスニング ---------- */
@@ -1395,7 +1400,7 @@ function finishListen(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
 const nz = t => t.replace(/~/g, '').replace(/[.?!]+$/, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const blankOf = i => (WORDS[i][3].match(/\[(.+?)\]/) || ['',''])[1];
 const FILLS = WORDS.map((w,i) => i).filter(i => nz(blankOf(i)) === nz(WORDS[i][0]));
-const fgroup = i => { const w = WORDS[i]; return w[2] !== 'p' ? w[2] : /\.$/.test(w[0]) ? 'pc' : /\?$/.test(w[0]) ? 'pq' : 'pp'; };
+const fgroup = i => { const w = WORDS[i]; return w[2] !== 'p' ? w[2] : /[^.]\.$/.test(w[0]) ? 'pc' : /\?$/.test(w[0]) ? 'pq' : 'pp'; };
 /* 意味がほぼ同じ熟語。4択でも穴うめでも、同じ問題の選択肢にしない */
 const SAME = [['get to','arrive at'],['get up','wake up'],['go home','come home','get home'],['go back','come back'],['be from','come from'],['take a walk','go for a walk'],['take a trip','go on a trip','travel to'],
   ['have a good time','have fun','enjoy ing'],['have a cold','catch a cold'],['want to','would like to'],['have to','need to'],['talk to','speak to'],['a lot of','lots of'],['a little','a few'],['for example','such as'],['in the world','all over the world'],
@@ -1404,11 +1409,11 @@ const groupsOf = gs => { const m = {}; gs.forEach((g,k) => g.forEach(x => (m[x] 
 const sameOf = groupsOf(SAME);
 /* 入れかえても文が成り立ってしまう言葉どうしは、穴うめの同じ問題の選択肢にしない */
 const SYN = [...SAME,
-  ['get up','wake up','go to bed','look around','go home','come home','get home','go back','come back','go out','come in','take a bath','take a shower','do my homework','clean up','take a walk','go for a walk','go shopping','go fishing','go camping','go on a trip','take a trip','take a picture','have fun','have a good time','have a cold','have a fever','have a headache'],
-  ['sit down','stand up','hurry up','slow down','wake up','get up','grow up','give up','clean up','fall down','go straight','look around','come in','come back','go out','go home','go back','do my best','have fun','make a mistake'],
+  ['get up','wake up','go to bed','look around','go home','come home','get home','go back','come back','go out','come in','take a bath','take a shower','do my homework','clean up','take a walk','go for a walk','go shopping','go fishing','go camping','go on a trip','take a trip','take a picture','have fun','have a good time','have a cold','catch a cold','have a fever','have a headache',
+   'sit down','stand up','hurry up','slow down','grow up','give up','fall down','go straight','do my best','make a mistake'],
   ['look at','look for','look around','put on','take off','turn on','turn off','pick up','clean up','listen to','talk about','think about','hear about','worry about','look forward to','take care of'],
   ['talk to','speak to','listen to','wait for','look for','look at','look like','write to','say hello to','say goodbye to','take care of','stay with','make friends with','be kind to','talk about','think about','hear about','worry about','pick up','be afraid of'],
-  ['get on','get off','wait for','look for','look at','clean up','take care of'],['get to','arrive at','leave for','travel to','go back','look around','look for','look at'],
+  ['get on','get off','wait for','look for','look at','clean up','take care of'],['get to','arrive at','leave for','travel to','come from','go back','look around','look for','look at','talk about','think about','hear about'],
   ['take part in','be late for','talk about','think about','hear about','worry about','look forward to','listen to','look for','get to'],['be late for','be good at','be afraid of','be kind to','be full of'],
   ['want to','would like to','have to','need to','try to','start to','be able to','be going to'],
   ['a lot of','lots of','a few','some of','most of','all of','one of','a cup of','a glass of','a piece of','a pair of','more than','a kind of','a member of'],
@@ -1452,9 +1457,9 @@ function renderFSetup(){
   $('#fpoolInfo').textContent = n ? `${n}問の中から${Math.min(10,n)}問出ます` : 'この条件の問題はまだありません。ほかの出し方をえらんでね';
 }
 let FS = null;
-function startFill(list){
+function startFill(list, o = {}){
   if (!list) { const p = fpool(FSEL.cat, FSEL.src); if (!p.length) { toast('この条件の問題はありません'); return; } list = shuffle(p).slice(0,10); }
-  sesXP = 0; sesCoin = 0; sesFr = 0; FS = {list, i:0, res:[], done:false, combo:0, maxc:0};
+  sesXP = 0; sesCoin = 0; sesFr = 0; FS = {o, list, i:0, res:[], done:false, combo:0, maxc:0};
   $('#fCombo').hidden = true; show('fplay'); drawF();
 }
 function drawF(){
@@ -1489,15 +1494,15 @@ function finishFill(){ nudgeSave(); addCoin(5 + (ab('a') ? 3 : 0));
   $('#frS').textContent = n; $('#frT').textContent = T; $('#frXP').textContent = sesXP; resExtra('#frXP');
   $('#frMsg').textContent = (n === T ? 'パーフェクト！ 筆記もばっちり！' : n >= T*0.6 ? 'いいね！ 合格ラインの目安（約6割）をこえてるよ' : 'ナイスチャレンジ！ 例文を聞き直して覚えよう') + (FS.maxc >= 3 ? `（最高 ${FS.maxc}コンボ）` : '');
   $('#frList').innerHTML = FS.res.map(([i,ok]) => `<li data-act="sayEx" data-i="${i}" style="cursor:pointer"><span class="mk ${ok ? 'o' : 'x'}">${ok ? '〇' : '×'}</span><div class="t"><span class="en" style="font-size:16px">${exFmt(WORDS[i][3])}</span><small>${esc(WORDS[i][4])}</small></div><button class="mini ex" data-act="sayEx" data-i="${i}" aria-label="例文を聞く">例</button></li>`).join('');
-  $('#fwrongBtn').hidden = n === T;
+  $('#fwrongBtn').hidden = n === T; setBack('#fbackBtn', FS.o);
 }
 
 /* ---------- 単語ずかん ---------- */
 const ZS = {pos:'all', st:'all', q:'', lim:100};
 const wstat = i => { const r = S.w[wid(i)]; if (!r) return 'u'; if (r[2] === 1 && r[0] >= 2) return 'm'; return r[2] === 0 ? 'w' : 's'; };
 const MK = {m:'★', s:'〇', w:'！', u:'・'};
-function zrow(i){ const w = WORDS[i], st = wstat(i), r = S.w[wid(i)];
-  return `<li data-act="sayW" data-i="${i}"><span class="st ${st === 'u' ? '' : st}">${MK[st]}</span><div><div class="zw"><span class="en">${esc(w[0])}</span><span class="ja">${esc(w[1])}<small>${POS[w[2]]}${r ? `・〇${r[0]} ×${r[1]}` : ''}</small></span></div><p class="zx">${exFmt(w[3])}<small>${esc(w[4])}</small></p></div><span class="zb"><button class="mini" data-act="sayW" data-i="${i}" aria-label="${esc(w[0])}の発音">${SPK}</button><button class="mini ex" data-act="sayEx" data-i="${i}" aria-label="例文を聞く">例</button></span></li>`;
+function zrow(i, plain){ const w = WORDS[i], st = wstat(i), r = S.w[wid(i)];
+  return `<li data-act="sayW" data-i="${i}"><span class="st ${st === 'u' ? '' : st}">${MK[st]}</span><div><div class="zw"><span class="en">${esc(w[0])}</span><span class="ja">${esc(w[1])}${plain ? '' : `<small>${POS[w[2]]}${r ? `・〇${r[0]} ×${r[1]}` : ''}</small>`}</span></div><p class="zx">${exFmt(w[3])}<small>${esc(w[4])}</small></p></div><span class="zb"><button class="mini" data-act="sayW" data-i="${i}" aria-label="${esc(w[0])}の発音">${SPK}</button><button class="mini ex" data-act="sayEx" data-i="${i}" aria-label="例文を聞く">例</button></span></li>`;
 }
 function renderZukan(){
   const cnt = {all:0,m:0,s:0,w:0,u:0}; WORDS.forEach((w,i) => { if (ZS.pos !== 'all' && w[2] !== ZS.pos) return; cnt.all++; cnt[wstat(i)]++; });
@@ -1507,7 +1512,7 @@ function renderZukan(){
   const hit = WORDS.map((w,i) => i).filter(i => { const w = WORDS[i]; if (ZS.pos !== 'all' && w[2] !== ZS.pos) return false; if (ZS.st !== 'all' && wstat(i) !== ZS.st) return false; return !q || w[0].toLowerCase().includes(q) || w[1].includes(q); });
   if (q) { const sc = i => { const e = WORDS[i][0].toLowerCase(), j = WORDS[i][1]; return e === q || j.split(/[、（]/)[0] === q ? 0 : e.startsWith(q) || j.startsWith(q) ? 1 : 2; }; hit.sort((a,b) => sc(a) - sc(b)); }
   $('#zinfo').textContent = hit.length ? `${hit.length}語　（タップで発音、「例」で例文が聞けるよ）` : '見つかりませんでした';
-  $('#zlist').innerHTML = hit.slice(0, ZS.lim).map(zrow).join('');
+  $('#zlist').innerHTML = hit.slice(0, ZS.lim).map(i => zrow(i)).join('');
   $('#zmore').hidden = hit.length <= ZS.lim;
 }
 
@@ -1525,7 +1530,7 @@ function renderIList(){
 function renderIStage(){
   const s = STAGES[ISEL.k], n = inum(ISEL.k);
   $('#isT').textContent = `ステージ${ISEL.k + 1}　${s.t}`; $('#isTop').innerHTML = ibar(n === 10 ? 'ステージクリア！ ★' : 'おぼえた熟語', n, 10);
-  $('#isList').innerHTML = s.ids.map(zrow).join('');
+  $('#isList').innerHTML = s.ids.map(i => zrow(i, true)).join('');
 }
 
 /* ---------- きろく ---------- */
@@ -2223,7 +2228,7 @@ const ACT = {
   fsetup: () => show('fsetup'), fcat: b => { FSEL.cat = b.dataset.v; renderFSetup(); }, fsrc: b => { FSEL.src = b.dataset.v; renderFSetup(); },
   fstart: () => startFill(), fpick: b => fpick(+b.dataset.k), fnext: () => fnext(),
   sayFx: b => say([{t:exText(FS.list[FS.i]), lang:'en', who:'n', slow:b.dataset.slow === '1'}], 'word'),
-  fagain: () => startFill(), fwrong: () => startFill(shuffle(FS.res.filter(r => !r[1]).map(r => r[0]))),
+  fagain: () => FS.o.again ? ACT[FS.o.again]() : startFill(), fwrong: () => startFill(shuffle(FS.res.filter(r => !r[1]).map(r => r[0])), FS.o),
   zukan: () => show('zukan'), zpos: b => { ZS.pos = b.dataset.v; ZS.lim = 100; renderZukan(); }, zst: b => { ZS.st = b.dataset.v; ZS.lim = 100; renderZukan(); }, zmore: () => { ZS.lim += 200; renderZukan(); },
   reviewW: () => { const p = wpool('all','weak'); if (p.length) startWords(shuffle(p).slice(0,10)); },
   reviewL: () => { const p = lpool('mix','wrong'); if (p.length) startListen(shuffle(p).slice(0,10)); },
@@ -2235,13 +2240,13 @@ const ACT = {
   sayW: b => say([{t:clean(WORDS[+b.dataset.i][0]), lang:'en', who:'n'}], 'word'),
   sayL: b => { const q = LBY[b.dataset.id]; say(scriptOf({q, ord:q.c.map((c,i) => i)}), 'listen'); },
   reveal, judge: b => judge(b.dataset.v === '1'),
-  quit: () => ask('とちゅうでやめる？', 'ここまでの回答は記録に残ります。', 'やめる', () => VIEW === 'wplay' && WS.o.back ? ACT[WS.o.back]() : show('home'), '続ける'),
+  quit: () => ask('とちゅうでやめる？', 'ここまでの回答は記録に残ります。', 'やめる', () => { const o = VIEW === 'wplay' ? WS.o : VIEW === 'fplay' ? FS.o : {}; show(o.back || 'home'); }, '続ける'),
   wagain: () => WS.o.again ? ACT[WS.o.again]() : startWords(), wwrong: () => startWords(shuffle(WS.res.filter(r => !r[1]).map(r => r[0])), WS.o),
   ilist: () => show('ilist'), istage: b => { if (b && b.dataset.k) ISEL.k = +b.dataset.k; show('istage'); },
   icard: () => startWords(shuffle(STAGES[ISEL.k].ids), {dir:'ej', mode:'card', again:'icard', back:'istage', st:ISEL.k}),
   itest: () => startWords(shuffle(STAGES[ISEL.k].ids), {dir:'je', mode:'quiz', again:'itest', back:'istage', st:ISEL.k}),
-  ireview: () => { const p = wpool('p','weak'); if (!p.length) { toast('いまは まちがえた熟語が ないよ'); return; } startWords(shuffle(p).slice(0, 10), {dir:'je', mode:'quiz', again:'ireview', back:'ilist'}); },
-  ifill: () => { FSEL.cat = 'p'; FSEL.src = 'rand'; startFill(); },
+  ireview: () => { const p = wpool('p','weak'); if (p.length) startWords(shuffle(p).slice(0, 10), {dir:'je', mode:'quiz', again:'ireview', back:'ilist'}); },
+  ifill: () => startFill(shuffle(fpool('p','rand')).slice(0, 10), {again:'ifill', back:'ilist'}),
   lmode: b => { LSEL.mode = b.dataset.v; renderLSetup(); }, lsrc: b => { LSEL.src = b.dataset.v; renderLSetup(); },
   lstart: () => startListen(), play: () => playQ(), pick: b => pick(+b.dataset.k), next: nextQ,
   lwrong: () => startListen(shuffle(LS.res.filter(r => !r[1]).map(r => r[0].q))),
